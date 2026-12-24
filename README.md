@@ -7,6 +7,10 @@ screen, notifications, a settings menu, and EVE, an AI panel that can drive the 
 Pick a wallpaper and **everything recolours itself to match**: the bar, dock, menus, window borders,
 terminal, GTK and Qt apps, Spotify, Discord, Firefox and the login screen.
 
+[![Demo: bar dropdowns, then the wallpaper carousel recolouring the desktop](docs/demo.gif)](docs/demo.mp4)
+
+*Click the preview for the full 50-second demo ([`docs/demo.mp4`](docs/demo.mp4)).*
+
 > Wallpapers live in their own repo: **[ashu-walls](https://github.com/AshuC391/ashu-walls)** (65 images).
 > The installer offers to download them.
 
