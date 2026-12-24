@@ -1,0 +1,8 @@
+/* Pywal colors for SwayNC */
+@define-color background {color0};
+@define-color foreground {color7};
+@define-color accent {color2};
+@define-color text {color15};
+@define-color button-bg rgba(152, 195, 121, 0.2);
+@define-color button-hover rgba(152, 195, 121, 0.4);
+@define-color button-text {color15};

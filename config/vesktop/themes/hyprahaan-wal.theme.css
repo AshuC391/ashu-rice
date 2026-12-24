@@ -1,0 +1,47 @@
+/**
+ * @name Hyprahaan (wallpaper)
+ * @description Desktop palette from ~/.cache/wal. Written by ~/.config/scripts/theme-apps.py; do not edit.
+ * @author ashu
+ * @version 1.0.0
+ */
+:root, .theme-dark, .theme-light, .visual-refresh {
+  --background-primary: #161612;
+  --background-secondary: #1b1b17;
+  --background-secondary-alt: #22221e;
+  --background-tertiary: #0f0f0d;
+  --background-floating: #0f0f0d;
+  --background-mobile-primary: #161612;
+  --channeltextarea-background: #22221e;
+  --background-modifier-hover: #2b2b27;
+  --background-modifier-active: #2b2b27;
+  --background-modifier-selected: #2b2b27;
+  --modal-background: #161612;
+  --text-normal: #c4c4c3;
+  --text-default: #c4c4c3;
+  --text-muted: #7e7e7c;
+  --header-primary: #c4c4c3;
+  --header-secondary: #7e7e7c;
+  --interactive-normal: #7e7e7c;
+  --interactive-hover: #c4c4c3;
+  --interactive-active: #c4c4c3;
+  --channels-default: #7e7e7c;
+  --text-link: #456b7d;
+  --brand-experiment: #456b7d;
+  --brand-500: #456b7d;
+  --background-base-lowest: #0f0f0d;
+  --background-base-lower: #1b1b17;
+  --background-base-low: #161612;
+  --background-surface-high: #22221e;
+  --background-surface-higher: #2b2b27;
+  --background-surface-highest: #2b2b27;
+  --chat-background-default: #161612;
+  --bg-base-primary: #161612;
+  --bg-base-secondary: #1b1b17;
+  --bg-base-tertiary: #0f0f0d;
+  --bg-surface-raised: #22221e;
+  --bg-surface-overlay: #0f0f0d;
+  --bg-brand: #456b7d;
+  --text-strong: #c4c4c3;
+  --text-subtle: #7e7e7c;
+  --border-subtle: #2b2b27;
+}

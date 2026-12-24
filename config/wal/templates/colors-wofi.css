@@ -1,0 +1,7 @@
+/* Pywal colors for Wofi */
+@define-color window-bg {color0};
+@define-color text-color {color15};
+@define-color accent {color2};
+@define-color selection-bg alpha(@accent, 0.4);
+@define-color selection-fg {color0};
+@define-color border-color @accent;

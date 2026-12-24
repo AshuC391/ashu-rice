@@ -1,0 +1,3 @@
+@import 'colors.css';
+@import url("file://@HOME@/.cache/wal/gtk-wal.css");  /* [ashu] wallpaper colours: scripts/theme-apps.py */
+@import url("file://@HOME@/.cache/wal/gtk-wal-vars.css");  /* [ashu] GTK4 CSS variables */

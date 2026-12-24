@@ -1,0 +1,3 @@
+# Required packages from the AUR. install.sh uses yay or paru if you have one.
+python-pywal16                 # makes the colour palette from the wallpaper
+bibata-cursor-theme            # the cursor

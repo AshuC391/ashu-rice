@@ -1,0 +1,15 @@
+# Optional extras. install.sh asks before installing these.
+# Prefix "aur:" = from the AUR.
+
+aur:spotify                    # Spotify ...
+aur:spicetify-cli              # ... recoloured with the wallpaper (run `spicetify backup apply` once)
+aur:vesktop-bin                # Discord client that follows the wallpaper colours
+aur:python-pywalfox            # Firefox follows the wallpaper colours (also add the Pywalfox add-on)
+aur:voxtype-bin                # voice typing: SUPER+Z, or hold Right Alt
+aur:claude-code                # EVE, the AI panel (CTRL+SPACE), with Claude
+openai-codex                   # EVE with Codex instead
+proton-vpn-cli                 # the VPN shield in the bar (Proton VPN)
+tailscale                      # the Tailscale panel in the bar
+wiremix                        # audio mixer button in the sound panel
+bluetui                        # right-click Bluetooth in the bar
+impala                         # right-click Wi-Fi in the bar

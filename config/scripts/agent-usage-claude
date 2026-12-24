@@ -1,0 +1,1219 @@
+#!/usr/bin/python3
+
+# Adapted from omarchy's bin/omarchy-agent-usage-claude
+#   (MIT — github.com/basecamp/omarchy @ quattro)
+# by scripts/agent-collector-install.sh. Changed: their CLI metadata lines
+# dropped, and the 'hyprahaan' namespace substituted for 'omarchy' in the paths
+# this install owns. The collection logic is untouched, so an upstream fix
+# can be diffed straight in.
+"""Collect Claude Code usage into one display-ready JSON record.
+
+Everything the agents panel shows for Claude comes from this one
+command: local transcript stats from ~/.claude/projects, the stats-cache and
+history fallbacks for machines without transcripts, pi/omp and opencode
+sessions that ran on an Anthropic provider, and the authoritative rate
+limits from Anthropic's OAuth usage endpoint. The panel itself only ever
+reads the JSON this prints; it never talks to disk formats or endpoints.
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import fcntl
+import hashlib
+import json
+import os
+import re
+import shutil
+import sqlite3
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+from typing import Any
+
+AGENT_ID = "claude"
+AGENT_NAME = "Claude Code"
+USAGE_ENDPOINT = "https://api.anthropic.com/api/oauth/usage"
+PROBE_MIN_INTERVAL_SECONDS = 15
+
+
+def config_dir() -> Path:
+  return expand_path(os.environ.get("CLAUDE_CONFIG_DIR") or "~/.claude")
+
+
+def expand_path(value: str) -> Path:
+  return Path(os.path.expandvars(os.path.expanduser(value))).resolve()
+
+
+def cache_root() -> Path:
+  root = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "hyprahaan" / "agent-usage"
+  root.mkdir(parents=True, exist_ok=True)
+  return root
+
+
+def date_string(value: dt.date) -> str:
+  return value.strftime("%Y-%m-%d")
+
+
+def recent_date_strings() -> list[str]:
+  today = dt.datetime.now().date()
+  return [date_string(today - dt.timedelta(days=offset)) for offset in range(6, -1, -1)]
+
+
+def local_date_string() -> str:
+  return date_string(dt.datetime.now().date())
+
+
+def local_date_from_timestamp(value: Any) -> str:
+  if value is None:
+    return local_date_string()
+
+  if isinstance(value, (int, float)):
+    try:
+      seconds = float(value) / 1000.0 if float(value) > 10_000_000_000 else float(value)
+      return date_string(dt.datetime.fromtimestamp(seconds).date())
+    except Exception:
+      return local_date_string()
+
+  raw = str(value).strip()
+  if not raw:
+    return local_date_string()
+
+  # Claude JSONL timestamps are usually ISO-8601. Python accepts offsets but
+  # not a trailing Z until we normalize it to +00:00.
+  try:
+    parsed = dt.datetime.fromisoformat(raw.replace("Z", "+00:00"))
+    if parsed.tzinfo is not None:
+      parsed = parsed.astimezone()
+    return date_string(parsed.date())
+  except Exception:
+    return local_date_string()
+
+
+def usage_token(usage: dict[str, Any], snake_key: str, camel_key: str) -> int:
+  value = usage.get(snake_key, usage.get(camel_key, 0))
+  try:
+    return round(float(value or 0))
+  except Exception:
+    return 0
+
+
+def number(value: Any) -> int:
+  try:
+    n = float(value or 0)
+    return round(n) if n == n else 0
+  except Exception:
+    return 0
+
+
+def empty_bucket() -> dict[str, int]:
+  return {
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+  }
+
+
+# ---------------------------------------------------------------- local scan
+
+
+# Every transcript used to be reparsed in full on every refresh. On
+# 2026-11-18 that was 292 files, 3.7 GB, and
+# one refresh cost 9.2 s wall and 8 s of CPU, 10.5 s of an 11 s profile inside
+# this scan: 481k line decodes and 41k json.loads, to learn what was already
+# known except for a few appended lines. That is what the panel's ~10 s
+# refresh and the CPU spike on every timer tick were.
+#
+# So the scan keeps an index: for each transcript, its size, mtime and the
+# byte offset parsed up to, plus the usage records found in it. A file whose
+# size and mtime are unchanged is not opened. A file that only grew, which is
+# what a live session does to its transcript (Claude Code appends), is read
+# from the stored offset. Anything else (a file that shrank, a new file) is
+# parsed whole. The totals are then summed from the records every run, so
+# "today", the week, and cross-file de-duplication by message id behave
+# exactly as when every file was reparsed: two files that copy the same
+# message (a resumed or forked session) still count it once.
+#
+# The offset stops at the last complete line, so a line half-written when we
+# read is picked up whole next time rather than lost to a failed parse.
+SCAN_INDEX_VERSION = 1
+
+
+def scan_index_path(projects_path: Path) -> Path:
+  digest = hashlib.sha1(str(projects_path).encode("utf-8")).hexdigest()[:16]
+  return cache_root() / f"claude-scan-index-{digest}.json"
+
+
+# One usage record per assistant message:
+#   [unique_key, model, local_day, session_key, input, output, cache_read, cache_write]
+# The day is resolved to local time when the line is parsed; only a timezone
+# change would make a stored day disagree with a fresh parse.
+def parse_transcript(path: Path, offset: int) -> tuple[list[list[Any]], int]:
+  records: list[list[Any]] = []
+  with path.open("rb") as handle:
+    handle.seek(offset)
+    position = offset
+    for raw in handle:
+      line_start = position
+      if not raw.endswith(b"\n"):
+        # Still being written. Leave it for the next pass.
+        break
+      position += len(raw)
+      # Cheap pre-filter on bytes, before any decode: most lines carry no
+      # usage, and decoding them was a third of the old scan's time.
+      if b'"usage":' not in raw:
+        continue
+      try:
+        entry = json.loads(raw.decode("utf-8", errors="replace"))
+      except Exception:
+        continue
+      if not isinstance(entry, dict):
+        continue
+
+      message = entry.get("message") if isinstance(entry.get("message"), dict) else {}
+      if entry.get("type") != "assistant" and message.get("role") != "assistant":
+        continue
+
+      usage = message.get("usage") or entry.get("usage")
+      if not isinstance(usage, dict):
+        continue
+
+      input_tokens = usage_token(usage, "input_tokens", "inputTokens")
+      output_tokens = usage_token(usage, "output_tokens", "outputTokens")
+      cache_read = usage_token(usage, "cache_read_input_tokens", "cacheReadInputTokens")
+      cache_write = usage_token(usage, "cache_creation_input_tokens", "cacheCreationInputTokens")
+
+      message_id = message.get("id") or entry.get("messageId") or ""
+      # The fallback key was path:line_number; a byte offset is just as unique
+      # within the file and survives reading from the middle of it.
+      unique_key = str(message_id) if message_id else f"{path}:{entry.get('uuid') or entry.get('requestId') or line_start}"
+      records.append([
+        unique_key,
+        str(message.get("model") or entry.get("model") or "claude"),
+        local_date_from_timestamp(entry.get("timestamp") or message.get("timestamp")),
+        str(entry.get("sessionId") or path),
+        input_tokens,
+        output_tokens,
+        cache_read,
+        cache_write,
+      ])
+  return records, position
+
+
+def update_scan_index(projects_path: Path) -> list[list[Any]]:
+  index_path = scan_index_path(projects_path)
+  try:
+    index = json.loads(index_path.read_text(encoding="utf-8"))
+    if index.get("version") != SCAN_INDEX_VERSION:
+      index = {}
+  except Exception:
+    index = {}
+  old_files: dict[str, Any] = index.get("files") or {}
+  files: dict[str, Any] = {}
+  changed = False
+
+  paths = list(projects_path.rglob("*.jsonl")) if projects_path.is_dir() else []
+  for path in paths:
+    key = str(path)
+    try:
+      st = path.stat()
+    except OSError:
+      continue
+    known = old_files.get(key)
+    if known and known.get("size") == st.st_size and known.get("mtimeNs") == st.st_mtime_ns:
+      files[key] = known
+      continue
+    try:
+      if known and st.st_size >= number(known.get("offset")) and st.st_size >= number(known.get("size")):
+        more, offset = parse_transcript(path, number(known.get("offset")))
+        records = list(known.get("records") or []) + more
+      else:
+        records, offset = parse_transcript(path, 0)
+    except Exception as exc:
+      print(f"Ignoring unreadable Claude project file {path}: {exc}", file=sys.stderr)
+      continue
+    files[key] = {"size": st.st_size, "mtimeNs": st.st_mtime_ns, "offset": offset, "records": records}
+    changed = True
+
+  if changed or set(files) != set(old_files):
+    write_json(index_path, {"version": SCAN_INDEX_VERSION, "files": files})
+
+  return [record for path in paths if str(path) in files for record in files[str(path)]["records"]]
+
+
+def scan_projects(projects_path: Path) -> dict[str, Any]:
+  today = local_date_string()
+  recent_dates = recent_date_strings()
+  recent = {day: {"date": day, "messageCount": 0} for day in recent_dates}
+
+  seen: set[str] = set()
+  sessions: set[str] = set()
+  active_days: set[str] = set()
+  today_sessions: set[str] = set()
+  today_tokens: dict[str, int] = {}
+  daily: dict[str, int] = {}
+  usage_by_model: dict[str, dict[str, int]] = {}
+  prompts = 0
+  today_prompt_count = 0
+  today_token_total = 0
+
+  for unique_key, model, day, session_key, input_tokens, output_tokens, cache_read, cache_write in update_scan_index(projects_path):
+    if unique_key in seen:
+      continue
+    seen.add(unique_key)
+    total = input_tokens + output_tokens + cache_read + cache_write
+    if total <= 0:
+      continue
+
+    sessions.add(session_key)
+    active_days.add(day)
+    prompts += 1
+
+    bucket = usage_by_model.setdefault(model, empty_bucket())
+    bucket["inputTokens"] += input_tokens
+    bucket["outputTokens"] += output_tokens
+    bucket["cacheReadInputTokens"] += cache_read
+    bucket["cacheCreationInputTokens"] += cache_write
+
+    daily[day] = daily.get(day, 0) + total
+
+    if day in recent:
+      # recentDays.messageCount is actually a token total, despite the
+      # legacy name shared with synced snapshots.
+      recent[day]["messageCount"] += total
+
+    if day == today:
+      today_prompt_count += 1
+      today_sessions.add(session_key)
+      today_token_total += total
+      today_tokens[model] = today_tokens.get(model, 0) + total
+
+  return {
+    "todayPrompts": today_prompt_count,
+    "todaySessions": len(today_sessions),
+    "todayTotalTokens": today_token_total,
+    "todayTokensByModel": today_tokens,
+    "recentDays": [recent[day] for day in recent_dates],
+    # Every day on record, not just the week: the panel's "busiest day" is a
+    # weekday summed over all of history, and seven days is one sample of
+    # each.
+    "dailyTokens": daily,
+    "modelUsage": usage_by_model,
+    "totalPrompts": prompts,
+    "totalSessions": len(sessions),
+    # Days with any recorded usage, for the all-time "N days" summary. The
+    # dates travel too: merging snapshots from several machines needs their
+    # union, which a count alone cannot give.
+    "activeDays": len(active_days),
+    "activeDates": sorted(active_days),
+  }
+
+
+def scan_cache_paths(projects_path: Path) -> tuple[Path, Path]:
+  digest = hashlib.sha1(str(projects_path).encode("utf-8")).hexdigest()[:16]
+  root = cache_root()
+  return root / f"claude-scan-{digest}.json", root / f"claude-scan-{digest}.lock"
+
+
+def read_fresh_json(path: Path, max_age_seconds: float) -> dict[str, Any] | None:
+  if max_age_seconds <= 0 or not path.exists():
+    return None
+  try:
+    if time.time() - path.stat().st_mtime <= max_age_seconds:
+      return json.loads(path.read_text(encoding="utf-8"))
+  except Exception:
+    return None
+  return None
+
+
+def write_json(path: Path, payload: dict[str, Any]) -> None:
+  # A temp name unique to this writer, not derived from the target: several
+  # collectors can run at once (the update command backgrounds one per agent,
+  # the panel refreshes on its own), and a shared temp path means the second
+  # replace finds the first one's file already moved away.
+  handle_fd, tmp_name = tempfile.mkstemp(dir=path.parent, prefix=path.name + ".", suffix=".tmp")
+  tmp = Path(tmp_name)
+  try:
+    with os.fdopen(handle_fd, "w", encoding="utf-8") as handle:
+      handle.write(json.dumps(payload, separators=(",", ":"), sort_keys=True) + "\n")
+    # mkstemp opens at 0600; these caches were world-readable before.
+    tmp.chmod(0o644)
+    tmp.replace(path)
+  except BaseException:
+    tmp.unlink(missing_ok=True)
+    raise
+
+
+def cached_scan(projects_path: Path, max_age_seconds: float) -> dict[str, Any]:
+  cache_file, lock_file = scan_cache_paths(projects_path)
+
+  cached = read_fresh_json(cache_file, max_age_seconds)
+  if cached is not None:
+    return cached
+
+  with lock_file.open("w") as lock:
+    fcntl.flock(lock, fcntl.LOCK_EX)
+    cached = read_fresh_json(cache_file, max_age_seconds)
+    if cached is not None:
+      return cached
+    summary = scan_projects(projects_path)
+    write_json(cache_file, summary)
+    return summary
+
+
+# ------------------------------------------------------------- local fallback
+#
+# A machine without transcripts on disk can still know its history: Claude
+# Code keeps aggregate counters in stats-cache.json and per-prompt history in
+# history.jsonl. Only consulted when the project scan comes back empty.
+
+
+def stats_cache_fallback(claude_dir: Path) -> dict[str, Any] | None:
+  try:
+    data = json.loads((claude_dir / "stats-cache.json").read_text(encoding="utf-8"))
+  except Exception:
+    return None
+
+  today = local_date_string()
+  daily_model_tokens = data.get("dailyModelTokens") or []
+  today_tokens = {}
+  for entry in daily_model_tokens:
+    if isinstance(entry, dict) and entry.get("date") == today:
+      today_tokens = entry.get("tokensByModel") or {}
+      break
+
+  daily_activity = [day for day in (data.get("dailyActivity") or []) if isinstance(day, dict)]
+  active_dates = sorted({str(day.get("date")) for day in daily_activity if number(day.get("messageCount")) > 0 and day.get("date")})
+  today_prompts, today_sessions = today_prompts_from_history(claude_dir)
+
+  return {
+    "todayPrompts": today_prompts,
+    "todaySessions": today_sessions,
+    "todayTotalTokens": sum(number(v) for v in today_tokens.values()),
+    "todayTokensByModel": today_tokens,
+    "recentDays": daily_activity[-7:],
+    "modelUsage": data.get("modelUsage") or {},
+    "totalPrompts": number(data.get("totalMessages")),
+    "totalSessions": number(data.get("totalSessions")),
+    "activeDays": len(active_dates),
+    "activeDates": active_dates,
+  }
+
+
+def today_prompts_from_history(claude_dir: Path) -> tuple[int, int]:
+  prompts = 0
+  sessions: set[str] = set()
+  start_of_day = dt.datetime.combine(dt.datetime.now().date(), dt.time.min).timestamp() * 1000
+  try:
+    with (claude_dir / "history.jsonl").open("r", encoding="utf-8", errors="replace") as handle:
+      lines = handle.readlines()
+  except Exception:
+    return 0, 0
+
+  for line in reversed(lines):
+    line = line.strip()
+    if not line:
+      continue
+    try:
+      entry = json.loads(line)
+    except Exception:
+      continue
+    if number(entry.get("timestamp")) < start_of_day:
+      break
+    prompts += 1
+    if entry.get("sessionId"):
+      sessions.add(str(entry.get("sessionId")))
+  return prompts, len(sessions)
+
+
+# --------------------------------------------------------------- pi and omp
+#
+# These agents can consume a Claude subscription without writing native
+# Claude Code transcripts. Their compatible JSONL session formats carry the
+# provider, model, and token usage on every assistant message.
+
+
+def scan_pi_usage(max_age_seconds: float) -> dict[str, Any] | None:
+  roots = [
+    Path.home() / ".pi" / "agent" / "sessions",
+    Path.home() / ".omp" / "agent" / "sessions",
+  ]
+  cache_file = cache_root() / "claude-pi-sessions.json"
+  cached = read_fresh_json(cache_file, max_age_seconds)
+  if cached is not None:
+    return cached.get("stats")
+
+  today = local_date_string()
+  recent_dates = recent_date_strings()
+  recent = {day: {"date": day, "messageCount": 0} for day in recent_dates}
+  sessions: set[str] = set()
+  active_days: set[str] = set()
+  today_sessions: set[str] = set()
+  today_tokens: dict[str, int] = {}
+  usage_by_model: dict[str, dict[str, int]] = {}
+  seen: set[str] = set()
+  prompts = 0
+  today_prompt_count = 0
+  today_token_total = 0
+
+  for root in roots:
+    files = root.rglob("*.jsonl") if root.is_dir() else []
+    for path in files:
+      try:
+        with path.open("r", encoding="utf-8", errors="replace") as handle:
+          for line_number, line in enumerate(handle, 1):
+            if '"usage"' not in line or '"assistant"' not in line:
+              continue
+            try:
+              entry = json.loads(line)
+              message = entry.get("message") if isinstance(entry.get("message"), dict) else {}
+              if entry.get("type") != "message" or message.get("role") != "assistant":
+                continue
+              provider = str(message.get("provider") or "")
+              if provider != "anthropic":
+                continue
+              unique_key = f"{path}:{entry.get('id') or line_number}"
+              if unique_key in seen:
+                continue
+              seen.add(unique_key)
+              usage = message.get("usage") or {}
+              input_tokens = usage_token(usage, "input", "inputTokens")
+              output_tokens = usage_token(usage, "output", "outputTokens")
+              cache_read = usage_token(usage, "cacheRead", "cache_read_input_tokens")
+              cache_write = usage_token(usage, "cacheWrite", "cache_creation_input_tokens")
+              total = input_tokens + output_tokens + cache_read + cache_write
+              if total <= 0:
+                total = number(usage.get("totalTokens"))
+                input_tokens = total
+              if total <= 0:
+                continue
+              model = str(message.get("model") or "claude")
+              day = local_date_from_timestamp(entry.get("timestamp") or message.get("timestamp"))
+            except Exception:
+              continue
+
+            session_key = str(path)
+            sessions.add(session_key)
+            active_days.add(day)
+            prompts += 1
+            bucket = usage_by_model.setdefault(model, empty_bucket())
+            bucket["inputTokens"] += input_tokens
+            bucket["outputTokens"] += output_tokens
+            bucket["cacheReadInputTokens"] += cache_read
+            bucket["cacheCreationInputTokens"] += cache_write
+            if day in recent:
+              recent[day]["messageCount"] += total
+            if day == today:
+              today_prompt_count += 1
+              today_sessions.add(session_key)
+              today_token_total += total
+              today_tokens[model] = today_tokens.get(model, 0) + total
+      except OSError:
+        continue
+
+  stats = None
+  if prompts > 0:
+    stats = {
+      "todayPrompts": today_prompt_count,
+      "todaySessions": len(today_sessions),
+      "todayTotalTokens": today_token_total,
+      "todayTokensByModel": today_tokens,
+      "recentDays": [recent[day] for day in recent_dates],
+      "modelUsage": usage_by_model,
+      "totalPrompts": prompts,
+      "totalSessions": len(sessions),
+      "activeDays": len(active_days),
+      "activeDates": sorted(active_days),
+    }
+  write_json(cache_file, {"stats": stats})
+  return stats
+
+
+# ---------------------------------------------------------------- opencode
+#
+# A Claude subscription burned entirely through opencode never writes a
+# transcript under ~/.claude, but opencode records per-message provider,
+# model, and token usage in its own database. Scan it for Anthropic-provider
+# messages and merge the result into whatever the transcript scan found.
+
+
+def scan_opencode_usage(max_age_seconds: float) -> dict[str, Any] | None:
+  db = Path(os.environ.get("XDG_DATA_HOME") or (Path.home() / ".local" / "share")) / "opencode" / "opencode.db"
+  if not db.is_file():
+    return None
+
+  # Same freshness contract as the transcript scan: --limits-only promises to
+  # reuse recent local stats, and a big opencode history walked on every panel
+  # open would break that promise.
+  cache_file = cache_root() / f"claude-opencode-{hashlib.sha1(str(db).encode('utf-8')).hexdigest()[:16]}.json"
+  cached = read_fresh_json(cache_file, max_age_seconds)
+  if cached is not None:
+    return cached.get("stats")
+
+  today = local_date_string()
+  recent_dates = recent_date_strings()
+  recent = {day: {"date": day, "messageCount": 0} for day in recent_dates}
+  sessions: set[str] = set()
+  active_days: set[str] = set()
+  today_sessions: set[str] = set()
+  today_tokens: dict[str, int] = {}
+  usage_by_model: dict[str, dict[str, int]] = {}
+  prompts = 0
+  today_prompt_count = 0
+  today_token_total = 0
+
+  try:
+    # Read-only: opencode may be writing right now.
+    conn = sqlite3.connect(db.resolve().as_uri() + "?mode=ro", uri=True, timeout=2)
+  except sqlite3.Error:
+    return None
+  try:
+    conn.execute("PRAGMA query_only = ON")
+    for session_id, raw in conn.execute("SELECT session_id, data FROM message"):
+      # One malformed row must not abort the scan, so every shape assumption
+      # lives inside the try.
+      try:
+        entry = json.loads(raw)
+        # Exact match: opencode provider ids are free-form, and a custom
+        # "anthropic-proxy" gateway is not this subscription.
+        if not isinstance(entry, dict) or entry.get("role") != "assistant":
+          continue
+        if str(entry.get("providerID") or "") != "anthropic":
+          continue
+        tokens = entry.get("tokens") or {}
+        cache = tokens.get("cache") or {}
+        input_tokens = number(tokens.get("input"))
+        # opencode keeps thinking tokens out of output; both are generated.
+        output_tokens = number(tokens.get("output")) + number(tokens.get("reasoning"))
+        cache_read = number(cache.get("read"))
+        cache_write = number(cache.get("write"))
+        total = input_tokens + output_tokens + cache_read + cache_write
+        if total <= 0:
+          continue
+
+        created = number((entry.get("time") or {}).get("created"))
+        day = dt.datetime.fromtimestamp(created / 1000).strftime("%Y-%m-%d") if created > 0 else today
+        model = str(entry.get("modelID") or "claude").rstrip("/").split("/")[-1]
+      except Exception:
+        continue
+      session_key = "opencode:" + str(session_id)
+      sessions.add(session_key)
+      active_days.add(day)
+      prompts += 1
+
+      bucket = usage_by_model.setdefault(model, empty_bucket())
+      bucket["inputTokens"] += input_tokens
+      bucket["outputTokens"] += output_tokens
+      bucket["cacheReadInputTokens"] += cache_read
+      bucket["cacheCreationInputTokens"] += cache_write
+
+      if day in recent:
+        recent[day]["messageCount"] += total
+      if day == today:
+        today_prompt_count += 1
+        today_sessions.add(session_key)
+        today_token_total += total
+        today_tokens[model] = today_tokens.get(model, 0) + total
+  except sqlite3.Error:
+    return None
+  finally:
+    conn.close()
+
+  stats = None
+  if prompts > 0:
+    stats = {
+      "todayPrompts": today_prompt_count,
+      "todaySessions": len(today_sessions),
+      "todayTotalTokens": today_token_total,
+      "todayTokensByModel": today_tokens,
+      "recentDays": [recent[day] for day in recent_dates],
+      "modelUsage": usage_by_model,
+      "totalPrompts": prompts,
+      "totalSessions": len(sessions),
+      "activeDays": len(active_days),
+      "activeDates": sorted(active_days),
+    }
+  write_json(cache_file, {"stats": stats})
+  return stats
+
+
+def merge_stats(base: dict[str, Any], extra: dict[str, Any]) -> dict[str, Any]:
+  merged = dict(base)
+  for key in ("todayPrompts", "todaySessions", "todayTotalTokens", "totalPrompts", "totalSessions"):
+    merged[key] = number(base.get(key)) + number(extra.get(key))
+
+  combined = dict(base.get("todayTokensByModel") or {})
+  for model, count in (extra.get("todayTokensByModel") or {}).items():
+    combined[model] = number(combined.get(model)) + number(count)
+  merged["todayTokensByModel"] = combined
+
+  usage = {model: dict(bucket) for model, bucket in (base.get("modelUsage") or {}).items()}
+  for model, bucket in (extra.get("modelUsage") or {}).items():
+    target = usage.setdefault(model, empty_bucket())
+    for field, count in (bucket or {}).items():
+      target[field] = number(target.get(field)) + number(count)
+  merged["modelUsage"] = usage
+
+  by_date: dict[str, int] = {}
+  for source in (base.get("recentDays") or [], extra.get("recentDays") or []):
+    for day in source:
+      date = str((day or {}).get("date") or "")
+      if date:
+        by_date[date] = by_date.get(date, 0) + number((day or {}).get("messageCount"))
+  merged["recentDays"] = [{"date": date, "messageCount": by_date[date]} for date in sorted(by_date)]
+
+  daily = dict(base.get("dailyTokens") or {})
+  for date, count in (extra.get("dailyTokens") or {}).items():
+    daily[date] = number(daily.get(date)) + number(count)
+  merged["dailyTokens"] = daily
+
+  # Sources overlap in time, so union dates rather than summing counts. A
+  # fallback that only knows a count still bounds the answer from below.
+  dates = set(base.get("activeDates") or []) | set(extra.get("activeDates") or [])
+  merged["activeDates"] = sorted(dates)
+  merged["activeDays"] = max(len(dates), number(base.get("activeDays")), number(extra.get("activeDays")))
+  return merged
+
+
+# ------------------------------------------------------------------- limits
+
+
+# The access token, its expiry, and the display-safe plan label from the
+# CLI's login. Nothing else leaves the credential store: the token goes
+# nowhere but the Authorization header of the limits probe, and only the
+# plan label may travel into the printed record.
+def oauth_login(claude_dir: Path) -> tuple[str, int, str]:
+  try:
+    data = json.loads((claude_dir / ".credentials.json").read_text(encoding="utf-8"))
+  except Exception:
+    return "", 0, ""
+  login = data.get("claudeAiOauth")
+  if not isinstance(login, dict):
+    return "", 0, ""
+  plan = plan_label(str(login.get("rateLimitTier") or ""), str(login.get("subscriptionType") or ""))
+  return str(login.get("accessToken") or ""), number(login.get("expiresAt")), plan
+
+
+# The access token lives ~8 h and only the CLI renews it, by spending the
+# refresh token it keeps beside it. A machine left alone past that showed
+# every idle account as "Sign-in expired" until some session started, though
+# the login was fine (2026-11-09). `claude auth status` runs that same renewal
+# and makes no model request: measured on that day, the expired default
+# account's file went from 2 h past expiry to 8.0 h ahead, in 0.23 s. So
+# hand the renewal back to the CLI, the one writer of its own credential file
+# (rotating the refresh token ourselves would race a live session's refresh),
+# and run it a few minutes early so a probe never carries a token about to
+# lapse. Output is discarded: status prints the email, and that stays put.
+REFRESH_MARGIN_MS = 5 * 60 * 1000
+
+
+def refresh_login(claude_dir: Path) -> None:
+  binary = shutil.which("claude") or str(Path.home() / ".local/bin/claude")
+  env = dict(os.environ)
+  # The default account is the one with CLAUDE_CONFIG_DIR unset; inheriting
+  # this collector's own value would renew the wrong login.
+  if claude_dir == default_config_dir():
+    env.pop("CLAUDE_CONFIG_DIR", None)
+  else:
+    env["CLAUDE_CONFIG_DIR"] = str(claude_dir)
+  try:
+    subprocess.run(
+      [binary, "auth", "status"],
+      env=env,
+      cwd=str(Path.home()),
+      stdin=subprocess.DEVNULL,
+      stdout=subprocess.DEVNULL,
+      stderr=subprocess.DEVNULL,
+      timeout=20,
+      check=False,
+    )
+  except Exception:
+    # No CLI, or a hang: fall through to the "Sign-in expired" card.
+    pass
+
+
+def plan_label(tier: str, subscription: str) -> str:
+  if tier:
+    match = re.search(r"max_(\d+x)", tier, re.IGNORECASE)
+    if match:
+      return "Max " + match.group(1)
+  if subscription:
+    return subscription[0].upper() + subscription[1:]
+  return ""
+
+
+def parse_utilization(value: Any) -> float:
+  try:
+    return float(str(value).strip().replace("%", ""))
+  except Exception:
+    return float("nan")
+
+
+def normalize_utilization(value: Any, percent_scale: bool) -> float:
+  n = parse_utilization(value)
+  if not (n >= 0):
+    return -1.0
+  # Anthropic's OAuth usage endpoint currently reports percentages (for
+  # example 37.0 or 1.0). Older payloads sometimes used fractions (0.37).
+  # A payload containing any value >= 1 is percent-scaled, so 1.0 renders
+  # as 1%, not 100%.
+  if percent_scale or n > 1:
+    return min(1.0, n / 100.0)
+  return min(1.0, n)
+
+
+def normalize_reset_at(value: Any) -> str:
+  if value is None:
+    return ""
+  raw = str(value).strip()
+  if raw == "":
+    return ""
+  if raw.isdigit():
+    ts = int(raw)
+    if ts < 1e12:
+      ts *= 1000
+    try:
+      return dt.datetime.fromtimestamp(ts / 1000, dt.timezone.utc).isoformat()
+    except Exception:
+      return raw
+  try:
+    parsed = dt.datetime.fromisoformat(raw.replace("Z", "+00:00"))
+    return parsed.isoformat()
+  except Exception:
+    return raw
+
+
+def usage_bucket(payload: dict[str, Any], key: str) -> dict[str, Any] | None:
+  bucket = payload.get(key)
+  return bucket if isinstance(bucket, dict) else None
+
+
+# An entry's `kind` names its window the way the flat buckets' keys do
+# ("weekly_scoped", "five_hour_scoped"). The panel reads a window out of free
+# text, which cannot survive a model name like "Opus 5 (1M context)" — the
+# "1M" reads as a one-minute window — so the window is settled here instead
+# and travels as an explicit title. It is capitalized the way the flat windows
+# title themselves, so "Fable Weekly" sits beside "Weekly" rather than under it.
+def scoped_window(kind: str) -> str:
+  text = kind.lower()
+  if "month" in text:
+    return "Monthly"
+  if "week" in text or "day" in text:
+    return "Weekly"
+  if "hour" in text or "session" in text:
+    return "Session"
+  return ""
+
+
+# Alongside the flat buckets, the payload carries a `limits` array, and that
+# array is the only place a model-scoped allowance shows up — a weekly window
+# that only Fable draws from, say. The matching legacy keys
+# (`seven_day_opus`, `seven_day_sonnet`, …) stayed behind at null, so a
+# collector that reads buckets alone silently drops a limit the account is
+# actually spending against. A model can hold more than one scoped window, and
+# only the pair of model and window tells them apart, so both make the title
+# and both make the key that keeps a repeat out.
+def scoped_limits(payload: dict[str, Any], percent_scale: bool) -> list[dict[str, Any]]:
+  entries = payload.get("limits")
+  if not isinstance(entries, list):
+    return []
+  out: list[dict[str, Any]] = []
+  seen: set[tuple[str, str]] = set()
+  for entry in entries:
+    if not isinstance(entry, dict):
+      continue
+    scope = entry.get("scope")
+    model = scope.get("model") if isinstance(scope, dict) else None
+    if not isinstance(model, dict):
+      continue
+    # A display name is what the panel wants, but an entry carrying only an id
+    # still names a window worth showing.
+    name = str(model.get("display_name") or model.get("id") or "").strip()
+    kind = str(entry.get("kind") or "").strip()
+    if name == "" or (name, kind) in seen:
+      continue
+    percent = normalize_utilization(entry.get("percent"), percent_scale)
+    if percent < 0:
+      continue
+    seen.add((name, kind))
+    window = scoped_window(kind)
+    title = name + " " + window if window else name
+    out.append({
+      "label": title,
+      "title": title,
+      "percent": percent,
+      "resetsAt": normalize_reset_at(entry.get("resets_at")),
+    })
+  return out
+
+
+def probe_limits(access_token: str) -> dict[str, Any]:
+  request = urllib.request.Request(
+    USAGE_ENDPOINT,
+    headers={
+      "Authorization": "Bearer " + access_token,
+      "anthropic-beta": "oauth-2025-04-20",
+      "Accept": "application/json",
+    },
+  )
+  try:
+    with urllib.request.urlopen(request, timeout=10) as response:
+      payload = json.loads(response.read().decode("utf-8", errors="replace"))
+  except urllib.error.HTTPError as error:
+    retry_after = error.headers.get("retry-after", "") if error.headers else ""
+    if error.code == 429:
+      help_text = "Anthropic's usage endpoint is rate limiting checks right now" + (
+        f" (retry after {retry_after}s)" if retry_after else ""
+      ) + ". Local Claude Code stats are still shown."
+      # The hold the server asked for, so collect_limits() can stop probing
+      # until it is over. See RATE_LIMIT_HOLD_SECONDS for why that matters.
+      try:
+        hold = max(0, int(float(retry_after)))
+      except Exception:
+        hold = 0
+      return {"ok": False, "helpText": help_text, "retryAfterSeconds": hold or RATE_LIMIT_HOLD_SECONDS}
+    else:
+      help_text = f"Anthropic's usage endpoint returned status {error.code}. Local Claude Code stats are still shown."
+    return {"ok": False, "helpText": help_text}
+  except Exception:
+    # A transport failure reached no server at all — no route, no DNS. Any
+    # real answer, including an error status, is a server we should stop
+    # pestering; this is not.
+    return {
+      "ok": False,
+      "transport": True,
+      "helpText": "Couldn't reach Anthropic's usage endpoint. Retrying shortly. Local Claude Code stats are still shown.",
+    }
+
+  weekly = usage_bucket(payload, "seven_day_oauth_apps") or usage_bucket(payload, "seven_day")
+  session = usage_bucket(payload, "five_hour")
+  raw = [session.get("utilization") if session else None, weekly.get("utilization") if weekly else None]
+  # One payload speaks one convention, so the scoped entries settle the scale
+  # alongside the buckets rather than assuming their own.
+  entries = payload.get("limits")
+  if isinstance(entries, list):
+    raw += [entry.get("percent") for entry in entries if isinstance(entry, dict)]
+  percent_scale = any(parse_utilization(v) >= 1 for v in raw)
+
+  limits = []
+  if session is not None:
+    percent = normalize_utilization(session.get("utilization"), percent_scale)
+    if percent >= 0:
+      limits.append({"label": "Session (5-hour)", "percent": percent, "resetsAt": normalize_reset_at(session.get("resets_at"))})
+  if weekly is not None:
+    percent = normalize_utilization(weekly.get("utilization"), percent_scale)
+    if percent >= 0:
+      limits.append({"label": "Weekly (7-day)", "percent": percent, "resetsAt": normalize_reset_at(weekly.get("resets_at"))})
+  limits.extend(scoped_limits(payload, percent_scale))
+
+  if not limits:
+    return {"ok": False, "helpText": "Anthropic's usage endpoint returned no limits. Local Claude Code stats are still shown."}
+  return {"ok": True, "limits": limits}
+
+
+# A cached percentage outlives the probe that measured it, but only until its
+# window rolls over: once a window has reset, the figure describes a period
+# that is over, and a stale 78% would misreport an allowance that is now
+# untouched. A window with no reset time, or one that will not parse, is kept
+# — an unreadable timestamp is no reason to throw away a real number.
+def limit_window_open(entry: dict[str, Any], now: dt.datetime) -> bool:
+  raw = str(entry.get("resetsAt") or "")
+  if raw == "":
+    return True
+  try:
+    resets_at = dt.datetime.fromisoformat(raw.replace("Z", "+00:00"))
+  except Exception:
+    return True
+  if resets_at.tzinfo is None:
+    resets_at = resets_at.replace(tzinfo=dt.timezone.utc)
+  return resets_at > now
+
+
+def usable_cached_limits(cached: dict[str, Any]) -> list[dict[str, Any]]:
+  entries = cached.get("limits")
+  if not isinstance(entries, list):
+    return []
+  now = dt.datetime.now(dt.timezone.utc)
+  return [entry for entry in entries if isinstance(entry, dict) and limit_window_open(entry, now)]
+
+
+# A 429 is a server asking for quiet, and the collector used to ignore it. On
+# 2026-11-14 one account's probe answered 429 from 09:23 until at
+# least 19:52 — retry-after 2712 s on the last one — while the 15-minute timer
+# and every panel open kept probing, each well inside the hold. Another
+# account's probe, same machine, same minute, answered 200, so the limit is
+# per login, not an outage. Probing inside the hold did NOT restart it —
+# retry-after fell 2712 -> 2641 across two probes ~70 s apart — so the cause
+# of a ten-hour 429 is unknown; what is known is that the server asked for quiet and got none.
+# So the hold is recorded in the account's cache and no probe goes out until
+# it is over, not even on --force, because a press inside it can only earn
+# another 429. This is the hold used when the 429 carries no retry-after.
+RATE_LIMIT_HOLD_SECONDS = 900
+
+
+# "Limits as of 09:23": when a probe fails and the card falls back to a cached
+# reading, say how old it is. Showing it silently was the other half of the
+# 2026-11-14 report — the card read "Pro", Weekly 53% from ten hours earlier,
+# and simply lost its Session row once that row's window had reset, which
+# looked like a parsing bug rather than a failed probe.
+def stale_status(cached: dict[str, Any], fallback: list[dict[str, Any]], help_text: str) -> tuple[str, str]:
+  fetched_ms = number(cached.get("fetchedAtMs"))
+  if fetched_ms <= 0 or not fallback:
+    return "Claude limits unavailable", help_text
+  stamp = dt.datetime.fromtimestamp(fetched_ms / 1000)
+  when = stamp.strftime("%H:%M") if stamp.date() == dt.date.today() else stamp.strftime("%a %H:%M")
+  return f"Limits as of {when}", help_text
+
+
+# The sign-in command for THIS account. The card used to say `claude auth
+# login` for every account, which for a login in another config dir signs in
+# the default ~/.claude instead and leaves the card exactly as it was
+# (2026-11-18). A non-default account is selected by CLAUDE_CONFIG_DIR, so the
+# command has to carry it.
+def login_command(claude_dir: Path) -> str:
+  if claude_dir == default_config_dir():
+    return "claude auth login"
+  home = str(Path.home())
+  shown = "~" + str(claude_dir)[len(home):] if str(claude_dir).startswith(home + "/") else str(claude_dir)
+  return f"CLAUDE_CONFIG_DIR={shown} claude auth login"
+
+
+# Why the CLI blanked a login, when it says. On 2026-11-18 one account's
+# credential file had an empty accessToken and refreshToken with
+# "loginEnded": "time_limit"; `claude auth status` for that
+# dir answered loggedIn: false. That is a sign-in the CLI ended (a time limit
+# on the login), not one this collector can renew, so the card says signed out
+# rather than "Waiting for auth", which read as a transient state.
+def login_ended_reason(claude_dir: Path) -> str:
+  try:
+    login = json.loads((claude_dir / ".credentials.json").read_text(encoding="utf-8")).get("claudeAiOauth") or {}
+  except Exception:
+    return ""
+  return str(login.get("loginEnded") or "") if isinstance(login, dict) else ""
+
+
+def collect_limits(claude_dir: Path, access_token: str, expires_at_ms: int, force: bool) -> dict[str, Any]:
+  result = {"limits": [], "usageStatusText": "", "authHelpText": f"Run `{login_command(claude_dir)}` to restore authoritative usage."}
+
+  # A panel that is opened and shut repeatedly must not turn into a request
+  # per flick, so recent probe results are reused for a short window — and
+  # kept as the answer of record when a later probe fails.
+  # Keyed by account: two logins share this cache directory, and an unkeyed
+  # file would hand one account the other's percentages for 15 seconds.
+  probe_cache = cache_root() / f"claude-limits-{hashlib.sha1(str(claude_dir).encode('utf-8')).hexdigest()[:16]}.json"
+  cached = read_fresh_json(probe_cache, float("inf")) or {}
+  fallback = usable_cached_limits(cached)
+
+  # Probing needs a live token and only the Claude Code CLI can mint one: it
+  # refreshes the credential file when it runs, so a machine left alone long
+  # enough finds the saved token lapsed. Say so — an empty limits list with
+  # nothing else set hides the whole section and explains nothing — and keep
+  # showing the last numbers whose window has not since reset.
+  if access_token == "":
+    result["limits"] = fallback
+    ended = login_ended_reason(claude_dir)
+    if ended:
+      result["usageStatusText"] = "Signed out"
+      result["authHelpText"] = (
+        "Claude Code ended this sign-in"
+        + (" (its time limit ran out)" if ended == "time_limit" else f" ({ended})")
+        + f". Run `{login_command(claude_dir)}` to sign back in."
+      )
+    else:
+      result["usageStatusText"] = "Waiting for auth"
+    return result
+  if expires_at_ms > 0 and expires_at_ms <= time.time() * 1000:
+    result["limits"] = fallback
+    result["usageStatusText"] = "Sign-in expired"
+    result["authHelpText"] = (
+      "Claude Code's saved sign-in expired"
+      + (" — showing the last known limits." if fallback else ".")
+      + f" Start Claude Code, or run `{login_command(claude_dir)}`, to refresh it."
+    )
+    return result
+
+  # --force is a person asking for fresh numbers, so it skips the reuse window
+  # entirely; the interval is there to absorb repeated panel opens, not to
+  # overrule someone who pressed refresh.
+  fetched_at = number(cached.get("fetchedAtMs")) / 1000
+  if fallback and not force and time.time() - fetched_at < PROBE_MIN_INTERVAL_SECONDS:
+    result["limits"] = fallback
+    return result
+
+  # Inside a rate-limit hold nothing goes out, forced or not.
+  retry_at_ms = number(cached.get("retryAtMs"))
+  if retry_at_ms > time.time() * 1000:
+    resume = dt.datetime.fromtimestamp(retry_at_ms / 1000).strftime("%H:%M")
+    result["limits"] = fallback
+    result["usageStatusText"], result["authHelpText"] = stale_status(
+      cached, fallback, f"Anthropic's usage endpoint asked for a pause; the next check is at {resume}."
+    )
+    return result
+
+  probe = probe_limits(access_token)
+  if probe["ok"]:
+    result["limits"] = probe["limits"]
+    # Written whole, so a success also clears any retryAtMs.
+    write_json(probe_cache, {"fetchedAtMs": round(time.time() * 1000), "limits": probe["limits"]})
+    return result
+
+  if probe.get("retryAfterSeconds"):
+    # Keep the last good reading and its timestamp; add only the hold.
+    write_json(probe_cache, dict(cached, retryAtMs=round((time.time() + probe["retryAfterSeconds"]) * 1000)))
+
+  # The first probe after login often fires before DHCP has handed out a
+  # route. Ask the shell to try again sooner than its regular interval.
+  if probe.get("transport"):
+    result["retryAdvised"] = True
+  result["limits"] = fallback
+  result["usageStatusText"], result["authHelpText"] = stale_status(cached, fallback, probe["helpText"])
+  return result
+
+
+# ----------------------------------------------------------------- accounts
+#
+# Claude Code has no notion of several logins; CLAUDE_CONFIG_DIR relocates the
+# whole profile, and a second account is just a second directory (this
+# machine's ~/.zshrc: `alias claude-avi='CLAUDE_CONFIG_DIR=$HOME/.claude-avi
+# claude'`). So an account IS a config dir, and they are discovered rather than
+# listed: ~/.claude, every ~/.claude-* directory that holds a login, and
+# whatever CLAUDE_CONFIG_DIR this collector was itself started under.
+
+
+def default_config_dir() -> Path:
+  return expand_path("~/.claude")
+
+
+def discover_accounts() -> list[Path]:
+  found = [default_config_dir(), config_dir()]
+  for candidate in sorted(Path.home().glob(".claude-*")):
+    # ~/.claude-credentials.json.backup-* sits beside the dirs; only a
+    # directory carrying a credential file is a login.
+    if candidate.is_dir() and (candidate / ".credentials.json").exists():
+      found.append(candidate.resolve())
+  unique: list[Path] = []
+  for path in found:
+    if path not in unique:
+      unique.append(path)
+  return unique
+
+
+# The account's own profile, which is NOT inside the default dir: Claude Code
+# keeps ~/.claude.json beside ~/.claude when CLAUDE_CONFIG_DIR is unset, and
+# <dir>/.claude.json when it is set. Only a display name leaves this function
+# — the email and org stay in the profile, the same way only the plan label
+# leaves oauth_login().
+def account_name(claude_dir: Path) -> str:
+  profile = Path.home() / ".claude.json" if claude_dir == default_config_dir() else claude_dir / ".claude.json"
+  try:
+    login = json.loads(profile.read_text(encoding="utf-8")).get("oauthAccount") or {}
+  except Exception:
+    login = {}
+  name = str(login.get("displayName") or "").strip()
+  if name:
+    return name
+  email = str(login.get("emailAddress") or "")
+  if "@" in email:
+    return email.split("@", 1)[0]
+  suffix = claude_dir.name.removeprefix(".claude").lstrip("-_.")
+  return suffix.capitalize() if suffix else "Default"
+
+
+def account_stats(claude_dir: Path, scan_age: float) -> dict[str, Any]:
+  stats = cached_scan(claude_dir / "projects", scan_age)
+  if number(stats.get("totalPrompts")) <= 0:
+    fallback = stats_cache_fallback(claude_dir)
+    if fallback is not None:
+      stats = fallback
+    else:
+      # No transcripts and no aggregate cache, but history.jsonl alone can
+      # still put numbers on today.
+      today_prompts, today_sessions = today_prompts_from_history(claude_dir)
+      if today_prompts or today_sessions:
+        stats = dict(stats, todayPrompts=today_prompts, todaySessions=today_sessions)
+  return stats
+
+
+# -------------------------------------------------------------------- record
+
+
+def main() -> int:
+  parser = argparse.ArgumentParser()
+  parser.add_argument("--force", action="store_true", help="rescan transcripts and re-probe limits, ignoring caches")
+  parser.add_argument("--limits-only", action="store_true", help="reuse any recent transcript scan; only the limits probe must be fresh")
+  parser.add_argument("--cache-seconds", type=float, default=20)
+  args = parser.parse_args()
+
+  scan_age = 0 if args.force else (900 if args.limits_only else args.cache_seconds)
+
+  # Usage is summed across accounts — the panel's model breakdown and busiest
+  # day are per agent — while plan and limits stay per account, because those
+  # are what actually differ between two logins.
+  stats: dict[str, Any] | None = None
+  accounts = []
+  for claude_dir in discover_accounts():
+    one = account_stats(claude_dir, scan_age)
+    stats = one if stats is None else merge_stats(stats, one)
+    access_token, expires_at_ms, plan = oauth_login(claude_dir)
+    # An empty token is no login at all, which a renewal cannot fix.
+    if access_token and 0 < expires_at_ms <= time.time() * 1000 + REFRESH_MARGIN_MS:
+      refresh_login(claude_dir)
+      access_token, expires_at_ms, plan = oauth_login(claude_dir)
+    limits = collect_limits(claude_dir, access_token, expires_at_ms, args.force)
+    account = {
+      "id": hashlib.sha1(str(claude_dir).encode("utf-8")).hexdigest()[:12],
+      "name": account_name(claude_dir),
+      # Matched against the CLAUDE_CONFIG_DIR of each live claude process —
+      # that is how the panel knows which account a running session is on.
+      "home": str(claude_dir),
+      "isDefault": claude_dir == default_config_dir(),
+      "tierLabel": plan,
+      "usageStatusText": limits["usageStatusText"],
+      "authHelpText": limits["authHelpText"],
+      "limits": limits["limits"],
+    }
+    if limits.get("retryAdvised"):
+      account["retryAdvised"] = True
+    accounts.append(account)
+  stats = stats or {}
+
+  pi_usage = scan_pi_usage(scan_age)
+  if pi_usage is not None:
+    stats = merge_stats(stats, pi_usage)
+
+  opencode = scan_opencode_usage(scan_age)
+  if opencode is not None:
+    stats = merge_stats(stats, opencode)
+
+  # The top-level plan and limits stay the default account's, so a reader
+  # that predates accounts[] still gets the record it always did.
+  primary = accounts[0]
+  record = {
+    "schemaVersion": 1,
+    "id": AGENT_ID,
+    "name": AGENT_NAME,
+    "updatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
+    "ready": number(stats.get("totalPrompts")) > 0 or any(a["limits"] for a in accounts),
+    "hasLocalStats": True,
+    "tierLabel": primary["tierLabel"],
+    "usageStatusText": primary["usageStatusText"],
+    "authHelpText": primary["authHelpText"],
+    "limits": primary["limits"],
+    "accountEnv": "CLAUDE_CONFIG_DIR",
+    "accounts": accounts,
+  }
+  if any(a.get("retryAdvised") for a in accounts):
+    record["retryAdvised"] = True
+  record.update(stats)
+  print(json.dumps(record, separators=(",", ":"), sort_keys=True))
+  return 0
+
+
+if __name__ == "__main__":
+  raise SystemExit(main())

@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "pins": [
+    {
+      "name": "Kitty",
+      "icon": "kitty",
+      "command": "kitty",
+      "windowClass": "kitty",
+      "separator": false
+    },
+    {
+      "name": "Firefox",
+      "icon": "firefox",
+      "command": "firefox",
+      "windowClass": "firefox",
+      "separator": false
+    },
+    {
+      "name": "Files",
+      "icon": "system-file-manager",
+      "command": "dolphin",
+      "windowClass": "org.kde.dolphin",
+      "separator": false
+    },
+    {
+      "name": "Spotify",
+      "icon": "spotify-client",
+      "command": "spotify",
+      "windowClass": "spotify",
+      "separator": false
+    },
+    {
+      "name": "Vesktop",
+      "icon": "vesktop",
+      "command": "vesktop",
+      "windowClass": "vesktop",
+      "separator": false
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+porsche-919.png: "Porsche Team - Porsche 919 Hybrid -1" by Kevin Decherf (Nantes, France),
+CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0).
+Source: https://commons.wikimedia.org/wiki/File:Porsche_Team_-_Porsche_919_Hybrid_-1_(27191064873).jpg
+Changes: cropped tighter around the car, contrast/saturation raised, edges faded. Shared under the same license.

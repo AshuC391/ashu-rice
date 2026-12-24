@@ -1,0 +1,92 @@
+# Required packages from the official Arch repos.
+# install.sh installs these with:  sudo pacman -S --needed - < packages/pacman.txt
+# One per line; text after # is a note on what uses it.
+
+# Desktop
+hyprland                       # the compositor; config is ~/.config/hypr/hyprland.lua
+hypridle                       # dim / lock / sleep when idle (hypr/hypridle.conf)
+hyprpicker                     # colour picker
+hyprshot                       # screenshots
+hyprsunset                     # night light (bar > display panel)
+xdg-desktop-portal-hyprland    # screen sharing, file pickers
+xdg-desktop-portal-gtk
+quickshell                     # draws the bar, dock, launcher, lock screen, panels
+qt5-wayland
+qt6-wayland
+qt6-imageformats               # webp etc. in Quickshell
+qt6-5compat
+qt6-svg
+qt6-tools                      # qdbus6
+kimageformats
+polkit
+gnome-keyring
+python-gobject                 # the polkit password prompt (scripts/polkit-agent.py)
+sddm                           # login screen (theme in local/share/hyprahaan-sddm)
+
+# Sound, network, bluetooth, power (bar panels)
+pipewire
+pipewire-pulse
+pipewire-alsa
+wireplumber
+libpulse
+networkmanager
+bluez
+bluez-utils
+upower
+brightnessctl
+playerctl
+
+# Terminal and shell
+kitty
+zsh
+zsh-autosuggestions
+zsh-syntax-highlighting
+starship
+fastfetch
+btop
+cava                           # audio visualiser, recoloured with the wallpaper
+
+# Tools the shell and scripts call
+wl-clipboard
+jq
+socat
+fd
+fzf
+grim
+slurp
+imagemagick
+libvips                        # wallpaper carousel thumbnails
+swaybg                         # wallpaper during startup
+tesseract                      # OCR a screen region
+tesseract-data-eng
+ffmpeg
+gpu-screen-recorder            # SUPER+Print screen recording
+poppler                        # PDF previews in the launcher
+libnotify
+glib2
+lua                            # luac, to syntax-check hyprland.lua
+libqalculate                   # calculator in the launcher
+inotify-tools
+wtype
+bubblewrap                     # sandbox for the Codex engine in EVE
+python
+git
+
+# Look and feel
+breeze
+breeze-icons
+papirus-icon-theme
+adw-gtk-theme                  # GTK apps follow the wallpaper colours
+plasma-integration             # Qt apps follow the wallpaper colours
+plasma-workspace               # plasma-apply-colorscheme, used for that
+kconfig
+xsettingsd
+ttf-jetbrains-mono-nerd
+noto-fonts
+noto-fonts-emoji
+
+# Default apps (change in Settings > Setup > Defaults)
+firefox
+dolphin
+okular
+neovim                         # default terminal editor (ui.conf DEFAULT_EDITOR)
