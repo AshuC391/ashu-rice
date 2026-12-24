@@ -83,6 +83,10 @@ reminders, EVE history in `eve/`). Colours: `~/.cache/wal/`.
 - Per-device input settings must be `hl.device({ name = ..., ... })`; a `device` key inside `hl.config` is ignored.
 - `hyprctl dispatch` takes a Lua expression here, e.g. `hyprctl dispatch 'hl.dsp.exec_cmd("kitty")'`.
 - Bind flags are `repeating`, `locked`, `release`, `transparent`.
+- Any key press ends a mouse drag (hard-coded in Hyprland 0.57), so SUPER+1…0 can't carry a
+  dragged window; SUPER+scroll doesn't end it (`scroll_workspace()` in `hyprland.lua`).
+- `list-keybinds.sh` expects a function bind's body on the following lines: write
+  `hl.bind(key, function()` / body / `end)`, not on one line.
 - `pgrep -f` / `pkill -f` match their own wrapper shell; use PIDs or `pgrep -x`.
 - To test QML changes, copy `~/.config/shell` to a temp dir and run `qs -p <copy>`, but **remove
   `Launcher {}` and `MacShell {}` from the copy's `shell.qml`**: they delete and re-create the live

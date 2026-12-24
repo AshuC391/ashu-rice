@@ -106,6 +106,7 @@ The most used ones:
 | SUPER+S | Scratchpad (hidden workspace) |
 | ALT+Tab | Window switcher |
 | SUPER+drag / SUPER+right-drag | Move / resize a window with the mouse |
+| SUPER+scroll | Next / previous workspace (1–10, empty ones too). While dragging a window, scroll to carry it to another workspace |
 | SUPER+SHIFT+L | Window mode: floating, tiling, scrolling |
 | SUPER+Y | Wallpaper carousel |
 | SUPER+SHIFT+Y | Settings |

@@ -916,10 +916,25 @@ hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:mag
 hl.bind("SUPER + X", hl.dsp.window.move({ workspace = "special:magic", follow = false }))
 
 -- Scroll through workspaces with mainMod + scroll
+-- [ashu] 2026-12-25: steps through 1-10 including EMPTY workspaces (was
+-- "e+1"/"e-1", which only visited ones with windows), stopping at the ends.
+-- Scrolling doesn't end a SUPER+drag, so a dragged window can be carried to
+-- any workspace, empty ones too (a key press would drop it: Hyprland ends drags on any key press).
+local function scroll_workspace(step)
+    local ws = hl.get_active_workspace()
+    local id = ws and ws.id
+    if not id or id < 1 or id > 10 then return end  -- special/named: do nothing
+    local target = math.max(1, math.min(10, id + step))
+    if target ~= id then hl.dispatch(hl.dsp.focus({ workspace = target })) end
+end
 -- desc: Next workspace
-hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
+hl.bind(mainMod .. " + mouse_down", function()
+    scroll_workspace(1)
+end)
 -- desc: Previous workspace
-hl.bind(mainMod .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
+hl.bind(mainMod .. " + mouse_up", function()
+    scroll_workspace(-1)
+end)
 
 -- Macswitcher
 -- desc: Next window in the switcher
