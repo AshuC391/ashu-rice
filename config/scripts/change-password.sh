@@ -54,10 +54,10 @@ ME="$(id -un)"
 # 0-byte leftovers were found sitting in $XDG_RUNTIME_DIR. They were empty
 # (the trap had truncated before it was cut short) so nothing leaked, but a
 # file named like this should never outlive the run that made it.
-find "$RUNTIME" -maxdepth 1 -name '.hyprahaan-chpw.*' -mmin +2 -delete 2>/dev/null || true
-find "$RUNTIME" -maxdepth 1 -name '.hyprahaan-chpwask.*' -mmin +2 -delete 2>/dev/null || true
-PASSFILE="$(mktemp "$RUNTIME/.hyprahaan-chpw.XXXXXX")"
-ASKPASS="$(mktemp "$RUNTIME/.hyprahaan-chpwask.XXXXXX")"
+find "$RUNTIME" -maxdepth 1 -name '.ashu-rice-chpw.*' -mmin +2 -delete 2>/dev/null || true
+find "$RUNTIME" -maxdepth 1 -name '.ashu-rice-chpwask.*' -mmin +2 -delete 2>/dev/null || true
+PASSFILE="$(mktemp "$RUNTIME/.ashu-rice-chpw.XXXXXX")"
+ASKPASS="$(mktemp "$RUNTIME/.ashu-rice-chpwask.XXXXXX")"
 
 cleanup() {
     [ -f "$PASSFILE" ] && : >"$PASSFILE"

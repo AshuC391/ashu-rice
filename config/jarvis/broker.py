@@ -24,7 +24,7 @@ Approvals use chat.py's existing channel: a `.ask` file in EVE_ASK_DIR,
 which chat.py turns into a card on the bar, answered with `.ans`. Claude
 itself cannot write there — it has no tool that writes files.
 
-Every call is appended to $XDG_STATE_HOME/hyprahaan/eve/audit.jsonl: tool,
+Every call is appended to $XDG_STATE_HOME/ashu-rice/eve/audit.jsonl: tool,
 arguments, decision, outcome.
 
 Since 2026-11-03 this is EVE's only kit (Basic, with its shell, is gone) and
@@ -59,7 +59,7 @@ QS = os.environ.get("EVE_QS") or str(HOME / ".config/shell")
 # act.py reads these at import: send its IPC calls to the shell that started
 # EVE (a repo instance while testing), and its scripts from the same tree.
 os.environ.setdefault("JARVIS_QS", QS)
-STATE = Path(os.environ.get("XDG_STATE_HOME") or HOME / ".local/state") / "hyprahaan/eve"
+STATE = Path(os.environ.get("XDG_STATE_HOME") or HOME / ".local/state") / "ashu-rice/eve"
 AUDIT = STATE / "audit.jsonl"
 ASK_WAIT = 600
 # Claude, which started this broker. An interrupt (right click on the orb)

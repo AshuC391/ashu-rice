@@ -59,7 +59,7 @@ SELF_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 PAL_DIR="$SELF_DIR/palettes"
 CONF="${XDG_CONFIG_HOME:-$HOME/.config}/scripts/ui.conf"
 CAVA_CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}/cava/config"
-WALLPAPER_STATE="${XDG_STATE_HOME:-$HOME/.local/state}/hyprahaan/wallpaper"
+WALLPAPER_STATE="${XDG_STATE_HOME:-$HOME/.local/state}/ashu-rice/wallpaper"
 SCRIPT_DIR_SDDM="$(dirname "$(realpath "$0")")"   # [ashu] for sddm-sync.sh
 # Only a fallback now, for a machine updated but not yet restarted: hyprpaper
 # was replaced by macshell/Wallpaper.qml on 2026-09-14 and nothing writes this
@@ -71,7 +71,7 @@ HYPRPAPER_CONF="${XDG_CONFIG_HOME:-$HOME/.config}/hypr/hyprpaper.conf"
 # helper means that setup never ran, and the browsers are simply left alone.
 # Both overridable so the logic can be exercised against scratch paths; the
 # dirs are only READ here, to skip a write that would change nothing.
-BROWSER_POLICY_HELPER="${BROWSER_POLICY_HELPER:-/usr/local/bin/hyprahaan-browser-policy}"
+BROWSER_POLICY_HELPER="${BROWSER_POLICY_HELPER:-/usr/local/bin/ashu-rice-browser-policy}"
 BROWSER_POLICY_DIRS="${BROWSER_POLICY_DIRS:-/etc/chromium/policies/managed /etc/brave/policies/managed}"
 
 # The wallpaper-derived palette. Not a file in palettes/ — it is the ONE entry
@@ -256,7 +256,7 @@ browser_theme() {
     for dir in $BROWSER_POLICY_DIRS; do
         [ -d "$dir" ] || continue
         any=1
-        [ "$(cat "$dir/hyprahaan-theme.json" 2>/dev/null)" = "$json" ] || stale=1
+        [ "$(cat "$dir/ashu-rice-theme.json" 2>/dev/null)" = "$json" ] || stale=1
     done
     [ "$any" = 1 ] && [ "$stale" = 1 ] || return 0
 
@@ -283,7 +283,7 @@ browser_theme() {
 #
 # prefer-light rather than default: "no preference" makes Chromium fall back to
 # the GTK theme's name, which still says dark. The test is neovim's
-# (lua/hyprahaan/theme.lua is_light): WCAG relative luminance of the background
+# (lua/ashu-rice/theme.lua is_light): WCAG relative luminance of the background
 # over 0.4, measured because colors.json carries no light/dark flag. Same rule
 # in both places means the editor and the browser can never disagree.
 color_scheme() {

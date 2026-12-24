@@ -1818,7 +1818,7 @@ Scope {
 
     // The `scripts` dir that sits BESIDE this shell config, never a fixed path.
     // From ~/.config/shell that resolves to ~/.config/scripts; from
-    // ~/projects/hyprahaan/taskbar it resolves to the repo's own scripts/. So a
+    // ~/projects/ashu-rice/taskbar it resolves to the repo's own scripts/. So a
     // second instance launched out of the repo exercises the repo's scripts —
     // exactly what step 2 of CLAUDE.md's workflow needs — with no deploy and no
     // path special-casing.
@@ -1882,7 +1882,7 @@ Scope {
 
     readonly property string agentsUsageDir:
         (Quickshell.env("XDG_STATE_HOME") || root.homeDir + "/.local/state")
-        + "/hyprahaan/agents/usage"
+        + "/ashu-rice/agents/usage"
 
     // The collectors live beside this shell config — see sideScriptDir, which
     // is what makes a repo-path instance run the repo's own collectors.

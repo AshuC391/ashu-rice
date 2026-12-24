@@ -1,6 +1,6 @@
 import Quickshell
 
-// hyprahaan's shell — the whole user-facing desktop in one Quickshell process.
+// ashu-rice's shell — the whole user-facing desktop in one Quickshell process.
 //
 // ── Why one process ───────────────────────────────────────────────────────
 // It was three: macshell (dock + Alt-Tab switcher + wallpaper), taskbar (bar,

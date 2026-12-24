@@ -13,7 +13,7 @@ pragma Singleton
 // sort by when they were checked, not when they were made. Unchecking one puts
 // it back among the open tasks at its original place.
 //
-// Stored in $XDG_STATE_HOME/hyprahaan/todos.json, through FileView for the
+// Stored in $XDG_STATE_HOME/ashu-rice/todos.json, through FileView for the
 // reasons the reminders store gives in Bar.qml (an ordered write queue; a
 // Process per save lost writes), with watchChanges so a repo instance and the
 // live one agree while both are up.
@@ -220,7 +220,7 @@ Singleton {
 
     readonly property string path:
         (Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state")
-        + "/hyprahaan/todos.json"
+        + "/ashu-rice/todos.json"
 
     property bool _retried: false
     function save() { store.setText(JSON.stringify(items)) }

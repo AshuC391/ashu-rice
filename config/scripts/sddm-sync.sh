@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # sddm-sync.sh — keep the SDDM login screen on the current wallpaper and colours.
 #
-# [ashu] Added 2026-12-03; not part of upstream hyprahaan.
+# [ashu] Added 2026-12-03.
 #
-# The login theme lives in /usr/share/sddm/themes/hyprahaan (root-owned) and is
+# The login theme lives in /usr/share/sddm/themes/ashu-rice (root-owned) and is
 # drawn by the `sddm` user, which cannot read anything under ~ (mode 700). So it
 # reads its overrides from theme.conf.user, which is a symlink (made once, with
-# sudo) into /var/lib/hyprahaan-sddm/ — a directory owned by this user and
+# sudo) into /var/lib/ashu-rice-sddm/ — a directory owned by this user and
 # readable by everyone. This script refreshes that directory: a copy of the
 # current wallpaper and a theme.conf.user naming it plus the pywal foreground
 # and accent. SDDM follows the symlink and lets .user override theme.conf
@@ -16,8 +16,8 @@
 # fanout after a palette change. Safe to run any time; does nothing (exit 0)
 # if the directory was never set up.
 set -uo pipefail
-DEST=/var/lib/hyprahaan-sddm
-STATE="${XDG_STATE_HOME:-$HOME/.local/state}/hyprahaan/wallpaper"
+DEST=/var/lib/ashu-rice-sddm
+STATE="${XDG_STATE_HOME:-$HOME/.local/state}/ashu-rice/wallpaper"
 COLORS="$HOME/.cache/wal/colors.json"
 
 [ -d "$DEST" ] && [ -w "$DEST" ] || exit 0

@@ -1,7 +1,7 @@
 import QtQuick
 
 // THE FIRST-RUN SEED, not the dock. What is actually pinned lives in
-// ~/.local/state/hyprahaan/dock-pins.json and is edited by right-clicking an
+// ~/.local/state/ashu-rice/dock-pins.json and is edited by right-clicking an
 // icon — see DockPins.qml, which reads this file exactly once, on a machine
 // that has no store yet.
 //

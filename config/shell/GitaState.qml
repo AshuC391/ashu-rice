@@ -23,10 +23,10 @@ pragma Singleton
 //
 // The text is NOT in this repo (it is the BBT's; the repo is mirrored to a
 // public one). scripts/gita-from-pdf.py builds it from a PDF of the book into
-// $XDG_DATA_HOME/hyprahaan/gita.json. It is parsed on first open, not at
+// $XDG_DATA_HOME/ashu-rice/gita.json. It is parsed on first open, not at
 // startup — ~2 MB of JSON the shell has no reason to hold until it is read.
 //
-// Place and the reading log live in $XDG_STATE_HOME/hyprahaan/gita.json,
+// Place and the reading log live in $XDG_STATE_HOME/ashu-rice/gita.json,
 // through FileView as TodoState does.
 
 import QtQuick
@@ -79,7 +79,7 @@ Singleton {
     property bool missing: false
     readonly property string dataPath:
         (Quickshell.env("XDG_DATA_HOME") || Quickshell.env("HOME") + "/.local/share")
-        + "/hyprahaan/gita.json"
+        + "/ashu-rice/gita.json"
     // The builder, as deployed — what the empty state tells you to run.
     readonly property string buildCmd: "python3 ~/.config/scripts/gita-from-pdf.py <book.pdf>"
     property bool _wanted: false
@@ -375,7 +375,7 @@ Singleton {
     // ── persistence ───────────────────────────────────────────────────────
     readonly property string statePath:
         (Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state")
-        + "/hyprahaan/gita.json"
+        + "/ashu-rice/gita.json"
     property bool _retried: false
     property bool _stateLoaded: false
     function save() {

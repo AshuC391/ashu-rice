@@ -7,7 +7,7 @@ Parts of this repo are based on other people's work, under licenses that require
 The glass look and several components are adapted from https://github.com/43PR/dotfiles:
 `config/shell/Theme.qml` (glass tokens), `Finder.qml`, `AppIndex.qml`, `AppSwitcher.qml`,
 `SettingsPanel.qml`, `WallCarousel.qml`, `PowerOrbs.qml`, `config/lockscreen/LockSurface.qml`,
-`LockContext.qml`, and the login theme `local/share/hyprahaan-sddm/hyprahaan/Main.qml`.
+`LockContext.qml`, and the login theme `local/share/ashu-rice-sddm/ashu-rice/Main.qml`.
 
 ```
 MIT License

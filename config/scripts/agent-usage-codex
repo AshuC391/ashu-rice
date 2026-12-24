@@ -3,7 +3,7 @@
 # Adapted from omarchy's bin/omarchy-agent-usage-codex
 #   (MIT — github.com/basecamp/omarchy @ quattro)
 # by scripts/agent-collector-install.sh. Changed: their CLI metadata lines
-# dropped, and the 'hyprahaan' namespace substituted for 'omarchy' in the paths
+# dropped, and the 'ashu-rice' namespace substituted for 'omarchy' in the paths
 # this install owns. The collection logic is untouched, so an upstream fix
 # can be diffed straight in.
 """Collect Codex usage into one display-ready JSON record.
@@ -345,7 +345,7 @@ def scan_native_codex_sessions():
 
 
 def cache_root():
-  root = Path(os.environ.get("XDG_CACHE_HOME") or (Path.home() / ".cache")) / "hyprahaan" / "agent-usage"
+  root = Path(os.environ.get("XDG_CACHE_HOME") or (Path.home() / ".cache")) / "ashu-rice" / "agent-usage"
   root.mkdir(parents=True, exist_ok=True)
   return root
 

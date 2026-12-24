@@ -43,10 +43,10 @@ umask 077
 # 0-byte leftovers were found sitting in $XDG_RUNTIME_DIR. They were empty
 # (the trap had truncated before it was cut short) so nothing leaked, but a
 # file named like this should never outlive the run that made it.
-find "$RUNTIME" -maxdepth 1 -name '.hyprahaan-auth.*' -mmin +2 -delete 2>/dev/null || true
-find "$RUNTIME" -maxdepth 1 -name '.hyprahaan-askpass.*' -mmin +2 -delete 2>/dev/null || true
-PASSFILE="$(mktemp "$RUNTIME/.hyprahaan-auth.XXXXXX")"
-ASKPASS="$(mktemp "$RUNTIME/.hyprahaan-askpass.XXXXXX")"
+find "$RUNTIME" -maxdepth 1 -name '.ashu-rice-auth.*' -mmin +2 -delete 2>/dev/null || true
+find "$RUNTIME" -maxdepth 1 -name '.ashu-rice-askpass.*' -mmin +2 -delete 2>/dev/null || true
+PASSFILE="$(mktemp "$RUNTIME/.ashu-rice-auth.XXXXXX")"
+ASKPASS="$(mktemp "$RUNTIME/.ashu-rice-askpass.XXXXXX")"
 
 cleanup() {
     # Overwrite before unlinking. On tmpfs the pages are freed either way, but

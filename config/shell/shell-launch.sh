@@ -28,6 +28,6 @@ pkill -9 -f "socat UNIX-LISTEN:/tmp/finder.sock" 2>/dev/null
 pkill -9 -f "socat UNIX-LISTEN:/tmp/macswitcher.sock" 2>/dev/null
 pkill -9 -f "wl-paste --watch.*finder/clipboard" 2>/dev/null
 # [ashu] StateDir's watcher outlives a killed shell too
-pkill -f "^inotifywait -m .*/hyprahaan\$" 2>/dev/null
+pkill -f "^inotifywait -m .*/ashu-rice\$" 2>/dev/null
 sleep 0.2
 exec quickshell -c ~/.config/shell

@@ -100,7 +100,7 @@ OLD_CWD = HOME / "projects"
 # from a terminal got FileNotFoundError on every turn (2026-10-21). Same
 # fallback act.py uses.
 CLAUDE = shutil.which("claude") or str(HOME / ".local/bin/claude")
-STATE = Path(os.environ.get("XDG_STATE_HOME") or HOME / ".local/state") / "hyprahaan/eve"
+STATE = Path(os.environ.get("XDG_STATE_HOME") or HOME / ".local/state") / "ashu-rice/eve"
 INDEX = STATE / "sessions.json"
 UICONF = Path(os.environ.get("XDG_CONFIG_HOME") or HOME / ".config") / "scripts/ui.conf"
 

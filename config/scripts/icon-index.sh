@@ -44,7 +44,7 @@ THEME="${THEME:-Papirus-Dark}"
 # serve the last result unless some icon directory (depth <= 3, which reaches
 # <theme>/<size>/apps), pixmaps, the flatpak exports or ui.conf is newer than
 # it. That check is ~20 ms. Delete the cache file to force a rebuild.
-CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/hyprahaan"
+CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/ashu-rice"
 CACHE="$CACHE_DIR/icon-index-${THEME//\//_}.txt"
 UICONF="${XDG_CONFIG_HOME:-$HOME/.config}/scripts/ui.conf"
 cache_fresh() {

@@ -271,7 +271,7 @@ Singleton {
     // ── persistence ───────────────────────────────────────────────────────
     readonly property string path:
         (Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state")
-        + "/hyprahaan/reminders.json"
+        + "/ashu-rice/reminders.json"
 
     // Saving goes through FileView, which owns an ordered job queue, and NOT
     // through a Process per save. The Process version silently lost writes:

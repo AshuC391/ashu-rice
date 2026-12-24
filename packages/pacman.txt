@@ -21,7 +21,7 @@ kimageformats
 polkit
 gnome-keyring
 python-gobject                 # the polkit password prompt (scripts/polkit-agent.py)
-sddm                           # login screen (theme in local/share/hyprahaan-sddm)
+sddm                           # login screen (theme in local/share/ashu-rice-sddm)
 
 # Sound, network, bluetooth, power (bar panels)
 pipewire

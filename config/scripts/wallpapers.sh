@@ -72,7 +72,7 @@ set -uo pipefail
 # expect any of them to be EMPTY.
 #
 # ── They resolve to the SAME directory, and that is recent ───────────────
-# Until 2026-09-19 the themed tree lived in ~/.local/share/hyprahaan/wallpapers
+# Until 2026-09-19 the themed tree lived in ~/.local/share/ashu-rice/wallpapers
 # and the split was by root. Ahaan moved it in beside his own — one place for
 # wallpapers, which is what a person looking for a wallpaper expects. The two
 # names stay because the DISTINCTION did not go away, only the second root: it
@@ -95,7 +95,7 @@ set -uo pipefail
 # it was of a downloaded set.
 WALL_DIR="${WALLPAPER_DIR:-$HOME/Pictures/wallpapers}"
 THEME_DIR="${THEME_BG_DIR:-$WALL_DIR}"
-STATE="${XDG_STATE_HOME:-$HOME/.local/state}/hyprahaan/wallpaper"
+STATE="${XDG_STATE_HOME:-$HOME/.local/state}/ashu-rice/wallpaper"
 
 # What counts as a wallpaper: what Qt can draw.
 #
@@ -140,7 +140,7 @@ files_mine() {
 # ANCHORED to $THEME_DIR, and that is not fussiness. The obvious spelling,
 # -not -path '*/.*/*', tests the whole ABSOLUTE path, so it also matches every
 # hidden component above the tree — which silently returned zero themed files
-# for as long as this tree lived in ~/.local/share/hyprahaan/wallpapers, since
+# for as long as this tree lived in ~/.local/share/ashu-rice/wallpapers, since
 # `.local` is one. Measured: 17 rows instead of 57. The move to
 # ~/Pictures/wallpapers would have hidden that by removing the only hidden
 # component, so the seam is what has to stay correct, not the default.

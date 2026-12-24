@@ -167,7 +167,7 @@ PkPanel {
     // rule skips suspending while this flag file exists; dimming, the lock
     // and screen-off still happen, and the power menu's Sleep is untouched.
     // A file, so the choice survives reboots and needs no hypridle restart.
-    readonly property string noSleepFlag: Quickshell.env("HOME") + "/.local/state/hyprahaan/idle-sleep-off"
+    readonly property string noSleepFlag: Quickshell.env("HOME") + "/.local/state/ashu-rice/idle-sleep-off"
     property bool idleSleep: true
     Process {
         id: sleepRead

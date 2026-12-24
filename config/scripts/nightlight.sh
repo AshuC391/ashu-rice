@@ -26,7 +26,7 @@
 # no hyprsunset in it is off, and that is the honest answer.
 set -euo pipefail
 
-STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/hyprahaan"
+STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/ashu-rice"
 STATE="$STATE_DIR/nightlight"
 
 DEFAULT_TEMP=4000

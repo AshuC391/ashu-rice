@@ -18,13 +18,13 @@
 #  - one python pass hashes every path (was stat + md5sum + cut per file,
 #    ~330 ms for 65 wallpapers).
 #
-# Cache: ~/.cache/hyprahaan/wall-cards/<md5 of "path mtime">.jpg — a changed
+# Cache: ~/.cache/ashu-rice/wall-cards/<md5 of "path mtime">.jpg — a changed
 # file gets a new thumbnail, and stale ones are harmless. (The old 800 px
 # ones in wall-thumbs/ are no longer used.)
 
 set -uo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
-cache="${XDG_CACHE_HOME:-$HOME/.cache}/hyprahaan/wall-cards"
+cache="${XDG_CACHE_HOME:-$HOME/.cache}/ashu-rice/wall-cards"
 mkdir -p "$cache"
 
 coll="${2:-all}"

@@ -16,7 +16,7 @@ import "."
 // so it lives in a file now and DockModel.qml is only the first-run seed.
 //
 // ── Where the file is, and why not ~/.config ──────────────────────────────
-// ~/.local/state/hyprahaan/dock-pins.json, beside the nightlight temperature
+// ~/.local/state/ashu-rice/dock-pins.json, beside the nightlight temperature
 // and the agent usage records, for the two reasons those are there:
 //   * backup_configs.sh mirrors ~/.config/shell into a PUBLIC repo. A pin
 //     list is this machine's apps, not the desktop's design.
@@ -46,7 +46,7 @@ QtObject {
 
     readonly property string _home: Quickshell.env("HOME") || ""
     readonly property string dir:
-        (Quickshell.env("XDG_STATE_HOME") || root._home + "/.local/state") + "/hyprahaan"
+        (Quickshell.env("XDG_STATE_HOME") || root._home + "/.local/state") + "/ashu-rice"
     readonly property string path: root.dir + "/dock-pins.json"
 
     // The seed for a machine that has never had this file: whatever

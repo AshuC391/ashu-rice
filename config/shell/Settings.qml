@@ -32,7 +32,7 @@ QtObject {
     // The `scripts` dir BESIDE this shell config, never a fixed path — the same
     // rule (and the same reasoning) as the taskbar's sideScriptDir. From
     // ~/.config/shell that resolves to ~/.config/scripts; from
-    // ~/projects/hyprahaan/finder it resolves to the repo's own scripts/. So a
+    // ~/projects/ashu-rice/finder it resolves to the repo's own scripts/. So a
     // second instance launched out of the repo exercises the repo's scripts,
     // which is exactly what step 2 of CLAUDE.md's workflow needs, with no
     // deploy and no path special-casing.

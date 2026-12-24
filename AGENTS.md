@@ -40,17 +40,17 @@ config), Quickshell 0.3.x.
 | Repo | Installed | Notes |
 |---|---|---|
 | `config/hypr/hyprland.lua` | `~/.config/hypr/` | Active Hyprland config (Lua, not hyprlang). Startup in `hl.on("hyprland.start")`. |
-| `config/hypr/hypridle.conf` | same | Idle: dim 3 min, lock 5, screen off, sleep 30 (skipped while `~/.local/state/hyprahaan/idle-sleep-off` exists). |
+| `config/hypr/hypridle.conf` | same | Idle: dim 3 min, lock 5, screen off, sleep 30 (skipped while `~/.local/state/ashu-rice/idle-sleep-off` exists). |
 | `config/shell/` | `~/.config/shell/` | Quickshell desktop. Entry `shell.qml`; launched by `shell-launch.sh`. |
 | `config/lockscreen/` | `~/.config/lockscreen/` | Separate Quickshell config (WlSessionLock), started by `lockscreen-launch.sh`. |
 | `config/scripts/` | `~/.config/scripts/` | Helpers + preference files `ui.conf`, `window.conf`, `keybinds.conf`, `monitors.conf`, `hardware.env`. |
 | `config/jarvis/` | `~/.config/jarvis/` | EVE backend: `chat.py` (sessions, engines), `broker.py` (desktop tools), `policy.py` (secret filter). |
 | `config/wal/templates/` | `~/.config/wal/templates/` | pywal templates (Hyprland colours, etc.). |
-| `local/share/hyprahaan-sddm/` | `~/.local/share/` | SDDM theme source; installed copy is `/usr/share/sddm/themes/hyprahaan/`. |
+| `local/share/ashu-rice-sddm/` | `~/.local/share/` | SDDM theme source; installed copy is `/usr/share/sddm/themes/ashu-rice/`. |
 | `system/etc/sddm.conf.d/` | `/etc/sddm.conf.d/` | Selects the SDDM theme (sudo step). |
-| `state/hyprahaan/dock-pins.json` | `~/.local/state/hyprahaan/` | Initial dock pins; only copied if missing. |
+| `state/ashu-rice/dock-pins.json` | `~/.local/state/ashu-rice/` | Initial dock pins; only copied if missing. |
 
-Runtime state: `~/.local/state/hyprahaan/` (`wallpaper` = current image path, dock pins, todos, notes,
+Runtime state: `~/.local/state/ashu-rice/` (`wallpaper` = current image path, dock pins, todos, notes,
 reminders, EVE history in `eve/`). Colours: `~/.cache/wal/`.
 
 ## How things connect
@@ -76,7 +76,7 @@ reminders, EVE history in `eve/`). Colours: `~/.cache/wal/`.
 - Shell: restart with `setsid ~/.config/shell/shell-launch.sh </dev/null >/dev/null 2>&1 &`, then read the log:
   `qs log $(ls -t /run/user/$(id -u)/quickshell/by-id/*/log.qslog | head -1)`.
 - Screenshots: `grim /tmp/shot.png` (then look at it).
-- Login theme, without logging out: `sddm-greeter-qt6 --test-mode --theme /usr/share/sddm/themes/hyprahaan`.
+- Login theme, without logging out: `sddm-greeter-qt6 --test-mode --theme /usr/share/sddm/themes/ashu-rice`.
 
 ## Gotchas
 

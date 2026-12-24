@@ -32,7 +32,7 @@ PROBE_TIMEOUT_SECONDS = 40
 
 
 def cache_root():
-  root = Path(os.environ.get("XDG_CACHE_HOME") or (Path.home() / ".cache")) / "hyprahaan" / "agent-usage"
+  root = Path(os.environ.get("XDG_CACHE_HOME") or (Path.home() / ".cache")) / "ashu-rice" / "agent-usage"
   root.mkdir(parents=True, exist_ok=True)
   return root
 

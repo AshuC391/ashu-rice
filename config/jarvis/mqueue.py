@@ -38,7 +38,7 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve()
-STATE = Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local/state") / "hyprahaan/eve"
+STATE = Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local/state") / "ashu-rice/eve"
 QFILE = STATE / "mqueue.json"
 RUN = Path(os.environ.get("XDG_RUNTIME_DIR") or f"/run/user/{os.getuid()}")
 WLOCK = RUN / "eve-mqueue.watch.lock"     # held by the running watcher

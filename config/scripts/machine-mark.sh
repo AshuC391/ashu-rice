@@ -26,13 +26,13 @@
 set -uo pipefail
 
 log=/var/log/pacman.log
-cache_dir="${XDG_CACHE_HOME:-$HOME/.cache}/hyprahaan"
+cache_dir="${XDG_CACHE_HOME:-$HOME/.cache}/ashu-rice"
 gpu_cache="$cache_dir/machine-mark-gpu.json"
 here="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 # ~/.config/scripts when deployed, the repo's scripts/ when run from there;
 # either way palettes/ sits beside this file.
 pal_dir="$here/palettes"
-wall_state="${XDG_STATE_HOME:-$HOME/.local/state}/hyprahaan/wallpaper"
+wall_state="${XDG_STATE_HOME:-$HOME/.local/state}/ashu-rice/wallpaper"
 wall_dir="${WALLPAPER_DIR:-$HOME/Pictures/wallpapers}"
 
 for tool in fastfetch jq gawk; do

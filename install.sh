@@ -101,14 +101,14 @@ backup() {  # backup <path under $HOME>
     info "saved ~/$1"
 }
 for p in "$REPO"/config/*; do backup ".config/$(basename "$p")"; done
-backup ".local/share/hyprahaan-sddm"
+backup ".local/share/ashu-rice-sddm"
 
 bold "4. Copying the configs"
-run mkdir -p "$HOME/.config" "$HOME/.local/share" "$HOME/.local/state/hyprahaan"
+run mkdir -p "$HOME/.config" "$HOME/.local/share" "$HOME/.local/state/ashu-rice"
 run cp -a "$REPO/config/." "$HOME/.config/"
 run cp -a "$REPO/local/share/." "$HOME/.local/share/"
 # Your dock: only the first time, so a re-run never resets your pins.
-[ -e "$HOME/.local/state/hyprahaan/dock-pins.json" ] || run cp "$REPO/state/hyprahaan/dock-pins.json" "$HOME/.local/state/hyprahaan/"
+[ -e "$HOME/.local/state/ashu-rice/dock-pins.json" ] || run cp "$REPO/state/ashu-rice/dock-pins.json" "$HOME/.local/state/ashu-rice/"
 # A few files need your real home folder written into them.
 if [ $DRY = 0 ]; then
     grep -rl '@HOME@' "$REPO/config" | while read -r f; do
@@ -145,13 +145,13 @@ fi
 # ── 7. steps that need sudo ──────────────────────────────────────────────────
 bold "7. System steps (each asks first; they need sudo)"
 if pacman -Qq sddm >/dev/null 2>&1 && ask "Install the matching login screen (SDDM theme)?"; then
-    run sudo cp -r "$HOME/.local/share/hyprahaan-sddm/hyprahaan" /usr/share/sddm/themes/
-    run sudo mkdir -p /etc/sddm.conf.d /var/lib/hyprahaan-sddm
-    run sudo chown "$USER": /var/lib/hyprahaan-sddm
-    run sudo cp "$REPO/system/etc/sddm.conf.d/zz-hyprahaan.conf" /etc/sddm.conf.d/
+    run sudo cp -r "$HOME/.local/share/ashu-rice-sddm/ashu-rice" /usr/share/sddm/themes/
+    run sudo mkdir -p /etc/sddm.conf.d /var/lib/ashu-rice-sddm
+    run sudo chown "$USER": /var/lib/ashu-rice-sddm
+    run sudo cp "$REPO/system/etc/sddm.conf.d/zz-ashu-rice.conf" /etc/sddm.conf.d/
     run "$HOME/.config/scripts/sddm-sync.sh" || true
-    run sudo ln -sf /var/lib/hyprahaan-sddm/theme.conf.user /usr/share/sddm/themes/hyprahaan/theme.conf.user
-    info "test it without logging out: sddm-greeter-qt6 --test-mode --theme /usr/share/sddm/themes/hyprahaan"
+    run sudo ln -sf /var/lib/ashu-rice-sddm/theme.conf.user /usr/share/sddm/themes/ashu-rice/theme.conf.user
+    info "test it without logging out: sddm-greeter-qt6 --test-mode --theme /usr/share/sddm/themes/ashu-rice"
     if ! systemctl is-enabled -q sddm 2>/dev/null; then
         warn "SDDM is not your login manager yet. To switch: sudo systemctl disable <your current one> && sudo systemctl enable sddm"
     fi
@@ -183,9 +183,9 @@ if command -v vesktop >/dev/null || [ -d "$HOME/.config/vesktop" ]; then
     run mkdir -p "$(dirname "$s")"
     if [ $DRY = 0 ]; then
         if [ -s "$s" ]; then
-            tmpf="$(mktemp)"; jq '.enabledThemes = ((.enabledThemes // []) + ["hyprahaan-wal.theme.css"] | unique)' "$s" > "$tmpf" && mv "$tmpf" "$s"
+            tmpf="$(mktemp)"; jq '.enabledThemes = ((.enabledThemes // []) + ["ashu-rice-wal.theme.css"] | unique)' "$s" > "$tmpf" && mv "$tmpf" "$s"
         else
-            printf '{"enabledThemes": ["hyprahaan-wal.theme.css"]}\n' > "$s"
+            printf '{"enabledThemes": ["ashu-rice-wal.theme.css"]}\n' > "$s"
         fi
     fi
     info "Discord (Vesktop) uses the wallpaper theme"

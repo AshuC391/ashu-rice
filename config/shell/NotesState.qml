@@ -12,7 +12,7 @@ pragma Singleton
 // from `amount` and `wantHeight` below; this file owns the text.
 //
 // ONE page of plain text, not a list of notes: the ask was a scratch pad.
-// Stored as-is in $XDG_STATE_HOME/hyprahaan/notes.md, so it can be opened
+// Stored as-is in $XDG_STATE_HOME/ashu-rice/notes.md, so it can be opened
 // in an editor too, through FileView for the reminders store's reason (an
 // ordered write queue; a Process per save lost writes).
 //
@@ -89,7 +89,7 @@ Singleton {
 
     readonly property string path:
         (Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state")
-        + "/hyprahaan/notes.md"
+        + "/ashu-rice/notes.md"
 
     property bool _retried: false
     property var _store: FileView {

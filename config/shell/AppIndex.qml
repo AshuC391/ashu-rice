@@ -19,7 +19,7 @@ QtObject {
     // so the launcher can list apps before anything is typed (43PR's "recent").
     property var recent: []
     property var _recentFile: FileView {
-        path: (Quickshell.env("HOME") || "") + "/.local/state/hyprahaan/launcher-recent.json"
+        path: (Quickshell.env("HOME") || "") + "/.local/state/ashu-rice/launcher-recent.json"
         printErrors: false
         onLoaded: { try { root.recent = JSON.parse(text()) || [] } catch (e) { root.recent = [] } }
     }

@@ -63,7 +63,7 @@ gi.require_version("Polkit", "1.0")
 gi.require_version("PolkitAgent", "1.0")
 from gi.repository import GLib, Gio, Polkit, PolkitAgent  # noqa: E402
 
-OBJECT_PATH = "/org/hyprahaan/PolkitAgent"
+OBJECT_PATH = "/org/ashu-rice/PolkitAgent"
 AGENT_IFACE = "org.freedesktop.PolicyKit1.AuthenticationAgent"
 
 # The two methods polkitd calls on an agent. Declared by hand because this
@@ -530,7 +530,7 @@ def main():
     args = ap.parse_args()
 
     runtime = os.environ.get("XDG_RUNTIME_DIR", "/tmp")
-    sock = args.socket or os.path.join(runtime, "hyprahaan-polkit.sock")
+    sock = args.socket or os.path.join(runtime, "ashu-rice-polkit.sock")
 
     subject = process_subject(args.process) if args.process else session_subject()
     agent = Agent(sock, args.finder_socket, subject)

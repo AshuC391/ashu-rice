@@ -7,7 +7,7 @@
 #
 #   Every executable sibling named `agent-usage-<id>` is a collector. It prints
 #   ONE display-ready JSON record on stdout and exits 0. This script writes that
-#   record to  $XDG_STATE_HOME/hyprahaan/agents/usage/<id>.json  and the panel
+#   record to  $XDG_STATE_HOME/ashu-rice/agents/usage/<id>.json  and the panel
 #   draws whatever appears in that directory.
 #
 # So adding an agent never touches shell.qml: drop in `agent-usage-codex`, and
@@ -23,7 +23,7 @@
 set -u
 
 SELF_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
-USAGE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/hyprahaan/agents/usage"
+USAGE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/ashu-rice/agents/usage"
 mkdir -p "$USAGE_DIR" || exit 1
 
 flags=()

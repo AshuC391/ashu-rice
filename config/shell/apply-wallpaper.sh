@@ -38,7 +38,7 @@ fi
 # hours later.
 WALLPAPER_PATH="$(realpath -- "$WALLPAPER_PATH")"
 
-STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/hyprahaan"
+STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/ashu-rice"
 STATE="$STATE_DIR/wallpaper"
 
 # ── record it ────────────────────────────────────────────────────────────

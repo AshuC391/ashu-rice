@@ -246,8 +246,8 @@ Everything in [`config/`](config) is copied to `~/.config/` with the same name.
 | `config/gtk-3.0`, `gtk-4.0`, `xsettingsd`, `kded6rc` | `~/.config/` | Make GTK and Qt apps follow the wallpaper colours |
 | `config/vesktop/themes/` | `~/.config/vesktop/themes/` | Discord (Vesktop) theme, rewritten on every wallpaper change |
 | `config/voxtype/` | `~/.config/voxtype/` | Voice typing settings |
-| `local/share/hyprahaan-sddm/` | `~/.local/share/` (+ `/usr/share/sddm/themes/` if you agree) | Login screen theme |
-| `state/hyprahaan/dock-pins.json` | `~/.local/state/hyprahaan/` | The dock's starting apps (first install only) |
+| `local/share/ashu-rice-sddm/` | `~/.local/share/` (+ `/usr/share/sddm/themes/` if you agree) | Login screen theme |
+| `state/ashu-rice/dock-pins.json` | `~/.local/state/ashu-rice/` | The dock's starting apps (first install only) |
 | `system/etc/sddm.conf.d/` | `/etc/sddm.conf.d/` (if you agree) | Selects the login theme |
 | `packages/` | | Package lists the installer reads |
 
@@ -309,7 +309,7 @@ The installer offers each of these; all are off unless installed.
 | Hyprland config errors | `hyprctl configerrors` (empty = fine) |
 | Everything is grey / uncoloured | Pick a wallpaper with SUPER+Y (that builds the palette) |
 | "Quickshell was built against Qt …" warning | Rebuild/update the `quickshell` package after a Qt update |
-| Login screen looks wrong | Test it safely: `sddm-greeter-qt6 --test-mode --theme /usr/share/sddm/themes/hyprahaan`. To go back to the default from a TTY: `sudo rm /etc/sddm.conf.d/zz-hyprahaan.conf && sudo systemctl restart sddm` |
+| Login screen looks wrong | Test it safely: `sddm-greeter-qt6 --test-mode --theme /usr/share/sddm/themes/ashu-rice`. To go back to the default from a TTY: `sudo rm /etc/sddm.conf.d/zz-ashu-rice.conf && sudo systemctl restart sddm` |
 | Slow or choppy mouse in browser games | Keep the mouse's `sensitivity` at 0 in `hyprland.lua` and set speed with the mouse's DPI instead |
 
 ## Undo / uninstall
@@ -320,7 +320,7 @@ Your previous configs are in `~/ashu-rice-backup-<date>/`, in the same layout as
 cp -a ~/ashu-rice-backup-<date>/. ~/
 ```
 
-If you installed the login theme: `sudo rm /etc/sddm.conf.d/zz-hyprahaan.conf`.
+If you installed the login theme: `sudo rm /etc/sddm.conf.d/zz-ashu-rice.conf`.
 
 ## Using an AI agent to install it
 

@@ -4,7 +4,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 
-// One inotify watch over ~/.local/state/hyprahaan, for everything in this shell
+// One inotify watch over ~/.local/state/ashu-rice, for everything in this shell
 // that keeps state there.
 //
 // ── Why it exists ─────────────────────────────────────────────────────────
@@ -34,7 +34,7 @@ QtObject {
 
     readonly property string _home: Quickshell.env("HOME") || ""
     readonly property string dir:
-        (Quickshell.env("XDG_STATE_HOME") || root._home + "/.local/state") + "/hyprahaan"
+        (Quickshell.env("XDG_STATE_HOME") || root._home + "/.local/state") + "/ashu-rice"
 
     // Fired shortly after any close_write / moved_to / create in the directory.
     signal changed()

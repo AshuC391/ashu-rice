@@ -267,7 +267,7 @@ Rectangle {
     }
 
     Component.onCompleted: {
-        console.log("hyprahaan-sddm: loaded, sddm.login is " + typeof sddm.login)
+        console.log("ashu-rice-sddm: loaded, sddm.login is " + typeof sddm.login)
         password.forceActiveFocus()
     }
 }

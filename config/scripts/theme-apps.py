@@ -6,12 +6,12 @@
 # Reads ~/.cache/wal/colors.json and writes:
 #   Qt/KDE apps (Dolphin, Okular, Kate…)  a KDE colour scheme, applied with
 #       plasma-apply-colorscheme, which updates kdeglobals and tells running
-#       apps to repaint. Two alternating names (HyprahaanWalA/B) because the
+#       apps to repaint. Two alternating names (AshuRiceWalA/B) because the
 #       tool does nothing when asked for the scheme that is already set.
 #   GTK apps  ~/.cache/wal/gtk-wal.css (libadwaita named colours + CSS vars),
 #       @imported by ~/.config/gtk-{3,4}.0/gtk.css. GTK4/libadwaita apps take it
 #       on their next start; GTK3 apps only with the adw-gtk3 theme.
-#   Discord  a theme file for Vesktop / Vencord (hyprahaan-wal.theme.css),
+#   Discord  a theme file for Vesktop / Vencord (ashu-rice-wal.theme.css),
 #       live-reloaded by the client once enabled.
 #   Spotify  a [pywal] scheme in Spicetify's Dribbblish color.ini, then
 #       `spicetify refresh`; a running Spotify shows it after it restarts.
@@ -92,7 +92,7 @@ def kde(p):
     if kg.exists():
         m = re.search(r"^ColorScheme=(.*)$", kg.read_text(errors="ignore"), re.M)
         cur = m.group(1).strip() if m else ""
-    name = "HyprahaanWalB" if cur == "HyprahaanWalA" else "HyprahaanWalA"
+    name = "AshuRiceWalB" if cur == "AshuRiceWalA" else "AshuRiceWalA"
     neg, neu, pos = (218, 68, 83), (246, 116, 0), (39, 174, 96)
 
     def sect(title, back, alt, fore):
@@ -126,7 +126,7 @@ def kde(p):
         sect("Colors:Tooltip", p["bg"], p["alt"], p["fg"]),
         sect("Colors:View", p["view"], p["alt"], p["fg"]),
         sect("Colors:Window", p["bg"], p["alt"], p["fg"]),
-        "[General]", "ColorScheme=" + name, "Name=Hyprahaan (wallpaper)", "shadeSortColumn=true", "",
+        "[General]", "ColorScheme=" + name, "Name=ashu-rice (wallpaper)", "shadeSortColumn=true", "",
         "[KDE]", "contrast=4", "",
         "[WM]", "activeBackground=" + rgb(p["header"]), "activeBlend=" + rgb(p["fg"]),
         "activeForeground=" + rgb(p["fg"]), "inactiveBackground=" + rgb(p["bg"]),
@@ -222,7 +222,7 @@ def spotify(p):
 # Vencord reload an enabled theme file when it changes, so a running Discord
 # recolours live. Enabling it once is a setting in the client (Settings ›
 # Vencord › Themes, or "enabledThemes" in its settings.json).
-DISCORD_THEME = "hyprahaan-wal.theme.css"
+DISCORD_THEME = "ashu-rice-wal.theme.css"
 
 
 def discord(p):
@@ -236,7 +236,7 @@ def discord(p):
     hover = "#" + hexs(mix(p["bg"], p["fg"], 0.12))
     css = "\n".join([
         "/**",
-        " * @name Hyprahaan (wallpaper)",
+        " * @name ashu-rice (wallpaper)",
         " * @description Desktop palette from ~/.cache/wal. Written by ~/.config/scripts/theme-apps.py; do not edit.",
         " * @author ashu",
         " * @version 1.0.0",

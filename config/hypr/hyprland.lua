@@ -468,7 +468,7 @@ hl.on("hyprland.start", function()
     -- draws over it), so the hand-off is invisible and swaybg does not stay
     -- resident. 10 s cap so a shell that fails to start does not keep it alive
     -- forever... and a black screen in that case is the honest signal.
-    hl.exec_cmd([[sh -c 'w=$(cat ~/.local/state/hyprahaan/wallpaper 2>/dev/null); [ -f "$w" ] || exit 0; swaybg -i "$w" -m fill & p=$!; for i in $(seq 1 100); do qs -p ~/.config/shell ipc show >/dev/null 2>&1 && break; sleep 0.1; done; sleep 1; kill $p']])
+    hl.exec_cmd([[sh -c 'w=$(cat ~/.local/state/ashu-rice/wallpaper 2>/dev/null); [ -f "$w" ] || exit 0; swaybg -i "$w" -m fill & p=$!; for i in $(seq 1 100); do qs -p ~/.config/shell ipc show >/dev/null 2>&1 && break; sleep 0.1; done; sleep 1; kill $p']])
     -- D-Bus / systemd environment MUST come before the session target
     -- [ashu] Upstream also ran `systemctl --user start hyprland-session.target`.
     -- That unit is not installed on this machine (systemd is deliberately left
@@ -1106,9 +1106,9 @@ if _have_voxtype then
     -- A config reload re-runs this file. If the Lua state survives it, the old
     -- subscription would still be live and every press would start twice, so
     -- drop it first; if the state does not survive, there is nothing to drop.
-    if _G.__hyprahaan_ptt then pcall(function() _G.__hyprahaan_ptt:remove() end) end
+    if _G.__ashurice_ptt then pcall(function() _G.__ashurice_ptt:remove() end) end
 
-    _G.__hyprahaan_ptt = hl.on("input.keyboard.key", function(code, _, pressed)
+    _G.__ashurice_ptt = hl.on("input.keyboard.key", function(code, _, pressed)
         if code ~= RALT then return end
         if pressed == 1 then
             if ptt.rec then return end

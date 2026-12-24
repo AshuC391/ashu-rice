@@ -28,7 +28,7 @@ ShellRoot {
             // compositor locked. execDetached has no pipe to lose (the SIGPIPE
             // rule) and outlives the Qt.quit below. Failing leaves USB blocked
             // until the next unlock or a reboot, and never stops the unlock.
-            Quickshell.execDetached(["sudo", "-n", "/usr/local/bin/hyprahaan-usb-lock", "unlock"])
+            Quickshell.execDetached(["sudo", "-n", "/usr/local/bin/ashu-rice-usb-lock", "unlock"])
             Qt.quit()
         }
     }

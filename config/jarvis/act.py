@@ -359,7 +359,7 @@ def find_windows(name):
 
     A terminal is also matched by what is RUNNING in it. "Take a screenshot of
     the claude terminal" failed on 2026-10-06 because that kitty's title is
-    "archlinux: hyprahaan" — herdr sets it — so nothing in its class or title
+    "archlinux: ashu-rice" — herdr sets it — so nothing in its class or title
     says claude; the program is three levels down (kitty → zsh → herdr →
     claude). Weighted under a class match, so "kitty" still means kitty."""
     if norm(name) in ("active", "this", "current", "focused", "it"):
@@ -1685,7 +1685,7 @@ def resolve_dir(name):
 def ask_claude(a, dry):
     # ~/projects unless a folder or project was named — Ahaan, 2026-10-06:
     # "it should do that in ~/projects/ by default unless i specify a dir".
-    # A project named in the task itself ("fix the bar clock in hyprahaan")
+    # A project named in the task itself ("fix the bar clock in ashu-rice")
     # counts as specifying one.
     d = HOME / "projects" if (HOME / "projects").is_dir() else HOME
     prompt = (a.get("prompt") or "").strip()

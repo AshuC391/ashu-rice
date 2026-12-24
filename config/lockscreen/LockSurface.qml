@@ -112,7 +112,7 @@ Item {
     FileView {
         id: wallpaperFile
         path: (root.stateHome !== "" ? root.stateHome : root.home + "/.local/state")
-              + "/hyprahaan/wallpaper"
+              + "/ashu-rice/wallpaper"
         blockLoading: true
         blockAllReads: true
         watchChanges: true

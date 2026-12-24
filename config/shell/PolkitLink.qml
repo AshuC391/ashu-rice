@@ -46,9 +46,9 @@ Item {
     // the live session's socket — CLAUDE.md step 2, same purpose as the
     // taskbar's IPC verbs.
     readonly property string socketPath: {
-        const override = Quickshell.env("HYPRAHAAN_POLKIT_SOCK")
+        const override = Quickshell.env("ASHURICE_POLKIT_SOCK")
         if (override) return override
-        return (Quickshell.env("XDG_RUNTIME_DIR") || "/tmp") + "/hyprahaan-polkit.sock"
+        return (Quickshell.env("XDG_RUNTIME_DIR") || "/tmp") + "/ashu-rice-polkit.sock"
     }
 
     // ── in ────────────────────────────────────────────────────────────────

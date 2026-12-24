@@ -211,7 +211,7 @@ PanelWindow {
     }
 
     // ── where the path comes from ─────────────────────────────────────────
-    // ~/.local/state/hyprahaan/wallpaper, one line, written by
+    // ~/.local/state/ashu-rice/wallpaper, one line, written by
     // finder/apply-wallpaper.sh. It sits beside the dock pins, the night-light
     // temperature and the reminders for the reasons those are there: it is
     // per-machine state rather than design, it must not reach the public
@@ -224,7 +224,7 @@ PanelWindow {
     readonly property string _home: Quickshell.env("HOME") || ""
     readonly property string statePath:
         (Quickshell.env("XDG_STATE_HOME") || win._home + "/.local/state")
-        + "/hyprahaan/wallpaper"
+        + "/ashu-rice/wallpaper"
 
     // blockLoading, for the same reason imgA is synchronous: the path has to be
     // known on the frame the surface is first drawn, not a tick later. The lock
