@@ -40,8 +40,14 @@ CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0), cropped and colou
 Source: https://commons.wikimedia.org/wiki/File:Porsche_Team_-_Porsche_919_Hybrid_-1_(27191064873).jpg
 The edited image is shared under the same license (see `config/fastfetch/images/CREDITS.txt`).
 
+## Wallpapers (`wallpapers/`)
+
+The repo's MIT license does not cover the images in `wallpapers/`; they belong to their artists.
+54 of them come from laustoic's collection (https://github.com/laustoic/laustoic-wallpaper-repo, MIT,
+see `wallpapers/LICENSE-laustoic`); `wallpapers/README.md` links each one to its source. The other
+11 have no known source; artists can open an issue for credit or removal.
+
 ## Downloaded at install time (not included here)
 
 - Spotify's Dribbblish theme, from https://github.com/spicetify/spicetify-themes (MIT), fetched by
   `install.sh` only if you choose Spotify theming.
-- The wallpapers, from https://github.com/AshuC391/ashu-walls (see the notices there).

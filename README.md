@@ -11,8 +11,8 @@ terminal, GTK and Qt apps, Spotify, Discord, Firefox and the login screen.
 
 *Click the preview for the full 50-second demo ([`docs/demo.mp4`](docs/demo.mp4)).*
 
-> Wallpapers live in their own repo: **[ashu-walls](https://github.com/AshuC391/ashu-walls)** (65 images).
-> The installer offers to download them.
+> 65 wallpapers come with it, in [`wallpapers/`](wallpapers) (previews and sources there).
+> The installer offers to copy them into `~/Pictures/wallpapers`.
 
 ---
 
@@ -64,7 +64,7 @@ The installer, step by step:
 2. offers each optional extra ([`packages/optional.txt`](packages/optional.txt)) one by one;
 3. **backs up** every config it will replace to `~/ashu-rice-backup-<date>/`;
 4. copies [`config/`](config) into `~/.config`;
-5. offers to download the wallpapers into `~/Pictures/wallpapers`;
+5. offers to copy the wallpapers from [`wallpapers/`](wallpapers) into `~/Pictures/wallpapers`;
 6. sets a first wallpaper, which builds the colour palette;
 7. asks before each step that needs `sudo` (login screen theme, battery charge limit);
 8. sets up the optional apps you installed (Spotify and Discord colours, voice typing).
@@ -249,6 +249,7 @@ Everything in [`config/`](config) is copied to `~/.config/` with the same name.
 | `local/share/ashu-rice-sddm/` | `~/.local/share/` (+ `/usr/share/sddm/themes/` if you agree) | Login screen theme |
 | `state/ashu-rice/dock-pins.json` | `~/.local/state/ashu-rice/` | The dock's starting apps (first install only) |
 | `system/etc/sddm.conf.d/` | `/etc/sddm.conf.d/` (if you agree) | Selects the login theme |
+| `wallpapers/` | `~/Pictures/wallpapers/` (if you agree) | The 65 wallpapers; previews, sources and licenses in its README |
 | `packages/` | | Package lists the installer reads |
 
 **Preference files** in `~/.config/scripts/`. The Settings menu edits these for you, and changes apply live:
@@ -330,4 +331,5 @@ ask it to install or customise the setup. It explains the layout, the safe order
 
 ## License
 
-[MIT](LICENSE). Some parts come from other MIT/CC projects; their notices are in [THIRD-PARTY.md](THIRD-PARTY.md).
+[MIT](LICENSE), except the images in `wallpapers/`, which belong to their artists. Some parts come from other
+MIT/CC projects; their notices, and the wallpaper sources, are in [THIRD-PARTY.md](THIRD-PARTY.md).

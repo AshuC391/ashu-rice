@@ -26,7 +26,7 @@ git clone https://github.com/AshuC391/ashu-rice && cd ashu-rice
 `packages/optional.txt` item by item. It backs up, copies `config/` to `~/.config/`, replaces the
 `@HOME@` placeholder in a few files with the real home path, links
 `~/.config/hypr/colors-hyprland.lua` → `~/.cache/wal/colors-hyprland.lua`, offers the wallpapers
-(github.com/AshuC391/ashu-walls → `~/Pictures/wallpapers`), applies a first wallpaper (this builds the
+(the repo's `wallpapers/` → `~/Pictures/wallpapers`, images only), applies a first wallpaper (this builds the
 palette), then asks about the sudo steps (SDDM theme, battery charge-limit sudoers rule).
 
 If you can't run it interactively, run `./install.sh --no-packages --yes` only after the user has

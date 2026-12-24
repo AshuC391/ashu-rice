@@ -12,7 +12,7 @@
 #   2. offers the extras in packages/optional.txt, one by one
 #   3. backs up every config it is about to replace, to ~/ashu-rice-backup-<date>/
 #   4. copies config/ into ~/.config, and the login-screen theme into ~/.local/share
-#   5. downloads the wallpapers (github.com/AshuC391/ashu-walls) if you have none
+#   5. copies the wallpapers (the repo's wallpapers/ folder) if you have none
 #   6. sets a first wallpaper, which also builds the colour palette
 #   7. asks about the steps that need sudo: login screen, battery charge limit
 #   8. sets up the optional apps you installed (Spotify, Discord, voice typing)
@@ -25,7 +25,6 @@ set -uo pipefail
 REPO="$(cd "$(dirname "$0")" && pwd)"
 STAMP="$(date +%Y-%m-%d-%H%M%S)"
 BACKUP="$HOME/ashu-rice-backup-$STAMP"
-WALLS_REPO="https://github.com/AshuC391/ashu-walls"
 FIRST_WALLPAPER="wallhaven-6lpdjl_3840x2160.png"
 
 DRY=0; YES=0; PACKAGES=1
@@ -124,10 +123,13 @@ bold "5. Wallpapers"
 WALLDIR="$HOME/Pictures/wallpapers"
 if [ -n "$(ls -A "$WALLDIR" 2>/dev/null)" ]; then
     info "$WALLDIR already has wallpapers; leaving it alone"
-elif ask "Download the 65 wallpapers (about 245 MB) into $WALLDIR?"; then
-    tmp="$(mktemp -d)"
-    run git clone --depth 1 "$WALLS_REPO" "$tmp/walls" && run mkdir -p "$WALLDIR" && run cp -r "$tmp/walls/wallpapers/." "$WALLDIR/"
-    rm -rf "$tmp"
+elif ask "Copy the 65 wallpapers (about 245 MB) into $WALLDIR?"; then
+    # images only: the folder's README, license and previews stay in the repo
+    walls=()
+    for f in "$REPO"/wallpapers/*; do
+        case "${f,,}" in *.jpg|*.jpeg|*.png|*.webp) walls+=("$f") ;; esac
+    done
+    run mkdir -p "$WALLDIR" && run cp "${walls[@]}" "$WALLDIR/"
 else
     info "Put your own images in $WALLDIR; the carousel (SUPER+Y) shows that folder."
 fi
