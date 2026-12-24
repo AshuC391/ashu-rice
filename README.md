@@ -111,7 +111,7 @@ The most used ones:
 | SUPER+SHIFT+Y | Settings |
 | SUPER+SHIFT+C / T / W / M / N | Calendar / to-do / notes / music / notifications |
 | SUPER+ALT+R | Reminders |
-| SUPER+K | Battery panel |
+| SUPER+K | Battery panel: charge limit, power profile, "Sleep when idle", "Keep screen on" |
 | SUPER+period | Emoji picker |
 | SUPER+SHIFT+V | Clipboard history |
 | Print / ALT+Print / SHIFT+Print | Screenshot: region / window / whole screen |
@@ -236,7 +236,7 @@ Everything in [`config/`](config) is copied to `~/.config/` with the same name.
 | In this repo | Installed to | What it is |
 |---|---|---|
 | `config/hypr/hyprland.lua` | `~/.config/hypr/` | **Hyprland config** (Lua): startup, look, input, window rules, every shortcut |
-| `config/hypr/hypridle.conf` | `~/.config/hypr/` | Dim after 3 min, lock and screen off after 5, sleep after 30 (Battery panel can turn idle sleep off) |
+| `config/hypr/hypridle.conf` | `~/.config/hypr/` | Dim after 3 min, lock and screen off after 5, sleep after 30. The Battery panel's switches turn off idle sleep or keep the screen on |
 | `config/shell/` | `~/.config/shell/` | **The Quickshell desktop**: bar (`Bar.qml`), dock (`Dock.qml`, `MacShell.qml`), launcher (`Finder.qml`), settings (`Settings.qml`), carousel (`WallCarousel.qml`), panels, EVE (`EvePanel.qml`) |
 | `config/lockscreen/` | `~/.config/lockscreen/` | The lock screen (a separate small Quickshell program) |
 | `config/scripts/` | `~/.config/scripts/` | Helper scripts **and your preference files** (see below) |
@@ -277,6 +277,7 @@ update by themselves.
 | Change gaps, blur, rounding, transparency | Settings › Setup › Window rules, or `~/.config/scripts/window.conf` |
 | Change the dock's apps | Right-click an icon: pins a running app, or unpins a pinned one |
 | Hide bar icons | Settings › Setup › Shell › Bar › Modules |
+| Stop the screen dimming or turning off when idle | SUPER+K › Keep screen on (it still locks after 5 min) |
 | Add wallpapers | Drop images into `~/Pictures/wallpapers`; they show up in the carousel |
 | Use a fixed colour palette instead of the wallpaper's | Settings › Theme › Palette |
 | Set my mouse speed / acceleration | In `hyprland.lua`, the `hl.device({ name = ..., sensitivity = ... })` block; get your mouse's name from `hyprctl devices` |

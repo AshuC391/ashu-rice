@@ -40,7 +40,7 @@ config), Quickshell 0.3.x.
 | Repo | Installed | Notes |
 |---|---|---|
 | `config/hypr/hyprland.lua` | `~/.config/hypr/` | Active Hyprland config (Lua, not hyprlang). Startup in `hl.on("hyprland.start")`. |
-| `config/hypr/hypridle.conf` | same | Idle: dim 3 min, lock 5, screen off, sleep 30 (skipped while `~/.local/state/ashu-rice/idle-sleep-off` exists). |
+| `config/hypr/hypridle.conf` | same | Idle: dim 3 min, lock 5, screen off, sleep 30. Sleep is skipped while `~/.local/state/ashu-rice/idle-sleep-off` exists; dim and screen-off go through `scripts/idle-screen.sh` and are skipped while `keep-screen-on` exists there (Battery panel switches). |
 | `config/shell/` | `~/.config/shell/` | Quickshell desktop. Entry `shell.qml`; launched by `shell-launch.sh`. |
 | `config/lockscreen/` | `~/.config/lockscreen/` | Separate Quickshell config (WlSessionLock), started by `lockscreen-launch.sh`. |
 | `config/scripts/` | `~/.config/scripts/` | Helpers + preference files `ui.conf`, `window.conf`, `keybinds.conf`, `monitors.conf`, `hardware.env`. |

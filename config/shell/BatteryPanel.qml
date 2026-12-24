@@ -183,9 +183,9 @@ PkPanel {
     }
     Connections {
         target: p.bar
-        function onBatVisibleChanged() { if (p.bar.batVisible) sleepRead.running = true }
+        function onBatVisibleChanged() { if (p.bar.batVisible) { sleepRead.running = true; screenRead.running = true } }
     }
-    Component.onCompleted: sleepRead.running = true
+    Component.onCompleted: { sleepRead.running = true; screenRead.running = true }
     PkWell {
         Layout.topMargin: Pk.gap
         implicitHeight: 46
@@ -211,6 +211,52 @@ PkPanel {
                     p.idleSleep = on                // answer the click at once
                     sleepSet.want = on
                     sleepSet.running = true
+                }
+            }
+        }
+    }
+
+    // [ashu] 2026-12-24: "Keep screen on". While the flag file exists,
+    // hypridle's 3-minute dim and 5-minute screen-off are skipped (both go
+    // through scripts/idle-screen.sh). The lock and "Sleep when idle" are
+    // separate. A file, like the sleep switch: survives reboots, no restart.
+    readonly property string screenOnFlag: Quickshell.env("HOME") + "/.local/state/ashu-rice/keep-screen-on"
+    property bool keepScreenOn: false
+    Process {
+        id: screenRead
+        command: ["sh", "-c", "[ -e \"$1\" ] && echo on || echo off", "sh", p.screenOnFlag]
+        stdout: StdioCollector { onStreamFinished: p.keepScreenOn = (this.text || "").trim() === "on" }
+    }
+    Process {
+        id: screenSet
+        property bool want: false
+        command: want ? ["sh", "-c", "mkdir -p \"$(dirname \"$1\")\" && : > \"$1\"", "sh", p.screenOnFlag]
+                      : ["rm", "-f", p.screenOnFlag]
+        onExited: screenRead.running = true
+    }
+    PkWell {
+        Layout.topMargin: Pk.gap
+        implicitHeight: 46
+        RowLayout {
+            anchors { fill: parent; leftMargin: 17; rightMargin: 14 }
+            spacing: 12
+            PkText {
+                text: Pk.g(0xf0379)            // md-monitor
+                font.pixelSize: 15; color: p.keepScreenOn ? Pk.text : Pk.dim
+                Layout.preferredWidth: 18; horizontalAlignment: Text.AlignHCenter
+            }
+            PkText {
+                Layout.fillWidth: true
+                Layout.preferredWidth: 0
+                text: "Keep screen on"; color: Pk.text
+            }
+            PkSwitch {
+                checked: p.keepScreenOn
+                onToggled: (on) => {
+                    if (screenSet.running) return
+                    p.keepScreenOn = on             // answer the click at once
+                    screenSet.want = on
+                    screenSet.running = true
                 }
             }
         }
