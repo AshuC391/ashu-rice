@@ -3,7 +3,7 @@ pragma Singleton
 // MusicState.qml — whether the music player is open in the centre island, and
 // the player it is showing.
 //
-// The player used to be the top box of the notification center. Ahaan, 2026-10-25:
+// The player used to be the top box of the notification center. The user, 2026-10-25:
 // "keep the control centre just for notifications and move the music player
 // into the center island" — clicking the mpris chip (or SUPER+SHIFT+M) grows
 // the island, cover on the left, controls on the right. Music.qml draws it;
@@ -54,7 +54,7 @@ Singleton {
     function toggleShuffle() { if (player && player.shuffleSupported) player.shuffle = !player.shuffle }
     // What the repeat button shows. Optimistic, then confirmed: clicking
     // Playlist -> Track made the icon drop to "off" and then come back
-    // ringed (Ahaan). Measured with `ipc call music state` polled right after
+    // ringed (the user). Measured with `ipc call music state` polled right after
     // the click: Spotsie reports Track, then None for ~0.5 s, then Track
     // again — it resets and re-sets its loop status — and the button drew
     // every step of it. So a click is shown at once and held for holdMs

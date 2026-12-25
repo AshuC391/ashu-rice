@@ -56,7 +56,7 @@
 # SUDO_ASKPASS), never through polkit: FirewallD.conf's D-Bus policy carries an
 # explicit <policy user="root"> allowing both interfaces, so root is not gated.
 #
-#   * The switch STARTS and STOPS the daemon and never disables it — Ahaan's
+#   * The switch STARTS and STOPS the daemon and never disables it — the user's
 #     rule, because it must always come back at boot. `on` also enables the
 #     unit, so a machine that ended up disabled is corrected rather than left.
 #   * set-zone changes the ACTIVE zone only. DefaultZone stays public, always.
@@ -213,7 +213,7 @@ cmd_zones() {
 }
 
 # ONLY the services this zone manages: the ones allowed in it, plus the ones
-# turned off from here. Not all 265 firewalld ships — Ahaan's rule is that
+# turned off from here. Not all 265 firewalld ships — the user's rule is that
 # adding a new one is a deliberate act done from a terminal, after which it
 # appears here to be toggled.
 cmd_services() {

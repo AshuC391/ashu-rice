@@ -12,7 +12,7 @@ import QtQuick
 // read.
 //
 // ── 2026-09-12: measured against omarchy's menu ───────────────────────────
-// Ahaan's ask was to match it: "minimal and simple like the reminders thing".
+// The user's ask was to match it: "minimal and simple like the reminders thing".
 // Two of its properties are what this pass is, and both were MEASURED off a
 // screen recording of it rather than guessed at:
 //
@@ -68,16 +68,16 @@ QtObject {
     // ── surfaces ──────────────────────────────────────────────────────────
     // The card edge, and it is the TASKBAR's edge: alpha(color7, 0.8) at 2px is
     // exactly what every dropdown panel in taskbar/shell.qml draws (its
-    // `ncBorder`), and Ahaan's call is that finder wear the same one. It was
+    // `ncBorder`), and the user's call is that finder wear the same one. It was
     // col7 at 0.30, which against a bright wallpaper was barely an edge at all.
     //
-    // 0.60 since 2026-09-27 (it was 0.80 from the taskbar port), at Ahaan's
+    // 0.60 since 2026-09-27 (it was 0.80 from the taskbar port), at the user's
     // call: tuned live on the bar through 0.9, 0.5, 0.7 and 0.6, then made
     // uniform — "the dock and settings cards and all" — so every card edge on
     // the desktop is this one value. Bar.qml's ncBorder (every dropdown) reads
     // this now rather than keeping its own copy.
     readonly property color line:      root.alpha(root.col7, 0.60)   // the card edge
-    // The BAR's edge, and deliberately quieter than `line` (2026-09-30, Ahaan:
+    // The BAR's edge, and deliberately quieter than `line` (2026-09-30, the user:
     // the bar's edge "draws away the focus from the actual windows"). The bar
     // is the one card that never goes away, and `line` is color7 — the same
     // slot hyprland.lua gives the focused window's border — so at 0.6 it was
@@ -90,7 +90,7 @@ QtObject {
     // the focus ring's register. Opaque (a tint, not an alpha) so the wallpaper
     // under the bar cannot brighten it — a translucent edge over a pale
     // wallpaper was the other half of why `line` read loud up there.
-    // The dock's pill wears it too (same day, Ahaan: "match this color for
+    // The dock's pill wears it too (same day, the user: "match this color for
     // the dock border too") — the other always-on surface. The dropdowns and
     // the dock's pin toast keep `line`: they are transient and ARE the focus
     // while open.
@@ -98,7 +98,7 @@ QtObject {
     readonly property color hairline:  root.alpha(root.text, 0.10)   // dividers inside it
     // There is no rowHover any more. It was alpha(col7, 0.035) — deliberately
     // far below rowSel, because at 0.07 a hovered row read as a second
-    // selection — and Ahaan's call is that the pointer should not paint the
+    // selection — and the user's call is that the pointer should not paint the
     // list at all. The mouse still SELECTS and still activates; it just leaves
     // no trail. Anything tempted to add a hover wash back belongs here, and
     // should ask first.
@@ -116,7 +116,7 @@ QtObject {
     // wallpapers; if it turns out to be too quiet on a pale palette this single
     // number is the whole fix.
     //
-    // This replaces the accent at 0.95 with a 1.5px text outline, which Ahaan
+    // This replaces the accent at 0.95 with a 1.5px text outline, which the user
     // had tuned up twice (0.55 → 0.80 → 0.95) back when the selection was the
     // only thing marking a row on a page full of other chrome. There is no
     // other chrome now, so it does not have to shout over any.
@@ -166,7 +166,7 @@ QtObject {
     // different speeds so it stretched into a step — and the band itself, and a
     // page slide, and a card that resized into the page it was entering, and a
     // morph between the launcher box and this card. All of it is gone. omarchy
-    // does none of it and is the thing Ahaan pointed at; frame-stepping its
+    // does none of it and is the thing the user pointed at; frame-stepping its
     // recording, a step of the selection is one frame and a page change is one
     // frame. The band that stretched was the single most-worked-on thing in
     // this file and it was work spent making a 180ms delay pleasant instead of

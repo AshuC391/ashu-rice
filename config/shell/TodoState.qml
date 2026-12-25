@@ -3,7 +3,7 @@ pragma Singleton
 // TodoState.qml — the todo list's model, its store, and whether it is open.
 //
 // The list lives in the bar's centre island, which grows down to show it the
-// way it grows for jarvis (Ahaan, 2026-10-21: "add a todo thing to my center
+// way it grows for jarvis (the user, 2026-10-21: "add a todo thing to my center
 // island … UI/UX like the jarvis dropdown"). SUPER+SHIFT+T opens it with the
 // cursor already in the new-task box. Todo.qml draws it; Bar.qml sizes the
 // island from `amount` and `wantHeight` below; this file owns the data.
@@ -41,7 +41,7 @@ Singleton {
     readonly property int count: items.length
 
     // ── geometry, shared with the bar so the island grows to fit ─────────
-    // The island's jarvis reply is the model (Ahaan's screenshot, same day):
+    // The island's jarvis reply is the model (the user's screenshot, same day):
     // the reply card's reading width, its 16 px inset, and its "Reply…" box as
     // the new-task box, with the tasks listed above it.
     readonly property real pad: 16
@@ -60,21 +60,21 @@ Singleton {
     function close() { open = false }
 
     // ── priority: the Eisenhower matrix ───────────────────────────────────
-    // Ahaan, 2026-10-21: "let me choose priority based on eisenhower matrix".
+    // The user, 2026-10-21: "let me choose priority based on eisenhower matrix".
     // A task carries the matrix's two questions as two flags, and its
     // quadrant is derived from them, never stored:
     //   0 Do now       urgent + important   (the textbook's Do)
     //   1 Do soon      urgent               (Delegate)
     //   2 Schedule it  important            (Schedule)
     //   3 Do whenever  neither              (Eliminate)
-    // Urgent before important is Ahaan's order (2026-10-21); the textbook
+    // Urgent before important is the user's order (2026-10-21); the textbook
     // puts Schedule second.
     // The list is ordered by quadrant, Do now first, then the checked-off
     // tasks; each task wears its quadrant's colour as a dot (Todo.qml).
     // A task with no flags on disk (made before priorities) is read as
     // Schedule it — important, not urgent — rather than Do whenever: nobody
     // wrote those down to have them filed as the least of their concerns.
-    // Named for what to do about them, not the textbook's verbs (Ahaan,
+    // Named for what to do about them, not the textbook's verbs (the user,
     // 2026-10-21): they are the key to the dots, read in the new-task box.
     readonly property var quadrants: [
         { name: "Do now" },        // urgent + important
@@ -200,7 +200,7 @@ Singleton {
                          // not arbitrary.
                          : a.done ? (a.doneAt - b.doneAt) || a.at - b.at
                          : (quadrantOf(a.urgent, a.important) - quadrantOf(b.urgent, b.important)) || a.at - b.at)
-        // Checked-off tasks only fill what the island has room for (Ahaan,
+        // Checked-off tasks only fill what the island has room for (the user,
         // 2026-10-24: "if they go beyond the 10th then delete them away so
         // they dont unnecessarily expand the island"). The list shows maxRows
         // rows; open tasks are never dropped and scroll past that, but a

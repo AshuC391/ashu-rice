@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """mqueue.py — "play this next", for any MPRIS player (2026-11-02).
 
-Ahaan asked EVE to play a song after the one on now, and she could only
+The user asked EVE to play a song after the one on now, and she could only
 offer a reminder: she had play_spotify (play NOW) and nothing that waits.
-He picked the MPRIS route over adding a queue command to Spotsie "so its
+They picked the MPRIS route over adding a queue command to Spotsie "so its
 universal" — this works for whatever player is running, as long as it takes
 OpenUri (MPRIS SupportedUriSchemes; Spotsie measured: spotify, https, http).
 

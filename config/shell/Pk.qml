@@ -8,7 +8,7 @@ import Quickshell
 // settled as images first, under ~/Pictures/panel-ideas/final.
 //
 // EVERY COLOUR HERE IS THE PALETTE'S. The terracotta in those images was only
-// what pywal held that day (Ahaan: "colors will be the system palettes,
+// what pywal held that day (the user: "colors will be the system palettes,
 // orange is just cuz of pywal rn").
 Singleton {
     id: root
@@ -32,11 +32,11 @@ Singleton {
     readonly property color well:     mix(0.075)   // an inset area
     readonly property color raised:   mix(0.15)    // a button or capsule in one
     // Pointed at: the selected grey, a step brighter, and no outline; that is
-    // the chosen one's alone (Ahaan, 2026-11-25, after a fainter grey read as
+    // the chosen one's alone (the user, 2026-11-25, after a fainter grey read as
     // dull and the accent as wrong).
     readonly property color hover:    mix(0.46)
     readonly property color selected: mix(0.36)    // the chosen pill, a slider's fill
-    // The outline of what is chosen. Fill alone read as unfinished (Ahaan,
+    // The outline of what is chosen. Fill alone read as unfinished (the user,
     // 2026-11-25).
     readonly property color edge:     mix(0.88)
     readonly property real edgeW: 1.5

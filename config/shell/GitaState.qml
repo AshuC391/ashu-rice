@@ -3,7 +3,7 @@ pragma Singleton
 // GitaState.qml — the Gita reader's text, its place, its reading log, and
 // whether it is open.
 //
-// Ahaan, 2026-10-21, with a screen recording of the Omarchy Bible reader:
+// The user, 2026-10-21, with a screen recording of the Omarchy Bible reader:
 // "build me the same thing but for the Bhagavad Gita (As it is by ISKON) …
 // let it be a panel dropdown from the center island in the bar and add a lil
 // button to open it in the bar (in the tray with audio and display)". The
@@ -42,7 +42,7 @@ Singleton {
     property real amount: open ? 1 : 0
     // EVE's expand, exactly (Bar.qml, centerIsland.ex: 300 ms OutCubic). It
     // was cut to 200 ms when the reader felt slow; the slowness was the page
-    // re-wrapping on every frame (see targetWidth), and at 200 ms Ahaan found
+    // re-wrapping on every frame (see targetWidth), and at 200 ms the user found
     // it "too snappy now … model the animation speed off of the eve expand".
     Behavior on amount { NumberAnimation { duration: 300; easing.type: Easing.OutCubic } }
 
@@ -52,7 +52,7 @@ Singleton {
     // screen): the page is laid out at THIS size from the start, and the
     // growing island only reveals it. Laid out at the island's size instead,
     // every line re-wrapped on every frame of the open and the close — the
-    // lag Ahaan saw — and mid-animation the page was short enough to look
+    // lag the user saw — and mid-animation the page was short enough to look
     // overflowing, so its scrollbar showed before the island had opened.
     property real targetWidth: 760
     property real reach: 600
@@ -188,7 +188,7 @@ Singleton {
     Behavior on wantHeight { NumberAnimation { duration: 300; easing.type: Easing.OutCubic } }
 
     // ── synonyms and purports, on request ────────────────────────────────
-    // S and P in the reader (Ahaan, 2026-10-21: "add binds like S, P for
+    // S and P in the reader (the user, 2026-10-21: "add binds like S, P for
     // synonyms and purports if i wish to see it. The file for this can be
     // read only when it is called by me via the bind in the panel"). They
     // live in their own file, 1.3 MB, which gets a path — and so is read —
@@ -313,7 +313,7 @@ Singleton {
     // (Gita.qml's dwell timer) — paging past one does not. Stored
     // per day as verse ids, nothing else: no text, no times, no network.
     // Always on. There was a "private tracking" switch, carried over from the
-    // Bible reader; Ahaan removed it (2026-10-21) — nothing here was ever
+    // Bible reader; the user removed it (2026-10-21) — nothing here was ever
     // anything but private, so it read as a setting with no other side. A
     // stored `"track": false` from that era is ignored.
     property var days: ({})         // "YYYY-MM-DD" -> ["2.13", …]

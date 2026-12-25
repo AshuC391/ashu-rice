@@ -540,7 +540,7 @@ def limit_window(window):
 
 
 # The last good reading, kept for when a probe fails: the Claude collector's
-# behaviour, asked for here too (Ahaan, 2026-11-26). Keyed by config dir AND
+# behaviour, asked for here too (the user, 2026-11-26). Keyed by config dir AND
 # the signed-in account, so a switched login never shows the other one's
 # numbers. Signed out there is no account to key by, and nothing is kept.
 def limits_cache_path():

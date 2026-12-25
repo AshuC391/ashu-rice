@@ -93,7 +93,7 @@ PkPanel {
     property var moving: ({})            // app name -> sink name asked for, until it is true
     // The app tapped to route on its own. While one is picked, tapping an
     // output moves just that app; with none picked the tap sets the default,
-    // which carries every app that has no target of its own (Ahaan, 2026-11-27:
+    // which carries every app that has no target of its own (the user, 2026-11-27:
     // "all go to the same one" -- the default tap was the only click route).
     // Kept by name: `apps` is rebuilt as new objects on every graph change.
     property string picked: ""
@@ -161,7 +161,7 @@ PkPanel {
                         const sink = p.sinkOf(a.name), j = rt.outs.findIndex(s => s.name === sink)
                         if (!held && j < 0) continue
                         const ex = held ? rt.at.x : rt.x2, ey = held ? rt.at.y : rt.ry(j, rt.outs.length)
-                        // One colour for every cable (Ahaan, 2026-11-27); the picked
+                        // One colour for every cable (the user, 2026-11-27); the picked
                         // app's is told apart by weight alone.
                         c.strokeStyle = c.fillStyle = Pk.text
                         const k = Math.max(20, (ex - rt.x1) * 0.55)

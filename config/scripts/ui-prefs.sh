@@ -205,7 +205,7 @@ mark() {
 #
 # Nothing here says what a row is DRAWN with. A listing briefly carried a fifth
 # column naming each browser's icon-theme icon, so the row could show the app's
-# own logo; Ahaan wanted the glyphs, which take the pywal accent like every
+# own logo; the user wanted the glyphs, which take the pywal accent like every
 # other icon in the menu, and a themed PNG does not. Settings.qml owns that
 # decision now and this file is drawing-free again.
 
@@ -334,7 +334,7 @@ list_pdf_viewers() {
 # Terminals and editors are found the way browsers and PDF viewers are: by
 # scanning the .desktop files, so whatever is installed next shows up on the
 # next opening of the menu with nothing here to edit. They were fixed probe
-# lists until 2026-11-16, when Ahaan installed his own editor, allwrite
+# lists until 2026-11-16, when the user installed their own editor, allwrite
 # (~/.local/bin, its own .desktop with Categories=TextEditor and
 # MimeType=text/markdown;text/plain), and it was not offered.
 #
@@ -356,7 +356,7 @@ list_pdf_viewers() {
 # not promised to include ~/.local/bin).
 #
 # No per-terminal icon. The font has no mark for kitty, ghostty, alacritty or
-# any of the others — only generic console glyphs — and Ahaan's call is that one
+# any of the others — only generic console glyphs — and the user's call is that one
 # honest terminal glyph on every row beats a row of themed PNGs that ignore the
 # palette. The page's own glyph is what they all wear.
 

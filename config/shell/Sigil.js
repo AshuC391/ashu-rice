@@ -3,7 +3,7 @@
 // The About sigil's geometry: every fact about the machine is one ring of
 // round dots. Adapted from github.com/erikrjohansson/omarchy-machine-mark
 // (Sigil.js, MIT) — its (u, w) mark model, bead dots and seeded shape are
-// kept; the strip and the knead between the two are dropped (Ahaan wanted the
+// kept; the strip and the knead between the two are dropped (the user wanted the
 // concentric rings only), and the Omarchy rings (theme, themes, plugins) are
 // replaced by this desktop's own (palette, wallpapers), plus three
 // this laptop has that upstream has no ring for: the P/E core split, both
@@ -68,7 +68,7 @@ var DIM_RING = 0.28
 var CAT_NAME = { hw: "Hardware", sw: "Software", age: "Age / Uptime" }
 // Radii are fractions of the sigil's radius. Fourteen rings, as upstream has,
 // but one more in hardware (the battery) and one fewer in software (one
-// Palette ring, not upstream's Theme + Themes: Ahaan, 2026-10-21, "merge
+// Palette ring, not upstream's Theme + Themes: the user, 2026-10-21, "merge
 // palettes into one thing"), so the hardware band is tighter than theirs.
 var RINGS = [
     { k: "cores",    cat: "hw",  name: "CPU",       r: [0.03, 0.12] },
@@ -173,7 +173,7 @@ function facts(m, elapsed) {
 }
 
 var UNKNOWN = "unknown"
-// The list's value for each ring. Health is text only (Ahaan, 2026-10-21):
+// The list's value for each ring. Health is text only (the user, 2026-10-21):
 // the ring is the charge, nothing else.
 function value(k, m, f) {
     switch (k) {

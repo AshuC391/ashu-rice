@@ -9,11 +9,11 @@ import Quickshell.Services.Pam
 
 // The password box. Something in the settings menu needs root; the menu closes
 // and this takes its place, rather than throwing a terminal on screen whose
-// first line is a bare "[sudo] password for ahaan:" with no indication of what
+// first line is a bare "[sudo] password for <user>:" with no indication of what
 // asked or why.
 //
 // ── 2026-09-12: it is now a plain box, and nothing else ───────────────────
-// Ahaan sent four reference shots of a single bordered rectangle with one
+// The user sent four reference shots of a single bordered rectangle with one
 // centred line in it — "Enter Password", then dots with a caret, then
 // "Checking…", then an italic "Authentication failed (2)" — and asked for
 // exactly that: "a simple plain box for me to type the password into … no need
@@ -30,7 +30,7 @@ import Quickshell.Services.Pam
 // lock, and a check mark that popped and then drew itself.
 //
 // This is every flow it serves: sudo through the settings menu, polkit's
-// prompts, changing the login password, and verify-only. Ahaan: "this is for
+// prompts, changing the login password, and verify-only. The user: "this is for
 // all of them, polkit, firewall, etc etc." Nothing below the UI changed — the
 // vlock pre-check, the PAM handling and the three flows are exactly as they
 // were, and the notes on them are still accurate.
@@ -104,7 +104,7 @@ Rectangle {
 
     // ── flows ─────────────────────────────────────────────────────────────
     // "auth"   one password, verified, then handed to privileged-run.sh.
-    // "passwd" three: current, new, confirm. Same box, same look — Ahaan asked
+    // "passwd" three: current, new, confirm. Same box, same look — the user asked
     //          for this to be the one authenticate-password design everywhere,
     //          so changing a password reuses it rather than growing a dialog of
     //          its own.
@@ -254,7 +254,7 @@ Rectangle {
 
     // ── the one line this box has ─────────────────────────────────────────
     // It used to have three: a headline, a subline, and a footer of keybind
-    // hints, plus a lock glyph in a tinted square. Ahaan's ask was a plain box
+    // hints, plus a lock glyph in a tinted square. The user's ask was a plain box
     // with one thing in it, so there is one string and it changes by state.
     //
     // It is only drawn when the field is EMPTY, which is what makes the four
@@ -279,7 +279,7 @@ Rectangle {
         if (prompt.flow === "polkit" && !prompt.polkitSelf)
             return "Password for " + prompt.polkitUser
         // "Enter Password", not "Administrator password": the password this
-        // box wants is Ahaan's own login password every time — PAM validates
+        // box wants is the user's own login password every time — PAM validates
         // it against the `vlock` service as this user, and privileged-run.sh
         // then hands that same password to sudo. Nothing here ever asks for a
         // separate root account, so naming one described a login that does not
@@ -289,7 +289,7 @@ Rectangle {
 
     // Italic for anything that went wrong, upright for everything else. It is
     // the whole of the failure styling — there is no red border and no red
-    // text, because the reference Ahaan gave has neither: the box keeps its
+    // text, because the reference the user gave has neither: the box keeps its
     // own edge and the words lean.
     readonly property bool messageItalic: prompt.alarm
 
@@ -494,7 +494,7 @@ Rectangle {
     // What this replaces: a 38px lock glyph in a tinted rounded square, a
     // headline, a two-line subline, a separate inset field with its own fill
     // and its own focus border, a hairline, and a footer reading "↵ confirm"
-    // and "esc cancel". Ahaan, with four reference shots of exactly this shape:
+    // and "esc cancel". The user, with four reference shots of exactly this shape:
     // "a simple plain box for me to type the password into … no need for the
     // green check authenticated text or any of that extra shit."
     //

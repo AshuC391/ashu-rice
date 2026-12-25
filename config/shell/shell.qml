@@ -15,7 +15,7 @@ import Quickshell
 // ~72 MB of pure per-process overhead went with the second process. Three
 // instances is that mistake twice more.
 //
-// Ahaan's ask: "combine macshell, taskbar and finder into one shell … it
+// The user's ask: "combine macshell, taskbar and finder into one shell … it
 // reduces clutter and makes the entire system work on one beautiful shell …
 // I want the shell to be lean and clean and still do everything it does now."
 //

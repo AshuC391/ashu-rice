@@ -12,7 +12,7 @@
 # ── fprintd has ten slots and no names ────────────────────────────────────
 # fprintd does not store a label. A fingerprint IS one of ten fixed finger
 # names — left-thumb … right-little-finger — and that is the whole identity it
-# keeps. Ahaan asked to name a fingerprint when enrolling it, so the name lives
+# keeps. The user asked to name a fingerprint when enrolling it, so the name lives
 # here instead, in a file keyed by slot, and the slot itself is picked by this
 # script rather than chosen by the user ("it selects any empty fingerprint
 # slot"). Deleting a finger drops its name with it, so the two cannot drift.

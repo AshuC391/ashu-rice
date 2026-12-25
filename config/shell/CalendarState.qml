@@ -4,7 +4,7 @@ pragma Singleton
 // the day open in its day view, and whether it is open.
 //
 // The calendar lives in the bar's centre island, which grows down to show it
-// the way it grows for jarvis, the todo list and the Gita reader (Ahaan,
+// the way it grows for jarvis, the todo list and the Gita reader (the user,
 // 2026-10-21: "make my calendar and reminders also their own individual
 // things like this dropdown UI/UX"). It was a 580 px dropdown under the clock
 // with the reminders list bolted to its right; the reminders are their own
@@ -15,7 +15,7 @@ pragma Singleton
 // Two views. "month" is the grid, with a cursor the arrow keys move. "day" is
 // one date — click it, or Enter on the cursor — where a task can be added for
 // that day, with the todo list's priority chips and an optional time; the
-// task lands in the todo list, and with a time also in the reminders (Ahaan,
+// task lands in the todo list, and with a time also in the reminders (the user,
 // same day: "this task shows up in tasks as well as reminders accordingly").
 
 import QtQuick
@@ -106,7 +106,7 @@ Singleton {
     // The days are circles, the dropdown's look. Their rows are this far
     // apart; their columns are spread across whatever width the island has
     // (Calendar.qml), so nothing sits in a strip with empty margins either
-    // side (Ahaan: "fill the space like the gita thing did and not leave
+    // side (the user: "fill the space like the gita thing did and not leave
     // borders" — wide tiles at the Gita's 760 were tried and taken back).
     readonly property real cell: 38
     readonly property real gap: 6
@@ -132,14 +132,14 @@ Singleton {
     property var _clock: SystemClock { id: clock; precision: SystemClock.Minutes }
 
     // ── which day a task or reminder is on (2026-11-11) ────────────────
-    // Ahaan: "reminders and tasks set from their respective panels should
+    // The user: "reminders and tasks set from their respective panels should
     // also show up on the calendar day agenda for the day it is scheduled
     // for … tasks default to for the day I set it on". Until then only a
     // task made in the day view (with `due`) reached a day.
     //   a task with a due date      that day (as before)
     //   a task with none            the day it was written, `at`
     //   an unfinished task from an  ALSO today, marked carried (2026-11-16,
-    //   earlier day                 Ahaan: "incomplete tasks from the
+    //   earlier day                 the user: "incomplete tasks from the
     //                               previous day should carry forward to my
     //                               agenda for the current day"). It stays
     //                               on its own day too, as the record of
@@ -251,7 +251,7 @@ Singleton {
 
     // ── the time box ──────────────────────────────────────────────────────
     // It takes only digits and a / p (m is accepted and means nothing more),
-    // so it cannot hold a typo (Ahaan, 2026-10-21: "no other keys other than
+    // so it cannot hold a typo (the user, 2026-10-21: "no other keys other than
     // A, P, M and numbers are registered … if I type AM first, it should set
     // AM, then I can type numbers"). Its text is the keys as typed, at most
     // four digits and one half, in any order: "540p", "a1240", "2130".

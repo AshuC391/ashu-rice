@@ -32,7 +32,7 @@ APPDIR="$HOME/.local/share/applications"
 ICONDIR="$HOME/.local/share/icons/webapps"
 
 # ── the form's drawing ────────────────────────────────────────────────────
-# A vertical rail of steps (2026-11-25, Ahaan: "so visually bad"). The live
+# A vertical rail of steps (2026-11-25, the user: "so visually bad"). The live
 # step is ◆ with its hint under it; once answered it is redrawn in place as ◇
 # plus the answer, so what is left on screen is the answers and not the
 # instructions, the curl errors and the retries that led to them.

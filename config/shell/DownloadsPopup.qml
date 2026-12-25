@@ -57,7 +57,7 @@ Item {
             x: 8; y: 8
             width: parent.width - 16
 
-            // Two halves, Recents over Downloads (Ahaan, 2026-10-29): what
+            // Two halves, Recents over Downloads (the user, 2026-10-29): what
             // was last opened anywhere, then what last arrived. Each has its
             // own label, so a file's place says which list it came from.
             SectionLabel { text: "Recents"; first: true }
@@ -114,7 +114,7 @@ Item {
             // a rounded crop; everything else shows the icon theme's
             // icon for its MIME type — the coloured PDF, Word, sheet
             // and video glyphs the file manager uses. These were text
-            // tiles reading "DOCX" / "PDF" until 2026-10-29; Ahaan
+            // tiles reading "DOCX" / "PDF" until 2026-10-29; the user
             // found them ugly, and a word is slower to read than a
             // colour and a shape anyway.
             Item {

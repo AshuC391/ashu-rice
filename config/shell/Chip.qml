@@ -2,7 +2,7 @@
 //
 // Was an inline component of Todo.qml; a file of its own since 2026-10-21 so
 // the calendar's day view (Calendar.qml) uses the very same chips rather than
-// a lookalike (Ahaan: "eisenhower priority buttons like in tasks (exact
+// a lookalike (the user: "eisenhower priority buttons like in tasks (exact
 // same)").
 
 import QtQuick

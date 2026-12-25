@@ -124,7 +124,7 @@ Scope {
     //========================================================================//
     //  WHERE THE BAR IS  (Settings -> Shell -> Bar, 2026-10-31)              //
     //========================================================================//
-    // Ahaan: "select bar position (top, left, right) and also the modules i
+    // The user: "select bar position (top, left, right) and also the modules i
     // wanna keep ... the dropdowns and all should open accordingly." ui.conf
     // BAR_POSITION / BAR_HIDDEN (and BAR_STYLE / BAR_AUTOHIDE, below), through UiConfig.
     //
@@ -177,7 +177,7 @@ Scope {
     function modOn(id) { return UiConfig.barHiddenList.indexOf(id) < 0 }
 
     // ── the order windows were opened in, for the tasks module ────────
-    // Ahaan: "Dont rearrange the appicons, let them be in order of opened".
+    // The user: "Dont rearrange the appicons, let them be in order of opened".
     // hyprctl's client list is NOT that order: raising a window moves it in
     // the list, so the row reshuffled on every click. Hyprland reports no
     // open time, so the bar keeps its own: each address gets the next number
@@ -186,12 +186,12 @@ Scope {
     // launch order for separate apps. A plain object mutated in place, so
     // numbering a new window does not re-run the bindings that read it.
     //
-    // Scrolling layout (Ahaan, 2026-11-13: "ordered based on the order i have
+    // Scrolling layout (the user, 2026-11-13: "ordered based on the order i have
     // them in the workspace"): there the strip IS the order, so tiled windows
     // sort by position, left column to right and top to bottom within a
     // column; floating windows follow, in open order. Scrolling the strip
     // shifts every x equally, so the order does not move with it. Tiling and
-    // floating keep open order, which Ahaan likes there.
+    // floating keep open order, which the user likes there.
     readonly property var _openSeq: ({ n: 0, of: {} })
     function openOrder(list) {
         const seq = root._openSeq
@@ -282,7 +282,7 @@ Scope {
     }
 
     // ── full length, and always hide (2026-10-31) ─────────────────────
-    // Ahaan: "a toggle for bar to be in pieces like this or full length
+    // The user: "a toggle for bar to be in pieces like this or full length
     // along with auto hide like dock has". ui.conf BAR_STYLE / BAR_AUTOHIDE.
     //
     // Full length draws one strip under the islands (fullStrip, in `bar`)
@@ -373,7 +373,7 @@ Scope {
         || RemindersState.announceAmount > 0.01 || NotifState.announceAmount > 0.01
     readonly property bool barShown: !barAuto || barHover || barGrace.running || barBusy
     // Shown, it reserves its zone, so the windows on that side shrink out of
-    // its way and grow back when it hides (Ahaan: "that side of the app
+    // its way and grow back when it hides (the user: "that side of the app
     // should shrink and expand accordingly"). The compositor reflows tiled
     // windows and animates them; floating ones SUPER+D sized are refit by
     // window-zoom.sh, and gaps_out follows (0 on the bar edge only while a
@@ -382,7 +382,7 @@ Scope {
     //
     // Released 200 ms AFTER it starts to hide, not with it: in the same
     // frame, the windows grew into the space while the bar was still
-    // sliding out of it (Ahaan: "too quick. Let the bar go away, then the
+    // sliding out of it (the user: "too quick. Let the bar go away, then the
     // window expands"). The 260 ms OutCubic slide is ~90% gone by then.
     // Taken back at once on show, so a window is never under the bar.
     // A plain value, not a binding: a binding would follow barShown the
@@ -777,7 +777,7 @@ Scope {
         // And whatever is being announced goes too. An announcement only
         // starts when the island is free (NotifState.announce), but nothing
         // ended one already up when a tenant opened, so the banner stayed
-        // and drew over the calendar (Ahaan's screenshot, a left bar). The
+        // and drew over the calendar (the user's screenshot, a left bar). The
         // notification itself is kept in the center; only the drop ends.
         NotifState.announcing = false; RemindersState.announcing = false;
     }
@@ -1945,7 +1945,7 @@ Scope {
     // as soon as an agent appears rather than waiting for the 15-minute tick.
     // When the last agent exits the panel used to be closed here, because its
     // icon left the bar with it. Since 2026-11-17 the icon moves into the
-    // volume/display drawer instead (Ahaan: "if I wanna check my usage I'm
+    // volume/display drawer instead (the user: "if I wanna check my usage I'm
     // not able to"), and an open panel pins that drawer open, so the panel
     // stays where it is with its button still under it.
     onAgentRunningChanged: if (root.agentRunning) root.agentRefresh("normal");
@@ -2118,7 +2118,7 @@ Scope {
         if (JSON.stringify(envs) !== JSON.stringify(root.agentAccountEnv)) root.agentAccountEnv = envs;
         // Stable order, so the tab you picked stays where it was across a
         // refresh that rewrote the records in a different order.
-        // Ahaan's order (2026-11-26); an agent not named here follows, by name.
+        // The user's order (2026-11-26); an agent not named here follows, by name.
         var order = ["claude", "codex", "agy"];
         var rank = function (id) { var k = order.indexOf(id); return k < 0 ? order.length : k; };
         out.sort(function (a, b) { return rank(a.id) - rank(b.id) || a.name.localeCompare(b.name); });
@@ -2206,7 +2206,7 @@ Scope {
     // closing and reopening the panel.
     //
     // 2026-10-22: and not at all once a tab has been picked by hand. "Not
-    // itself live" was still too eager — Ahaan closed the panel on Codex with
+    // itself live" was still too eager — the user closed the panel on Codex with
     // only Claude running and it reopened on Claude every time. The last pick
     // now wins whenever that agent still has a record; this only decides for
     // someone who has never picked.
@@ -2238,7 +2238,7 @@ Scope {
     //
     // A process with the argument `app-server` is not a session. Codex 0.172
     // leaves a managed daemon and its updater running after the terminal is
-    // closed, both named codex, so the card read ACTIVE for good (Ahaan,
+    // closed, both named codex, so the card read ACTIVE for good (the user,
     // 2026-11-26); the collector's own limits probe is an app-server too. Nor is
     // one with `/usage`: agy's collector runs `agy -p /usage` for 9 s, which
     // would light the bar icon on every refresh.
@@ -2582,7 +2582,7 @@ Scope {
     //
     //  A reminder that comes due is the chip in the centre island's row (see
     //  remChip there) since 2026-10-24. It was a sticky card at the top of the
-    //  popup stack; Ahaan asked for it beside the clock instead ("this
+    //  popup stack; the user asked for it beside the clock instead ("this
     //  replaces the notification"). It keeps the card's one rule: no timeout.
     //  It stays until it is cleared, because a reminder you can miss by
     //  looking away for four seconds is not a reminder. What is left here is
@@ -2760,7 +2760,7 @@ Scope {
     // Polled only while that panel is open; written on drag (brightnessctl).
     //
     // The notification center carried a volume and a backlight slider too, until
-    // 2026-09-30 — Ahaan: "They anyway have keybinds and their own modules in
+    // 2026-09-30 — the user: "They anyway have keybinds and their own modules in
     // the bar." The volume reading (volRead / volumePercent) and the
     // notification center's 500 ms poll existed only for those sliders and went
     // with them; the backlight reading stays because the display panel's
@@ -2989,7 +2989,7 @@ Scope {
         Layout.alignment: Qt.AlignCenter
         // ── a side bar's column: the INK is centred, not the text box ──
         // Nerd Font glyphs carry uneven side bearings — the wifi glyph's ink
-        // sat ~4 px right of the Arch logo's in a centred box (Ahaan: "not
+        // sat ~4 px right of the Arch logo's in a centred box (the user: "not
         // neatly aligned") — so in a column every single-line label is a
         // fixed cell and is padded so its tight bounding box lands in the
         // middle of it, both ways. One-line labels on a top bar, and the
@@ -3000,8 +3000,8 @@ Scope {
         // against the ring's and the since-removed drawn agent bot's 20,
         // the gaps measured 21-23 px around them and 32 between two
         // labels, so Wi-Fi read as sitting low
-        // (Ahaan: "wifi icon looks little off center").
-        // On a top bar a lone glyph is centred on its ink the same way (Ahaan:
+        // (the user: "wifi icon looks little off center").
+        // On a top bar a lone glyph is centred on its ink the same way (the user:
         // "at the same height"), in 20 px: the height the battery ring claims,
         // and what keeps the island on its 34 px.
         readonly property real cellH: inkRow ? 20 : root.barPitch
@@ -3010,7 +3010,7 @@ Scope {
         // On a top bar a lone GLYPH is sized from its ink too, 5 px either
         // side: by their boxes the gaps measured bot 22 / bluetooth 31 /
         // wifi 13 / battery (2x px) — the wifi glyph's wide left bearing put
-        // it against the ring (Ahaan: "wifi is misaligned in top"). Text
+        // it against the ring (the user: "wifi is misaligned in top"). Text
         // ("Sat 31 October", "1 ~") keeps its box: its own spacing is right.
         // Compared in UTF-16 units: in QML's engine Array.from() splits a code
         // point above U+FFFF into its two surrogates, so this test used to read
@@ -3067,7 +3067,7 @@ Scope {
         property string addr: ""
         property int wsId: 0
         property bool focused: false
-        // One size and fully opaque for every window (Ahaan: "no
+        // One size and fully opaque for every window (the user: "no
         // transparency, just the line under it is enough for active app").
         // A first cut drew the others at 16 and 0.55.
         readonly property real size: 18
@@ -3104,7 +3104,7 @@ Scope {
         // The dock's focus, dispatch for dispatch (DockIcon.qml, focusAddr):
         // the window's workspace, then the window, then bring_to_top. A bare
         // focus-the-window was the first cut, and a floating window behind
-        // another came out focused but still underneath (Ahaan: "the app does
+        // another came out focused but still underneath (the user: "the app does
         // not come to top, it stays under").
         MouseArea {
             anchors.fill: parent
@@ -3254,7 +3254,7 @@ Scope {
         // appears. mapToItem() is not reactive, so without it the position
         // was the one computed when barPos changed — before the islands had
         // moved — and a side bar's clock tip showed in the middle of the
-        // screen, where the top bar's clock had been (Ahaan's screenshot).
+        // screen, where the top bar's clock had been (the user's screenshot).
         anchor.rect.x: !target || !shown ? 0
                      : root.barPos === "left"  ? target.mapToItem(null, target.width + 8, 0).x
                      : root.barPos === "right" ? target.mapToItem(null, 0, 0).x - ttip.width - 8
@@ -3283,7 +3283,7 @@ Scope {
 
     // An island (one of .modules-left / -center / -right)
     //
-    // Wears the settings card's surface, like the dock (2026-09-27, Ahaan: the
+    // Wears the settings card's surface, like the dock (2026-09-27, the user: the
     // bar "feels lighter than the rest of the UI and like its own thing").
     // It was the Waybar port's `alpha(@background,.7)` with a 2px drop
     // shadow and no edge: seventy percent of the ground over the wallpaper is
@@ -3293,8 +3293,8 @@ Scope {
     // dropdowns call ncBorder — and no shadow, since the card has none (and
     // the shadow was a MultiEffect layer per island).
     //
-    // At 0.9, not opaque: tuned live with Ahaan on a dev instance. Opaque
-    // was right for the weight but heavier than he wanted on a strip that
+    // At 0.9, not opaque: tuned live with the user on a dev instance. Opaque
+    // was right for the weight but heavier than they wanted on a strip that
     // is always on screen; 0.85 went slightly too far. 0.9 keeps it clearly
     // the card and nowhere near the old 0.7. (A 1.5px edge was tried on the
     // way and reverted: 2px it is, matching the dock.)
@@ -3304,7 +3304,7 @@ Scope {
     // the card's 20 on a panel read as rounded rectangles. 12 keeps the
     // proportion.
     // The concave curve where a full-length strip meets a grown island
-    // (Ahaan: "curve the edges here where it connects, same as the bottom
+    // (the user: "curve the edges here where it connects, same as the bottom
     // edges"). Drawn once, in its own frame: the join J at the origin, the
     // strip running off along -x with its inner border on y -2..0, the
     // island's side running down +y with its border on x 0..2. The web
@@ -3483,7 +3483,7 @@ Scope {
     component Island: Rectangle {
         id: isl
         default property alias content: rowInner.data
-        // Jarvis grows the centre island DOWN, as one shape — Ahaan's spec is
+        // Jarvis grows the centre island DOWN, as one shape — the user's spec is
         // that the island itself expands rather than a card hanging under it
         // (2026-10-05). extraW is a floor on the width, extraH is added below
         // the row, and belowData is what fills that space. All three are inert
@@ -3542,7 +3542,7 @@ Scope {
         // while the island is still tens of px tall, and an island already
         // back at 0.9 over a window let the window show through below the
         // bar's line and not above it — read as a rectangle flashing on
-        // close (Ahaan; frame 3 of a burst measured 31 against 40 across
+        // close (the user; frame 3 of a burst measured 31 against 40 across
         // that line). Over 4 px it is opaque wherever it covers a window.
         readonly property real grown: vert ? extraW : extraH
         readonly property real solid: Math.min(1, grown / 4)
@@ -3575,7 +3575,7 @@ Scope {
         // rectangle; on a side bar it draws nothing itself — the column and
         // the outward panel are two shapes (sideGround, below), so a tall
         // panel does not paint over the bar's own column above and below
-        // the clock (Ahaan: "it covers apps weirdly ... the expansion is
+        // the clock (the user: "it covers apps weirdly ... the expansion is
         // outward").
         property color groundColor: root.notch ? Theme.alpha(root.glassTint, root.glassA * bgA)
                                                : Theme.alpha(Theme.bg, root.barGround * bgA)
@@ -3590,7 +3590,7 @@ Scope {
         // On a side bar the panel stands sideGap off the bar's line, joined
         // to the column by a neck as tall as the column (sidePaths). Flush
         // with the line, a panel taller than the column ran its edge along
-        // the next island's and the two outlines read as one (Ahaan's
+        // the next island's and the two outlines read as one (the user's
         // screenshot, 2026-11-15, music open on a left bar: "touches the
         // other islands ... leave a small gap"). The 5 px is the islands'
         // own inset from the screen edge. It grows with the first 5 px of
@@ -3615,7 +3615,7 @@ Scope {
             // row's first ink starts 12 in (7 + a label's 5), so while the
             // island was grown on a full-length bar they shaved ~2 px off the
             // bell and the M of "AM", which popped back the frame the island
-            // closed (Ahaan, from a recording; frames 8-19 of the close
+            // closed (the user, from a recording; frames 8-19 of the close
             // clipped, 20 whole, nothing moved). The patches are only meant
             // to hide the island's outline, never what sits in the row.
             z: 1
@@ -3629,7 +3629,7 @@ Scope {
         // ── flush with a full-length strip ──────────────────────────────
         // Grown on a full-length bar, the island shares the strip's outer
         // line, but its own rounded corners and side edges drawn INSIDE the
-        // strip made it read as a card laid on the bar (Ahaan: "make it
+        // strip made it read as a card laid on the bar (the user: "make it
         // continuous smooth flush with the full bar, yet the same width").
         // Two patches of the island's ground cover them, so the strip's
         // inner line runs straight into the island's sides and what opened
@@ -3689,7 +3689,7 @@ Scope {
         // panel and the column differed in height by more than a corner
         // plus a curve (12 + 12). Inside that the panel's rounded corner
         // ate the straight edge the join curve needed, and it read as a
-        // hook or an ear at the join (Ahaan's screenshots: a todo panel ~10
+        // hook or an ear at the join (the user's screenshots: a todo panel ~10
         // px taller than the column, a music panel a few px off it).
         //
         // Now it is one path (root.roundPath): the union's corners, each
@@ -3717,7 +3717,7 @@ Scope {
             let cT = colY + h, cB = colY + rowH - h
             let pT = panelY + h, pB = panelY + panelH - h
             // A small step reads as a notch, however it is rounded: two arcs
-            // of a few px each (Ahaan's screenshot, a right bar with EVE's
+            // of a few px each (the user's screenshot, a right bar with EVE's
             // card ~6 px taller than the column: "not a smooth edge ... the
             // top bar expand ... a straight line ... also fine by me"). So
             // under 24 px — a corner plus a curve, the least a step can be
@@ -3729,7 +3729,7 @@ Scope {
             //
             // The flat zone was 12 px, with the ramp over 12-24, until
             // 2026-11-15: a panel RESTING in the ramp kept a step of a few
-            // px. Ahaan's screenshot, the reminder box on a left bar whose
+            // px. The user's screenshot, the reminder box on a left bar whose
             // column carries the media waveform: "a very slight inward
             // shift in the expansion ... no shift, straight out". The column
             // is about the reminder panel's height there, and the panel
@@ -3840,8 +3840,8 @@ Scope {
             //
             //   44  5px — the Waybar port's value, and again since 2026-09-27
             //   42  3px — tried the same day to match the 3px side gaps;
-            //       Ahaan found it "too close" to the bar
-            //   42  3px again since 2026-10-31, at his ask ("reduce the gap
+            //       The user found it "too close" to the bar
+            //   42  3px again since 2026-10-31, at their ask ("reduce the gap
             //       here a little bit") — and with the bar able to sit on a
             //       side, 5 against the other edges' 3 made a SUPER+D window
             //       look off-centre ("a little more space on the left side").
@@ -3864,7 +3864,7 @@ Scope {
             // A fixed surface gives the compositor nothing to stretch, and the
             // mask means the extra height takes no clicks. Nearly the whole
             // screen: a text answer stops at the calendar dropdown's edge, but
-            // a PDF or image preview may use all of it (Ahaan, 2026-10-06:
+            // a PDF or image preview may use all of it (the user, 2026-10-06:
             // "expand the island a lot more ... so i can actually read").
             readonly property int jarvisRoom: (bar.screen ? bar.screen.height : 810) - zone - 16
             implicitHeight: zone + jarvisRoom
@@ -3925,7 +3925,7 @@ Scope {
                 }
             }
             // How far a tall tenant may grow: down to 150 px above the
-            // screen's bottom under a top bar (Ahaan's mark on a screenshot,
+            // screen's bottom under a top bar (the user's mark on a screenshot,
             // below); on a side bar, where the island grows about the screen's
             // middle, to 40 px short of either end.
             readonly property real reach: root.barVert
@@ -3985,7 +3985,7 @@ Scope {
                 x: root.barPos === "right" ? bar.width - 5 - width : root.notch ? 0 : 5
                 y: root.barVert ? 5 : root.notch ? 0 : 22 - rowH / 2   // the row stays at y 5-39 (notch: 7-27), however tall the island grows
 
-                // "󰣇" → the settings menu (2026-10-26, Ahaan). It opened the
+                // "󰣇" → the settings menu (2026-10-26, the user). It opened the
                 // notification center until that moved into the centre island
                 // (SUPER+SHIFT+N). The launcher owns the menu and listens on
                 // its socket, the same door ALT+S and SUPER+Return use.
@@ -4059,7 +4059,7 @@ Scope {
                 // c23e803 and before have it, webapp-name lookup included).
 
                 // ── apps: this workspace's windows as icons (2026-10-31) ──
-                // Ahaan: "switch it to the icon of the app (and show icons
+                // The user: "switch it to the icon of the app (and show icons
                 // of apps in the current workspace below it which should be
                 // clickable to open them)". Every window on the focused
                 // workspace, along the row on a top bar and down the column
@@ -4072,13 +4072,13 @@ Scope {
                 // (AppSwitcher.qml has the checkerboard history); until then
                 // a letter tile stands in.
                 // The Grid is wrapped so the focused line can be ONE item that
-                // slides between apps (Ahaan: the line was "too instant" when
+                // slides between apps (the user: the line was "too instant" when
                 // each icon drew and hid its own) — a child of the Grid would
                 // be laid out as a cell.
                 // ── overflow: a "+" and the wheel (2026-11-02) ──────────────
                 // With a dozen windows on one workspace the column ran on down
-                // a side bar and under the centre island (Ahaan's screenshot:
-                // eleven kitty icons, the last ones behind the clock). Ahaan's
+                // a side bar and under the centre island (the user's screenshot:
+                // eleven kitty icons, the last ones behind the clock). The user's
                 // design: once they would overlap, a "+" after the last icon
                 // that fits, and the wheel scrolls through the rest. So the
                 // module is a viewport, `shown` whole icons long, measured
@@ -4168,7 +4168,7 @@ Scope {
                     // was OPENED (root.openOrder), with the accent line on the focused
                     // one — the dock's shape. The first cut put the focused app
                     // first and the rest after it, so a click reshuffled the
-                    // row under the pointer (Ahaan: "app icon clicks are
+                    // row under the pointer (the user: "app icon clicks are
                     // messed up").
                     //
                     // `rows` hangs off a string signature rather than off
@@ -4271,7 +4271,7 @@ Scope {
                 // ── how wide the row may be on a top bar (2026-11-03) ───────
                 // A long track title ("The ULTIMATE iPhone Setup Tutorial -
                 // Settings, App") pushed the row ~10 px under the right
-                // island (Ahaan's screenshot, 2000 px wide). The island stays
+                // island (the user's screenshot, 2000 px wide). The island stays
                 // centred, so the room is twice the smaller of the two
                 // half-gaps, each kept 10 px clear (tasksBox's gap). The
                 // track title gives way first (mpris below); the left island's
@@ -4294,7 +4294,7 @@ Scope {
                 Behavior on ex { NumberAnimation { duration: 300; easing.type: Easing.OutCubic } }
                 // Opaque while it shows something to read: at the islands'
                 // 0.9, whatever window sat behind it showed through the text
-                // (Ahaan's screenshot of the first web card). Keyed to how far
+                // (the user's screenshot of the first web card). Keyed to how far
                 // it has actually grown (Island.solid), not the tenants'
                 // amounts — see there for the flash that fixed.
                 // [ashu] Rounder while the EVE panel is open (12 -> 24).
@@ -4309,7 +4309,7 @@ Scope {
                 // A card that is replaced by one of another KIND — the reply
                 // box turning into the thinking words, the thinking words into
                 // the answer — used to swap in one frame, and the island took
-                // the new card's size in the same frame (Ahaan, 2026-10-24:
+                // the new card's size in the same frame (the user, 2026-10-24:
                 // "abruptly shrinks to the thinking… text", "when it answers it
                 // is super abrupt"). Two things carry it now, the way the
                 // reminders island always moved:
@@ -4332,7 +4332,7 @@ Scope {
                 readonly property bool replyBoxUp: !!shownCard && shownCard.kind === "reply" && !shownCard.streaming
                 property bool fadingOut: false
                 property var pendingCard: null
-                // The ANSWER is the exception (Ahaan, same day, after trying
+                // The ANSWER is the exception (the user, same day, after trying
                 // it: "let the reply be instant"). A reply takes its card and
                 // its size in one frame, as it did before any of this; only
                 // the way OUT of it — a follow-up turning it into the thinking
@@ -4390,7 +4390,7 @@ Scope {
                 // screenshot, the page, the first lines) gets the same room.
                 readonly property bool reading: !!shownCard && (shownCard.kind === "reply"
                     || (shownCard.kind === "approve" && !!(shownCard.peekImage || shownCard.peekText)))
-                // Its floor is 150 px above the screen's bottom: Ahaan marked
+                // Its floor is 150 px above the screen's bottom: the user marked
                 // the limit on a screenshot ("let the max open be till here"),
                 // ~660 of the 810-point-tall screen, level with the agents
                 // dropdown's lower reach.
@@ -4434,7 +4434,7 @@ Scope {
                 property real jW: jTargetW
                 property real jH: jTargetH
                 // 420 ms for a change of card kind; 260 for stepping through
-                // replies and opening a prompt (Ahaan, 2026-11-13: "a little
+                // replies and opening a prompt (the user, 2026-11-13: "a little
                 // faster"), set in cardIn / glide.
                 property int jMs: 420
                 Behavior on jW { enabled: centerIsland.ex > 0.001 && !centerIsland.snap; NumberAnimation { duration: centerIsland.jMs; easing.type: Easing.InOutCubic } }
@@ -4453,7 +4453,7 @@ Scope {
                                  // An announcement drops under the clock on a top bar, as
                                  // wide as the clock row, so it never needed width here.
                                  // Beside a side bar's column there IS no row width — it
-                                 // was drawn 0 px wide (Ahaan: notifications did not show
+                                 // was drawn 0 px wide (the user: notifications did not show
                                  // on a left or right bar).
                                  (root.barVert ? root.announceW : 0)
                                      * Math.max(RemindersState.announceAmount, NotifState.announceAmount))
@@ -4539,7 +4539,7 @@ Scope {
                     },
                     // A notification arriving (NotifState.announce): the same
                     // drop, with a still dot where the reminder's bell swings,
-                    // so the two read apart at a glance (Ahaan, 2026-10-26).
+                    // so the two read apart at a glance (the user, 2026-10-26).
                     // Title over one line of body; "+N" when a burst of them
                     // came inside one announcement.
                     Item {
@@ -4548,14 +4548,14 @@ Scope {
                         opacity: Math.max(0, (NotifState.announceAmount - 0.35) / 0.65)
                         // A click puts it away into the center. With Auto-dismiss
                         // off (Settings -> Setup -> Notifications) that is the only
-                        // thing that ends a drop (Ahaan, 2026-11-02: "they stay
+                        // thing that ends a drop (the user, 2026-11-02: "they stay
                         // until i click on it").
                         TapHandler { enabled: NotifState.announcing; onTapped: NotifState.endAnnounce() }
                         HoverHandler { enabled: NotifState.announcing; cursorShape: Qt.PointingHandCursor }
                         Row {
                             anchors.centerIn: parent
                             spacing: 12
-                            // Theme.text (color15), sampled off the dot Ahaan sent
+                            // Theme.text (color15), sampled off the dot the user sent
                             // as the reference: (243,197,165) against #ffcead.
                             Rectangle {
                                 width: 10; height: 10; radius: 5
@@ -4587,7 +4587,7 @@ Scope {
                     }
                 ]
 
-                // Due reminders, the furthest left (Ahaan, 2026-10-24: "to the
+                // Due reminders, the furthest left (the user, 2026-10-24: "to the
                 // left of the day date and time … left of the eve thing too").
                 // This is what a reminder coming due looks like now; it was a
                 // sticky card in the notification popup stack. It has that
@@ -4596,20 +4596,20 @@ Scope {
                 //   left click   clears the reminder it is showing
                 //   right click  the due list, in the island (Reminders.qml,
                 //                RemindersState.dueOnly): Up/Down, Enter clears
-                // That way round at Ahaan's call (same day); the first cut had
+                // That way round at the user's call (same day); the first cut had
                 // them the other way, as the spec first read.
-                // It shows the newest due one. No tooltip (Ahaan, same day).
-                // Styled as the island's own text, "<bell> text ~" (Ahaan,
+                // It shows the newest due one. No tooltip (the user, same day).
+                // Styled as the island's own text, "<bell> text ~" (the user,
                 // same day — a Theme.warn "[ … +N ]" chip came first and was
                 // too loud), a separator ahead of the clock — a "~" since
-                // Ahaan swapped out the "|" (2026-10-24).
+                // The user swapped out the "|" (2026-10-24).
                 BarLabel {
                     id: remChip
                     readonly property var due: RemindersState.fired
                     readonly property var shownR: due.length > 0 ? due[due.length - 1] : null
                     // The chip waits out the announcement: zero wide while the
                     // island is down AND while it slides back up (hold), and
-                    // only then grows in from the left (Ahaan: the island
+                    // only then grows in from the left (the user: the island
                     // widened first, because the chip was already there when
                     // the announcement began). Clearing one runs the same grow
                     // backwards instead of dropping out — lastR keeps its
@@ -4674,13 +4674,13 @@ Scope {
                 }
 
                 // ── tasks: the todo list's button (2026-10-31) ──────────────
-                // Ahaan: the Modules page's "Tasks" should be "for the tasks
+                // The user: the Modules page's "Tasks" should be "for the tasks
                 // thing" — the todo list, which had no button on the bar,
                 // only SUPER+SHIFT+T. A checklist and the number of open
                 // tasks; a click opens the list in this island, as the clock
                 // opens the calendar. Down a side bar the number would not
                 // fit beside the glyph, so it is the glyph alone.
-                // Gone, separator and all, with nothing open (Ahaan,
+                // Gone, separator and all, with nothing open (the user,
                 // 2026-11-04, from a screenshot of a bare checklist and "~":
                 // "It only shows if there are tasks"). A finished task still
                 // in the list does not count; SUPER+SHIFT+T is the way in
@@ -4743,7 +4743,7 @@ Scope {
                     //
                     // Anything that is PLAYING shows here, known or not
                     // (youtube in a browser used to be invisible on the bar,
-                    // Ahaan: "let the bar show the currently playing one
+                    // The user: "let the bar show the currently playing one
                     // too"). With several playing, the one the music panel
                     // is on wins — mprisPlayer, which cycling in the panel
                     // pins — so closing the panel on youtube leaves youtube
@@ -4778,7 +4778,7 @@ Scope {
                     // row has left under centerIsland.rowRoom after everything
                     // else in it (the reminder chip, the orb's slot, tasks,
                     // the clock), so the whole row narrows to make way for the
-                    // side islands instead of sliding under them (Ahaan's
+                    // side islands instead of sliding under them (the user's
                     // screenshot). Cut short, it ends in "…" and hovering it
                     // scrolls the rest past; under ~8 characters of room it is
                     // dropped, separator and all, and "[ \uf001  <status> ]"
@@ -4798,13 +4798,13 @@ Scope {
                     // fade at mBox's edge, not by "…". Elision cuts at whole
                     // characters, so the slot settled up to a character
                     // short of the room and eased that last step on its own
-                    // AFTER the side island stopped (Ahaan: "it shrinks all
+                    // AFTER the side island stopped (the user: "it shrinks all
                     // the way smoothly, and then there is a slight abrupt
                     // shrink"). With a fade, titleW meets hardW exactly when
                     // the room binds, so there is nothing left to settle.
                     readonly property real titleW: showTitle ? Math.min(mTitle.implicitWidth, titleCap, mMax.advanceWidth) : 0
                     // The slot chases the text's width instead of being it: a
-                    // longer title used to widen the island in one frame (Ahaan,
+                    // longer title used to widen the island in one frame (the user,
                     // from a recording). clip, so the text is uncovered as the
                     // slot grows rather than squeezed.
                     clip: true
@@ -4813,7 +4813,7 @@ Scope {
                     // shownW is the eased width; slotW is it held under the
                     // room as it is NOW. Easing alone lagged: a right island
                     // that widened in one frame sat over the title for the
-                    // 320 ms the shrink took (Ahaan: "the side thing overlaps,
+                    // 320 ms the shrink took (the user: "the side thing overlaps,
                     // then the center one shrinks"). So the room is a hard
                     // wall that follows the side islands frame by frame, and
                     // the ease is left only for growing and for a new title.
@@ -4824,7 +4824,7 @@ Scope {
                     // hidden when no player / stopped  (format-stopped / -disconnected = "")
                     visible: player !== null && st !== MprisPlaybackState.Stopped && root.modOn("media")
                     // format: "[ \uf001  {status_icon} | {dynamic} ]"  (\uf001 = music note)
-                    // No tooltip for the title: Ahaan wants none on the bar
+                    // No tooltip for the title: the user wants none on the bar
                     // (2026-10-31). A side bar had room for the note alone;
                     // since 2026-11-02 it is the waveform below instead.
                     // The label's own text is empty either way: mRow draws it.
@@ -4934,7 +4934,7 @@ Scope {
                     }
 
                     // \u2500\u2500 a side bar: a live waveform, not a note \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
-                    // Ahaan: "instead of this icon \u2026 show a moving waveform
+                    // The user: "instead of this icon \u2026 show a moving waveform
                     // like in the iphone dynamic island \u2026 that moves to the
                     // music/audio". Five rounded bars driven by cava
                     // (cava-bar.conf: 5 levels 0..100 at 30 fps, pipewire's
@@ -4949,7 +4949,7 @@ Scope {
                         visible: root.barVert
                         anchors.centerIn: parent
                         // 19.5 wide in the 26 px cell: at 23 it sat too near
-                        // the column's edges (Ahaan, 2026-11-02).
+                        // the column's edges (the user, 2026-11-02).
                         width: 5 * 2.5 + 4 * 1.75; height: 18
                         readonly property bool playing: mpris.st === MprisPlaybackState.Playing
                         readonly property bool active: root.barVert && mpris.visible && playing
@@ -4999,7 +4999,7 @@ Scope {
                                     // a flat block.
                                     readonly property real shape: [0.7, 0.88, 1, 0.88, 0.7][index]
                                     // Lifted: cava's levels sit mostly low, and
-                                    // linear they barely moved the bars (Ahaan:
+                                    // linear they barely moved the bars (the user:
                                     // "not too sensitive to the audio"). x^0.55
                                     // takes 0.2 to 0.41 and 0.5 to 0.68.
                                     readonly property real raw: wave.active ? (wave.levels[index] || 0) : 0
@@ -5025,7 +5025,7 @@ Scope {
             //                 agents , bluetooth , network , battery       //
             //                                                              //
             //  The two capture indicators sit at the island's LEFT edge, on //
-            //  Ahaan's ask, ahead of agents. Both are collapsed to zero     //
+            //  The user's ask, ahead of agents. Both are collapsed to zero     //
             //  width unless something is actually happening, so leading the //
             //  island costs nothing when idle — and when one DOES appear it //
             //  grows leftward, away from the fixed furniture, instead of    //
@@ -5302,7 +5302,7 @@ Scope {
                         // and reads as oversized, which is what it did. What
                         // it has to match is the CAP HEIGHT of the figures
                         // beside it, and for this face that is roughly two
-                        // thirds of the em. Ahaan, with a screenshot: "the
+                        // thirds of the em. The user, with a screenshot: "the
                         // circle is taller than the text."
                         Rectangle {
                             anchors.verticalCenter: parent.verticalCenter
@@ -5343,7 +5343,7 @@ Scope {
                     // thing on the bar and the timer beside it says what it
                     // is; a hover label repeating that only covers the screen
                     // you are in the middle of recording, which is the one
-                    // surface it must not sit on top of. Removed at Ahaan's
+                    // surface it must not sit on top of. Removed at the user's
                     // ask. The MouseArea's pointing-hand cursor is what says
                     // it can be clicked.
 
@@ -5518,7 +5518,7 @@ Scope {
 
                                 // The agents icon, while NO agent is running.
                                 // It used to leave the bar entirely then, which
-                                // took the usage panel with it (Ahaan,
+                                // took the usage panel with it (the user,
                                 // 2026-11-17: "if I wanna check my usage I'm
                                 // not able to"). Now it waits in here, idle
                                 // glyph, and agentBtn outside the drawer takes
@@ -5547,7 +5547,7 @@ Scope {
                                     // only: the handle after it is the other 5 of
                                     // the gap. As a bare Text the ink gaps measured
                                     // book 6 / | / next icon 21 against 10 between
-                                    // the other icons (Ahaan: "make it uniform").
+                                    // the other icons (the user: "make it uniform").
                                     id: drawerRule
                                     TextMetrics { id: ruleInk; font: drawerRule.font; text: drawerRule.text }
                                     Layout.preferredWidth: ruleInk.tightBoundingRect.width + 5
@@ -5617,7 +5617,7 @@ Scope {
                 // leaves. The records decide what the PANEL draws, never
                 // whether the module is in the bar at all.
                 //
-                // The md-robot glyph, back on 2026-11-05 at Ahaan's ask. From
+                // The md-robot glyph, back on 2026-11-05 at the user's ask. From
                 // 2026-09-20 until then this was AgentBot, a drawn blob with
                 // eyes that looked around, blinked and dilated. It was deleted
                 // rather than commented out (435 lines). To bring it back, get
@@ -5683,7 +5683,7 @@ Scope {
                         return null;
                     }
                     visible: root.modOn("bluetooth")
-                    // A side bar shows the glyph alone (no tooltip, at Ahaan's call).
+                    // A side bar shows the glyph alone (no tooltip, at the user's call).
                     // No leading space off (waybar's format-disabled): it stopped the
                     // glyph being a lone one, and so took it out of the even row.
                     text: !btOn ? root.g.btOff
@@ -5797,7 +5797,7 @@ Scope {
         // Stays mapped past `interactive` until the reply box has faded with
         // the card. Unmapping at once left Hyprland's layer fade (fadeLayersOut,
         // inherited from `fade`) running on the last frame, the box whole and
-        // where it was, while the island collapsed out from under it (Ahaan:
+        // where it was, while the island collapsed out from under it (the user:
         // "the reply box part sticks around for an instant"). Input goes at
         // `interactive` (jcFull, jcBoxHit), keys with `jc` (wantsKeys).
         visible: !JarvisState.awaitingPassword && (JarvisState.interactive || jcReplyBox.opacity > 0.01)
@@ -5816,7 +5816,7 @@ Scope {
         // Since EVE became Claude (2026-10-20) the keyboard is taken for two
         // things: a command waiting on a yes/no, and a FINISHED reply, whose
         // box takes the cursor so the conversation can go on without
-        // SUPER+SPACE each time (Ahaan, same day: "a promptbox here itself
+        // SUPER+SPACE each time (the user, same day: "a promptbox here itself
         // that automatically gets the cursor after claude replies"). For a
         // few hours before that a reply took no keys at all, because a
         // focused reply with only an Enter/Esc handler closed itself 2 s
@@ -5826,7 +5826,7 @@ Scope {
         //
         // The thinking words and a streaming reply took nothing until
         // 2026-11-03, so they could not be put away from the keyboard.
-        // Ahaan: "Can the esc key also close this [the thinking card] but let
+        // The user: "Can the esc key also close this [the thinking card] but let
         // eve do its thing?" Now every card the catcher raises takes the keys,
         // and Esc on a busy one is JarvisState.dismiss(), the same as a click
         // away: the card folds to the orb and the run carries on. The cost is
@@ -5844,7 +5844,7 @@ Scope {
         // when the surface maps or is clicked, and since 2026-11-02 this
         // surface is usually mapped already when the reply finishes (the
         // thinking words raised it, keys off), so flipping to OnDemand on a
-        // mapped surface left the keys with the window behind. Ahaan,
+        // mapped surface left the keys with the window behind. The user,
         // 2026-11-03: "sometimes clicking on the eve expand box doesnt let me
         // type in the eve reply box, it remains focused on the app behind".
         // Exclusive takes the keyboard on a mapped layer at once. It is
@@ -5911,7 +5911,7 @@ Scope {
             Keys.onPressed: event => {
                 const c = JarvisState.card
                 // A command waiting on manual mode: Left/Right pick No or
-                // Yes, Enter answers the picked one, Esc is a no (Ahaan,
+                // Yes, Enter answers the picked one, Esc is a no (the user,
                 // 2026-10-21; it was Ctrl+Right / Ctrl+Left until then). The
                 // pick starts on Yes (JarvisState.approveYes, which says why
                 // and what that costs).
@@ -5953,7 +5953,7 @@ Scope {
             visible: opacity > 0.01 && !!isl
             // In the island's grown AREA, not its whole box: on a side bar
             // the box includes the bar's column, and the field ran over it
-            // (Ahaan's screenshot, left bar: "Reply…" across the clock and
+            // (the user's screenshot, left bar: "Reply…" across the clock and
             // the waveform). On a top bar the two are the same rect.
             x: isl ? isl.areaX + pad : 0
             y: isl ? isl.areaY + isl.areaH - pad - height : 0
@@ -5962,7 +5962,7 @@ Scope {
             radius: 11
             // The panel's own surface a shade lighter, with a hairline edge
             // that stays the same focused or not — the accent edge it had on
-            // focus was "the bright color border" Ahaan asked to lose.
+            // focus was "the bright color border" the user asked to lose.
             color: Qt.tint(Theme.bg, Theme.alpha(Theme.text, 0.055))
             border.width: 1.5
             // The accent only while a drag hovers: "let go here".
@@ -6057,7 +6057,7 @@ Scope {
         // Every time the box should have the cursor: the reply finishing
         // with the card up, a reply landing after the card was clicked away
         // during the thinking (it comes back by itself — JarvisState._show —
-        // and takes the keys with it, Ahaan 2026-11-03: "when it re-expands
+        // and takes the keys with it, the user 2026-11-03: "when it re-expands
         // with a reply, the focus should auto go into the eve panel"), the
         // orb bringing back a resting reply, and a click on the box. Esc
         // (dismiss) unmaps the surface, and Hyprland gives the keys back to

@@ -28,7 +28,7 @@ import Quickshell.Wayland
 // them, so the wallpaper is no longer a file this repo has to keep in sync
 // with itself.
 //
-// Ahaan's call on the one cost: SUPER+K restarts all three shells, so the
+// The user's call on the one cost: SUPER+K restarts all three shells, so the
 // wallpaper now blinks with them. "That bind is a universal shell reload."
 PanelWindow {
     id: win

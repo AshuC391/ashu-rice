@@ -5,7 +5,7 @@
 // Why not TextEdit.MarkdownText: it draws links and autolinked emails in
 // Qt's default #0000ff whatever the palette says (measured offscreen
 // 2026-10-20: palette.link had no effect), and it has no idea what a code
-// block should look like. Ahaan's screenshot of an email in that blue: "looks
+// block should look like. The user's screenshot of an email in that blue: "looks
 // really bad". An inline style on the <a> itself IS honoured, so the prose is
 // converted here, with every colour handed in from Theme.
 //
@@ -26,7 +26,7 @@ function esc(s) {
 // [{ type: "text", md }, { type: "code", lang, code, open }, { type: "image", alt, url }]
 //
 // A line that is nothing but images — ![alt](url), one or several — becomes
-// image blocks, drawn by JarvisCard as real pictures (Ahaan, 2026-10-20:
+// image blocks, drawn by JarvisCard as real pictures (the user, 2026-10-20:
 // "allow eve to show me images there"). An image in the middle of a sentence
 // stays a link; there is no room to draw it in a line of text.
 const IMAGE = /!\[([^\]]*)\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)/g
@@ -77,7 +77,7 @@ function inline(s, c) {
 
     // Files chat.py found to exist, keyed by how the reply wrote them: the
     // name opens it in its default app, and the folder glyph after it shows
-    // it in the file browser — offered every time (Ahaan, 2026-10-20).
+    // it in the file browser — offered every time (the user, 2026-10-20).
     const files = c.files || {}
     const fileLink = (tok, label) => {
         const f = files[tok]

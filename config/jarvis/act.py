@@ -690,7 +690,7 @@ def close_app(a, dry, confirmed=False):
 
 
 def raise_window(c):
-    """Go to a window AND put it on top. Ahaan, 2026-10-06: "going to an app
+    """Go to a window AND put it on top. The user, 2026-10-06: "going to an app
     that is under another app does not bring it to top" — focus alone moves
     the keyboard to a floating window but leaves it stacked under the one
     covering it. bring_to_top acts on the focused window, so it goes second;
@@ -1026,7 +1026,7 @@ def _track_id(q):
 
 
 def play_song(a, dry):
-    """Ahaan, 2026-10-06: "I wanna be able to ask to play a specific song in
+    """The user, 2026-10-06: "I wanna be able to ask to play a specific song in
     spotify." Find the track, hand it to Spotify over MPRIS (playerctl open
     spotify:track:ID starts it playing), then say what is ACTUALLY playing,
     read back from the player — not what was asked for. If the lookup is
@@ -1197,7 +1197,7 @@ def reminder(a, dry):
 def wallpaper(a, dry):
     # Only when the sentence is about the wallpaper. "Show me the batmobile
     # image" was planned as wallpaper("batmobile") on 2026-10-06 and CHANGED
-    # Ahaan's wallpaper — a request to look at something must never redecorate
+    # The user's wallpaper — a request to look at something must never redecorate
     # the desktop. Without the word, it is a request to see the file.
     if not re.search(r"\b(wall ?papers?|background|backdrop|desktop image)\b", _SAID[0], re.I) and _SAID[0]:
         return show_file({"name": a.get("query") or "", "kind": "image", "_said": _SAID[0]}, dry)
@@ -1301,7 +1301,7 @@ def find_files(name=None, folder=None, kind=None, latest=False, recursive=True, 
     """-> (best matches, folder used | None, error | None, fuzzy).
 
     Candidates come from fd (all 46k files under home list in ~55 ms). The
-    ranking is fzf's, as Ahaan asked after "remove the batman wallpaper" found
+    ranking is fzf's, as the user asked after "remove the batman wallpaper" found
     nothing (2026-10-06) — `fzf --filter`, matching the FILE NAME only
     (--delimiter / --nth -1) so a folder called "resume-templates" cannot make
     every file in it a resume — re-scored so a name that CONTAINS the words
@@ -1377,7 +1377,7 @@ def find_files(name=None, folder=None, kind=None, latest=False, recursive=True, 
             sc = sum(tok_score(t, stem(p)) for t in toks) / len(toks)
             if sc >= 0.6:
                 scored.append((sc, p))
-    # Closest first, by how the words meet the name — Ahaan, 2026-10-06:
+    # Closest first, by how the words meet the name — the user, 2026-10-06:
     # "delete hi" listed HIS_Midsem_Theory_Notes.html above hi.txt, because a
     # token found anywhere inside a name scored the same as the whole name.
     # Now: the exact name, then a whole word, then the start of a word, then
@@ -1428,7 +1428,7 @@ def launch_file(p, ws=None, page=None):
     mime = sh(["xdg-mime", "query", "filetype", str(p)]).strip()
     if TEXTY.match(mime) or mime == "inode/x-empty":
         # Text always opens in the editor chosen in Settings (ui.conf's
-        # DEFAULT_EDITOR), not whatever xdg-mime says — Ahaan, 2026-10-06:
+        # DEFAULT_EDITOR), not whatever xdg-mime says — the user, 2026-10-06:
         # "always use default editor which is in settings". xdg-mime said
         # vim.desktop, which is Terminal=true: it was run with no terminal,
         # vim started with nowhere to draw and exited, and EVE reported
@@ -1545,7 +1545,7 @@ def _read_path(p, a):
 
 
 def show_file(a, dry):
-    """A preview inside the card — Ahaan (2026-10-06): "if i ask for showing me
+    """A preview inside the card — the user (2026-10-06): "if i ask for showing me
     images, pdfs, txt files show me a preview like how it does in the
     filesearch". The same three cases FileSearch.qml previews, the same way:
     an image as itself, a PDF as its first page rendered by pdftoppm, text as
@@ -1572,7 +1572,7 @@ def _show_path(p, a, dry):
     if mime.startswith("image/"):
         return Result("preview", p.name, image=str(p), path=str(p), sub=rel)
     if mime == "application/pdf":
-        # The first pages, at reading size — Ahaan: "previews like pdfs can
+        # The first pages, at reading size — the user: "previews like pdfs can
         # expand the island a lot more and bigger so i can actually read the
         # contents". 150 dpi is a 1240 px wide A4 page: sharp in an island
         # ~900 points wide at scale 2 without being slow (pdftoppm, 5 pages).
@@ -1683,7 +1683,7 @@ def resolve_dir(name):
 
 
 def ask_claude(a, dry):
-    # ~/projects unless a folder or project was named — Ahaan, 2026-10-06:
+    # ~/projects unless a folder or project was named — the user, 2026-10-06:
     # "it should do that in ~/projects/ by default unless i specify a dir".
     # A project named in the task itself ("fix the bar clock in ashu-rice")
     # counts as specifying one.

@@ -6,7 +6,7 @@
 # it through the `audio-micmute` sysfs trigger, lit = MUTED, off = mic live,
 # the stock polarity. From 2026-08-04 until 2026-11-07 this repo ran it the
 # other way round (lit = live): a udev rule set the trigger to "none" and this
-# script wrote the brightness itself after every mute change. Ahaan reversed
+# script wrote the brightness itself after every mute change. The user reversed
 # that on 2026-11-07 ("I don't like the light being on when the mic is on"),
 # so the udev rule is gone and the installer puts the trigger back. The name
 # stays because hyprland.lua, the installer and the map all call it by it.

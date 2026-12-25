@@ -19,7 +19,7 @@ Item {
 
     // ── Which way the dock faces ──────────────────────────────────
     // Not an edge name but an angle, because the dock TURNS between edges
-    // rather than being redrawn at the new one. Ahaan, 2026-09-26: switching
+    // rather than being redrawn at the new one. The user, 2026-09-26: switching
     // edge "abruptly cuts from 0 to 90 degrees and then moves smoothly to the
     // new location" — make the angle gradual, and have it finish at the same
     // moment the dock arrives. So MacShell.qml drives `angle` and `side` from
@@ -113,7 +113,7 @@ Item {
             return
         }
 
-        // Any running app, not only one with two or more windows (Ahaan,
+        // Any running app, not only one with two or more windows (the user,
         // 2026-09-30: "even 1 window ... so i can see what it is anyway").
         // A click on a one-window icon still focuses it directly; only the
         // hover shows the preview for it.
@@ -666,7 +666,7 @@ Item {
     // ── The mini-dock ─────────────────────────────────────────────
     // A second, smaller pill after the main one along the row — to its right
     // on a bottom dock, below it on a side dock — for widgets rather than apps.
-    // Ahaan, 2026-10-29: the Downloads stack began as a slot at the end of the
+    // The user, 2026-10-29: the Downloads stack began as a slot at the end of the
     // main row behind a hairline separator, and "the separator also looks bad
     // ... split the dock into a new minidock beside it with these widgets".
     //
@@ -815,7 +815,7 @@ Item {
 
                 appName: "Downloads"
                 stack:   true
-                // No `badge` (defaults to 0, so DockIcon hides it): Ahaan had
+                // No `badge` (defaults to 0, so DockIcon hides it): the user had
                 // the unseen-downloads count removed on 2026-10-31.
                 // DownloadsStack.unseen still exists, now with no reader.
 

@@ -3,7 +3,7 @@ pragma Singleton
 // NotifState.qml — the notification center as a centre-island tenant
 // (SUPER+SHIFT+N), and the way a notification arrives.
 //
-// Ahaan, 2026-10-26: "make notifications show up in the same style as how
+// The user, 2026-10-26: "make notifications show up in the same style as how
 // reminders expand the panel briefly and then have them sit in the
 // notification center in the center island … UI/UX like reminders, todo".
 // Until then a notification was a card in a popup stack at the top left that
@@ -41,7 +41,7 @@ Singleton {
     readonly property bool dnd: UiConfig.notifDnd === "on"
     function setDnd(on) { root.setPref("NOTIF_DND", on ? "on" : "off") }
 
-    // The rest of that Settings page (Ahaan, 2026-11-02): a sound on arrival,
+    // The rest of that Settings page (the user, 2026-11-02): a sound on arrival,
     // whether the drop ends by itself, and after how long.
     //   autoDismiss  on: the drop goes after announceMs into the center, as it
     //                always did. off: it stays until it is clicked.
@@ -66,7 +66,7 @@ Singleton {
         return hit.length ? hit[0] : sounds[0]
     }
     // The choices for how long, in seconds: 0.5 to 10 in half-second steps
-    // (Ahaan, 2026-11-02; the first cut was 1.5/2.5/4/6/8/10). Strings as
+    // (the user, 2026-11-02; the first cut was 1.5/2.5/4/6/8/10). Strings as
     // ui.conf holds them — "1", "1.5" … — the same set ui-prefs.sh checks.
     readonly property var durations: Array.from({ length: 20 }, (_, i) => String((i + 1) / 2))
     readonly property string duration: durations.indexOf(UiConfig.notifDuration) >= 0 ? UiConfig.notifDuration : "2.5"
@@ -170,7 +170,7 @@ Singleton {
     readonly property real emptyH: 64
     readonly property real listH: count > 0 ? Math.min(count, maxRows) * rowH + 8 : emptyH
     readonly property real wantHeight: 6 + listH + boxH + pad
-    // Between the calendar and the todo list (Ahaan, 2026-10-26). The todo
+    // Between the calendar and the todo list (the user, 2026-10-26). The todo
     // list's reading width, up to 760, was "too wide"; the calendar's 402 —
     // which on screen left the island at its clock row's own ~428 — was
     // "no little wider". 520.

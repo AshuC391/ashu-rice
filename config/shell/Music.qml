@@ -164,7 +164,7 @@ Scope {
                 Keys.onPressed: event => {
                     event.accepted = true
                     if (event.modifiers & (Qt.AltModifier | Qt.MetaModifier)) { event.accepted = false; return }
-                    // Previous / next are Ctrl+Left / Ctrl+Right (Ahaan); a bare
+                    // Previous / next are Ctrl+Left / Ctrl+Right (the user); a bare
                     // arrow switches player. The letters and Space are bare,
                     // so with Ctrl held only the arrows count.
                     const ctrl = (event.modifiers & Qt.ControlModifier) !== 0
@@ -215,7 +215,7 @@ Scope {
                 }
 
                 // Title, artist and transport, centred on the right half of the
-                // player (Ahaan: "shift the name/title to the center").
+                // player (the user: "shift the name/title to the center").
                 Column {
                     id: col
                     visible: !!area.p
@@ -287,7 +287,7 @@ Scope {
                             lit: !!area.p && MusicState.loopShown !== MprisLoopState.None
                             // A faint ring on repeat-track: a lit glyph alone cannot
                             // say "all" from "one" (a "1" on the corner was tried
-                            // and Ahaan did not like it).
+                            // and the user did not like it).
                             ringed: !!area.p && MusicState.loopShown === MprisLoopState.Track
                             dead: !area.p || !area.p.loopSupported
                             onClicked: MusicState.cycleRepeat()
@@ -372,7 +372,7 @@ Scope {
     // accent (the calendar's rule).
     function onFill(c) { return (0.299 * c.r + 0.587 * c.g + 0.114 * c.b) > 0.6 ? "black" : "white" }
 
-    // A transport button, in the calendar's day circles (Ahaan: "make them
+    // A transport button, in the calendar's day circles (the user: "make them
     // like this"): a faint neutral disc, brighter under the pointer. `big` is
     // play/pause, which is the "today" circle — the accent itself, ringed in
     // the text colour. `lit` is a toggle that is on (shuffle, repeat), the

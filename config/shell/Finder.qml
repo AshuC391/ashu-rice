@@ -24,7 +24,7 @@ Item {
     readonly property bool settingsMode: root.mode === "settings"
 
     // The password box takes the settings menu's place rather than sitting on
-    // top of it: Ahaan asked for the menu to close when a password is needed,
+    // top of it: the user asked for the menu to close when a password is needed,
     // and one card on screen at a time is also simply clearer about what is
     // being asked. Reached only from Settings.authRequired, never from IPC.
     readonly property bool passwordMode: root.mode === "password"
@@ -155,7 +155,7 @@ Item {
             // in that same frame rather than fading out behind it — see the
             // box's own opacity Behavior, which is disabled in settings mode
             // for exactly this. Two surfaces crossfading is the opposite of
-            // what Ahaan pointed at in omarchy.
+            // what the user pointed at in omarchy.
             //
             // Every listing is fetched up front, not on the page that shows it:
             // search reaches the whole subtree, so a font has to be findable
@@ -619,7 +619,7 @@ Item {
             //
             // The Item survives the Rectangle because the width rule does, and
             // it is load-bearing: the search line and the list below it are ONE
-            // column and have to end on the same line — Ahaan, looking at a
+            // column and have to end on the same line — the user, looking at a
             // 644-wide input sitting over a 600-wide row. So neither number is
             // written twice. root.innerW is the column, the list takes all of
             // it, and when the preview pane is out this stretches to cover the
@@ -1231,7 +1231,7 @@ Item {
             passwordPrompt.begin("", reason, command)
             inputFocusTimer.start()
         }
-        // Same box, three steps instead of one — Ahaan's "universal
+        // Same box, three steps instead of one — the user's "universal
         // authenticate password box design for all this".
         function onChangePasswordRequested() {
             root.pendingVerify = ""

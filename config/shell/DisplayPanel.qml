@@ -82,7 +82,7 @@ PkPanel {
         shown: !!p.mon && p.bar.dispIsInternal(p.mon)
         PkBar {
             glyph: Pk.g(0xf00e0)
-            fill: Pk.text                    // the volume waveform's white (Ahaan, 2026-11-25)
+            fill: Pk.text                    // the volume waveform's white (the user, 2026-11-25)
             ink: Pk.bg
             // 1, not 0: brightnessctl will take the screen this is on to black.
             from: 1; to: 100

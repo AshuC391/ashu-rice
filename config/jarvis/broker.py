@@ -89,7 +89,7 @@ def audit(tool, args, decision, outcome=""):
 
 
 def said():
-    """What Ahaan typed this turn (chat.py writes it before each message)."""
+    """What the user typed this turn (chat.py writes it before each message)."""
     try:
         return (TAINT / "said").read_text()
     except OSError:
@@ -129,7 +129,7 @@ def mark_read(what):
 
 
 def granted(p):
-    """A folder Ahaan said "Yes, this folder" to in this conversation."""
+    """A folder the user said "Yes, this folder" to in this conversation."""
     try:
         dirs = [Path(l) for l in (TAINT / "grants").read_text().splitlines() if l.strip()]
     except OSError:
@@ -258,7 +258,7 @@ def open_file(a):
     if not p.exists() or not act.safe(p):
         raise Refused("not found, hidden, or outside the home folder")
     if not gate("open_file", a, "Open this?", short(p), "Yes, open it"):
-        raise Refused("Ahaan said no")
+        raise Refused("The user said no")
     import chat
     chat.open_path(str(p), reveal=False)
     return f"Opened {short(p)}"
@@ -275,13 +275,13 @@ def show_in_files(a):
 
 
 # ── reading in parts (2026-11-21) ───────────────────────────────────────
-# Ahaan: "eve keeps telling me this when i ask it to read a slightly long
+# The user: "eve keeps telling me this when i ask it to read a slightly long
 # pdf" — "about 200,000 characters, too big for me to read in one go, and I
 # can't page through the saved copy with my tools". Claude Code moves an MCP
 # result over MAX_MCP_OUTPUT_TOKENS (25k by default) into a file and hands
 # the model a path, which only Read could open, and EVE has no Read. Worse,
 # the read was truncated anyway: pdftotext stopped at page 60 and the text
-# at 200k characters, so his 116-page notes (416k characters with -layout)
+# at 200k characters, so their 116-page notes (416k characters with -layout)
 # lost their second half without a word. Now the whole file is extracted
 # and served in parts small enough to come back inline, cut at page breaks
 # (pdftotext's form feeds) so every part is whole pages, each page labelled
@@ -320,7 +320,7 @@ def parts_of(text, pdf):
 
 def read_before(p):
     """This conversation already read p (mark_read's record): a later part
-    of a file he said yes to needs no second yes."""
+    of a file they said yes to needs no second yes."""
     want = " ".join(short(p).split())[:200]
     try:
         return want in (TAINT / "read").read_text().splitlines()
@@ -330,10 +330,10 @@ def read_before(p):
 
 @tool("read_file", "A file's TEXT, with secret-looking values redacted. Prefer Read, which shows PDFs as their "
       "real pages; use this for a file Read refused for secret-looking values. Free inside ~/EVE (relative "
-      "paths are ~/EVE); anywhere else under home Ahaan approves it on the bar. Text and PDFs come back as "
+      "paths are ~/EVE); anywhere else under home the user approves it on the bar. Text and PDFs come back as "
       "text; images (png, jpg, webp, gif, screenshots, photos) come back as the picture itself. A long file "
       "comes back in parts (about 25 PDF pages each, every page labelled [page N]); the first line says "
-      "which part of how many, and `part` = 2, 3 … reads the rest without asking Ahaan again. When he asks "
+      "which part of how many, and `part` = 2, 3 … reads the rest without asking the user again. When they ask "
       "you to read, study or internalize a file, read EVERY part before answering. Secret files "
       "(keys, .env, tokens, vaults, browser and app data) are always refused, and secret-looking values in "
       "text come back as «redacted». Reading anything turns web access off for the rest of this conversation.",
@@ -357,7 +357,7 @@ def read_file(a):
     if not (part > 1 and not pic and read_before(p)) and \
             not may_read(p, ("Let EVE see this image?" if pic else "Let EVE read this file?") + f"  ({size:,} bytes)",
                          pic, aid, lambda: peek(p, pic, aid)):
-        raise Refused("Ahaan said no")
+        raise Refused("The user said no")
     mark_read(short(p))
     if pic:
         img, why = policy.image_of(p)
@@ -382,7 +382,7 @@ def read_file(a):
 
 
 @tool("search_text", "Search INSIDE files for words (case-insensitive, plain text, not regex). `folder` "
-      "defaults to ~/EVE, where it is free; any other folder under home Ahaan approves first. Skips hidden, "
+      "defaults to ~/EVE, where it is free; any other folder under home the user approves first. Skips hidden, "
       "secret and binary files. Returns up to 60 matching lines as path:line: text, with secret-looking values "
       "redacted. Counts as a read (web goes off).",
       {"text": S, "folder": S}, ["text"])
@@ -399,7 +399,7 @@ def search_text(a):
     if policy._rel(rr) is None or policy.encrypted(root) or policy.hidden_off(root.absolute()) or policy.hidden_off(rr):
         raise Refused("that folder is off limits")
     if not may_read(root, f"Let EVE search inside this folder for “{q}”?"):
-        raise Refused("Ahaan said no")
+        raise Refused("The user said no")
     mark_read(f"search {q!r} in {short(root)}")
     hits, files, n_red = [], 0, 0
     for dp, dns, fns in os.walk(rr):
@@ -473,9 +473,9 @@ def docs(a):
 
 
 def peek(p, pic, aid):
-    """What the approval card shows of the file, so Ahaan can see what he is
+    """What the approval card shows of the file, so the user can see what they are
     agreeing to — the screenshot that was actually taken, the page, the
-    first lines (Ahaan, 2026-10-26: "can i see the screenshot preview without
+    first lines (the user, 2026-10-26: "can i see the screenshot preview without
     the model seeing it?"). It rides in the .ask file, which only chat.py and
     the bar read; Claude gets nothing until the yes, when read_file returns.
       peek_image  a local picture for the card: the image itself, or a PDF's
@@ -488,7 +488,7 @@ def peek(p, pic, aid):
             out = ASK_DIR / f"{aid}-page"
             # Sized in pixels, not dpi: -r 70 gave a Letter page 595 px wide,
             # which the card (scale-2 panel) blew up to ~2x and read blurry
-            # (Ahaan, 2026-10-26). 2000 px on the long side covers the card's
+            # (the user, 2026-10-26). 2000 px on the long side covers the card's
             # sourceSize cap (1400 wide) at any page shape.
             subprocess.run(["pdftoppm", "-png", "-scale-to", "2000", "-f", "1", "-l", "1", "-singlefile",
                             str(p), str(out)],
@@ -513,7 +513,7 @@ class Image:
 
 @tool("write_file", "Create or change a text file. In ~/EVE (relative paths) it is free, folders are made as "
       "needed: use it for notes, drafts, research. Anywhere else under home (not hidden, not secret, the folder "
-      "must exist) ONLY when Ahaan explicitly asked for that write in this message; he sees the diff and "
+      "must exist) ONLY when the user explicitly asked for that write in this message; they see the diff and "
       "approves it. `content` is the WHOLE new file.",
       {"path": S, "content": S}, ["path", "content"])
 def write_file(a):
@@ -522,7 +522,7 @@ def write_file(a):
         raise Refused(why)
     eve = policy.in_eve(p)
     if not eve and not policy.asked_to_write(said()):
-        raise Refused("Ahaan did not ask for a file outside ~/EVE to be written in this message")
+        raise Refused("The user did not ask for a file outside ~/EVE to be written in this message")
     new = a["content"]
     if len(new.encode()) > 200_000:
         raise Refused("larger than 200 KB")
@@ -536,7 +536,7 @@ def write_file(a):
     # that runs at login, and the catcher holds the keys the moment the card
     # is up, so a stray Enter must not be the yes.
     if not eve and not ask("write", f"{verb} {short(p)}?", shown or "(empty file)", "Yes, write it", pick="no"):
-        raise Refused("Ahaan said no")
+        raise Refused("The user said no")
     if eve:
         p.parent.mkdir(parents=True, exist_ok=True)
     tmp = p.with_name(f".{p.name}.eve-{os.getpid()}")
@@ -565,7 +565,7 @@ def run(a):
     if argv[0] == "ping" and sealed() and not re.fullmatch(r"[\d.]+|[0-9a-fA-F:]+", argv[-1]):
         raise Refused("this conversation has read local files, so ping takes an IP address only")
     if not gate("run", a, "Run this command?", shlex.join(argv), "Yes, run it"):
-        raise Refused("Ahaan said no")
+        raise Refused("The user said no")
     # Output that can show what is in files or processes (names, command
     # lines, logs, unit environments) seals the conversation; pure hardware
     # and state readouts do not.
@@ -596,7 +596,7 @@ QUIET_RUN = {"uptime", "uname", "whoami", "hostname", "date", "cal", "df", "free
 # the bar
 
 def pick(query, rows, what, verb="delete"):
-    """The one row Ahaan's words mean. rows: [(id, text, label)]. An exact id,
+    """The one row the user's words mean. rows: [(id, text, label)]. An exact id,
     then exact text, then a substring, all case-folded. Zero or several is a
     Refused naming the candidates, so Claude asks instead of guessing: a
     delete has no undo, and "the gym one" with two gym tasks is a question."""
@@ -652,12 +652,12 @@ def stamp(ms):
     return time.strftime("%a %d %b %H:%M", time.localtime(ms / 1000))
 
 
-@tool("todo", "Ahaan's todo list on the bar. action: list | add (with text; optionally due = today | "
+@tool("todo", "The user's todo list on the bar. action: list | add (with text; optionally due = today | "
       "tomorrow | a weekday | YYYY-MM-DD, at = a time that day, urgent / important — a timed task still "
       "ahead gets a reminder too) | edit | remove | show (open it on screen). edit and remove find the task by text = its words or a unique part. edit changes any of: "
       "new_text; urgent / important (true/false); due = today | tomorrow | a weekday | YYYY-MM-DD | none; "
       "at = a time on that day ('18:30', '6pm'; with no due, the task's current day or today) — a timed "
-      "task still ahead gets its reminder moved with it. remove: he confirms on a card.",
+      "task still ahead gets its reminder moved with it. remove: they confirm on a card.",
       {"action": {"type": "string", "enum": ["list", "add", "edit", "remove", "show"]}, "text": S,
        "new_text": S, "urgent": {"type": "boolean"}, "important": {"type": "boolean"}, "due": S, "at": S},
       ["action"])
@@ -681,7 +681,7 @@ def todo(a):
         # Always a card, web page or not: add is undone by a delete, a delete
         # is undone by nothing.
         if not ask("action", "Delete this task?", ttext, "Yes, delete it"):
-            raise Refused("Ahaan said no")
+            raise Refused("The user said no")
         out = qs("todo", "remove", tid)
         return f"Deleted: {ttext}" if out == "removed" else out
     if act_ == "edit":
@@ -729,7 +729,7 @@ def todo(a):
         if not f:
             raise Refused("edit it how? (new_text, urgent, important, due, at)")
         if not gate("todo", a, "Change this task?", f"{ttext}\n" + "\n".join(said_)):
-            raise Refused("Ahaan said no")
+            raise Refused("The user said no")
         out = qs("todo", "edit", tid, json.dumps(f))
         return f"Edited {ttext!r}: " + "; ".join(said_) if out == "edited" else out
     if not text:
@@ -754,7 +754,7 @@ def todo(a):
             when = stamp(f["due"]) if f["timed"] else time.strftime("%a %d %b", b)
         said_ = text + (f"  (due {when})" if when else "")
         if not gate("todo", a, "Add this task?", said_):
-            raise Refused("Ahaan said no")
+            raise Refused("The user said no")
         out = qs("todo", "addWith", "--", text, json.dumps(f))
         if out != "ok":
             return out
@@ -762,7 +762,7 @@ def todo(a):
         return f"Added: {said_}" + (" (that time has passed, so no reminder)" if late else
                                      " — with a reminder" if f.get("timed") else "")
     if not gate("todo", a, "Add this task?", text):
-        raise Refused("Ahaan said no")
+        raise Refused("The user said no")
     qs("todo", "add", "--", text)
     return f"Added: {text}"
 
@@ -771,7 +771,7 @@ def todo(a):
       "24h or '6pm') | edit | remove | show. edit and remove find the reminder by text = its words, a "
       "unique part, or its id from list. edit changes new_text and/or the time: in_minutes from now, or at "
       "(+ optional date = today | tomorrow | a weekday | YYYY-MM-DD; without one, the next such time). "
-      "remove: he confirms on a card.",
+      "remove: they confirm on a card.",
       {"action": {"type": "string", "enum": ["list", "add", "edit", "remove", "show"]}, "text": S,
        "new_text": S, "in_minutes": I, "at": S, "date": S},
       ["action"])
@@ -792,7 +792,7 @@ def reminder(a):
         rid, rtext, label = pick(a.get("text"), rows, "reminder", act_)
     if act_ == "remove":
         if not ask("action", "Delete this reminder?", label, "Yes, delete it"):
-            raise Refused("Ahaan said no")
+            raise Refused("The user said no")
         # dismiss = RemindersState.remove, pending or fired alike.
         qs("reminder", "dismiss", rid)
         return f"Deleted reminder: {rtext}"
@@ -829,20 +829,20 @@ def reminder(a):
             raise Refused("edit it how? (new_text, in_minutes, at/date)")
         said_ = ([f"text → {new_text}"] if new_text else []) + ([f"at {stamp(at_ms)}"] if at_ms else [])
         if not gate("reminder", a, "Change this reminder?", f"{label}\n" + "\n".join(said_)):
-            raise Refused("Ahaan said no")
+            raise Refused("The user said no")
         out = qs("reminder", "edit", rid, new_text, str(at_ms or ""))
         return f"Edited reminder {rtext!r}: " + "; ".join(said_) if out == "edited" else out
     if not (a.get("text") or "").strip():
         raise Refused("remind about what?")
     if not gate("reminder", a, "Set this reminder?", f"{a.get('text')}  ({a.get('at') or str(a.get('in_minutes')) + ' min'})"):
-        raise Refused("Ahaan said no")
+        raise Refused("The user said no")
     r = act.reminder({"text": a["text"], "minutes": a.get("in_minutes"), "at": a.get("at")}, False)
     return r["msg"]
 
 
-@tool("notes", "Ahaan's quick notes pad on the bar (SUPER+SHIFT+W): one page of plain text he jots "
+@tool("notes", "The user's quick notes pad on the bar (SUPER+SHIFT+W): one page of plain text they jot "
       "in. action: read | append (text = line(s) added at the end) | replace (text = the whole new page; "
-      "he confirms on a card) | show (open it on screen). Reading it counts as a read (web goes off). "
+      "they confirm on a card) | show (open it on screen). Reading it counts as a read (web goes off). "
       "To change one line, read, then replace with the page as it should be.",
       {"action": {"type": "string", "enum": ["read", "append", "replace", "show"]}, "text": S},
       ["action"])
@@ -851,7 +851,7 @@ def notes(a):
     # shell's IPC, never the file: the pad saves what it holds, so a write
     # beside it would be overwritten by the next keystroke's save.
     #
-    # read SEALS, unlike the todo list. A task is a line Ahaan wrote for the
+    # read SEALS, unlike the todo list. A task is a line the user wrote for the
     # bar; this pad is where text gets pasted — an address, a code, a token
     # copied to keep for a minute — so it is treated as a file: redacted,
     # and the web is off for the rest of the conversation.
@@ -871,15 +871,15 @@ def notes(a):
         if not text.strip():
             raise Refused("append what?")
         if not gate("notes", a, "Add this to your notes?", text):
-            raise Refused("Ahaan said no")
+            raise Refused("The user said no")
         # "--": a note starting with "-" (a list item) is a flag to qs.
         out = qs("notes", "append", "--", text)
         return "Added to notes." if out == "appended" else out
     # replace: everything that was there goes, so always a card, web or not,
-    # as todo's remove is — with the new page on it, which is what he is
+    # as todo's remove is — with the new page on it, which is what they are
     # agreeing to.
     if not ask("action", "Replace your notes with this?", text or "(an empty page)", "Yes, replace them"):
-        raise Refused("Ahaan said no")
+        raise Refused("The user said no")
     out = qs("notes", "set", "--", text)
     return "Notes replaced." if out == "saved" else out
 
@@ -891,7 +891,7 @@ def notes(a):
       {"date": S, "show": {"type": "boolean"}})
 def agenda(a):
     # One day, by the calendar day view's rule (CalendarState.taskDay), so
-    # EVE and the calendar never disagree about what is on a day. Ahaan,
+    # EVE and the calendar never disagree about what is on a day. The user,
     # 2026-11-15: "only show it for that specific date … you're showing me
     # the previous stuff also which is from a couple days ago … Just today."
     # The old version printed the whole todo list and every reminder, so
@@ -899,7 +899,7 @@ def agenda(a):
     #   a task with a due date   that day
     #   one with none            the day it was written (`at`)
     #   an unfinished one from   also today, marked "carried from <day>"
-    #   an earlier day           (2026-11-16, Ahaan: "incomplete tasks from
+    #   an earlier day           (2026-11-16, the user: "incomplete tasks from
     #                            the previous day should carry forward to my
     #                            agenda for the current day"); one ticked
     #                            today stays on today, as in the calendar
@@ -1056,7 +1056,7 @@ def bluetooth(a):
                 f"\nConnected:\n{conn or '(none)'}\nPaired:\n{paired or '(none)'}")
     if act_ in ("on", "off"):
         if not gate("bluetooth", a, f"Turn Bluetooth {act_}?", "bluetoothctl power " + act_):
-            raise Refused("Ahaan said no")
+            raise Refused("The user said no")
         act.sh(["bluetoothctl", "power", act_], timeout=10)
         return f"Bluetooth {act_}."
     want = (a.get("device") or "").lower().strip()
@@ -1067,7 +1067,7 @@ def bluetooth(a):
         raise Refused("no paired device matches; paired: " + ", ".join(n for _, n in devs))
     mac, name = hits[0]
     if not gate("bluetooth", a, f"{act_.capitalize()} {name}?", f"bluetoothctl {act_} {mac}"):
-        raise Refused("Ahaan said no")
+        raise Refused("The user said no")
     if act_ == "connect" and "Powered: yes" not in act.sh(["bluetoothctl", "show"]):
         act.sh(["bluetoothctl", "power", "on"], timeout=10)
     out = act.sh(["timeout", "20", "bluetoothctl", act_, mac], timeout=25)
@@ -1077,7 +1077,7 @@ def bluetooth(a):
 
 # the desktop's own switches (2026-11-11)
 #
-# Ahaan asked for these from the list of things EVE could do safely that were
+# The user asked for these from the list of things EVE could do safely that were
 # not built: dated tasks (todo above), window control, the clipboard, audio
 # outputs and app volumes, power profile / night light / do not disturb,
 # notification history and downloads. Theme, settings pages, wifi and
@@ -1108,7 +1108,7 @@ def window(a):
     return r["msg"]
 
 
-@tool("clipboard", "Put text on Ahaan's clipboard so he can paste it (a command, an address, a reply "
+@tool("clipboard", "Put text on the user's clipboard so they can paste it (a command, an address, a reply "
       "draft). Copy only: you cannot read the clipboard.", {"text": S}, ["text"])
 def clipboard(a):
     # Write-only on purpose. Reading it would hand Claude whatever was last
@@ -1118,7 +1118,7 @@ def clipboard(a):
     if not text.strip():
         raise Refused("copy what?")
     if not gate("clipboard", a, "Copy this to the clipboard?", text[:400]):
-        raise Refused("Ahaan said no")
+        raise Refused("The user said no")
     # wl-copy forks a server that holds the selection; DEVNULL for its stdout
     # and stderr so it inherits no pipe (the SIGPIPE rule).
     try:
@@ -1130,7 +1130,7 @@ def clipboard(a):
 
 
 def _sinks():
-    """Output devices, as Ahaan would name them. The raw laptop "Speaker" is
+    """Output devices, as the user would name them. The raw laptop "Speaker" is
     left out when "Speaker Pro" exists: that is the bass-routing filter in
     front of the broken right driver (system map, Audio), and playing to the
     raw sink would bypass it."""
@@ -1169,8 +1169,8 @@ def _app_streams():
       {"action": {"type": "string", "enum": ["outputs", "output", "apps", "app_output", "app_volume"]},
        "device": S, "app": S, "level": I, "mute": {"type": "boolean"}}, ["action"])
 def audio(a):
-    # Ahaan, 2026-11-11: "Let eve do whatever my manual audio settings does
-    # already. No new stuff" — so each action is one thing he can already do
+    # The user, 2026-11-11: "Let eve do whatever my manual audio settings does
+    # already. No new stuff" — so each action is one thing they can already do
     # by hand, and nothing more:
     #   output      the volume panel's pick (Bar.qml audSetSink:
     #               Pipewire.preferredDefaultAudioSink), which is
@@ -1180,7 +1180,7 @@ def audio(a):
     #   app_volume  wiremix's per-app slider and mute.
     # Whatever WirePlumber does afterwards with those choices (a configured
     # default outranks Bluetooth's priority; a moved app is remembered) is
-    # what it already does for his own clicks.
+    # what it already does for their own clicks.
     act_ = a["action"]
     sinks = _sinks()
     label = lambda x: x.get("description") or x["name"]
@@ -1198,7 +1198,7 @@ def audio(a):
     if act_ == "output":
         best = device()
         if not gate("audio", a, "Play through this?", label(best)):
-            raise Refused("Ahaan said no")
+            raise Refused("The user said no")
         act.sh(["pactl", "set-default-sink", best["name"]])
         return f"Sound now plays through {label(best)}."
     streams = [(x, n) for x, n in _app_streams() if n != "?"]
@@ -1219,7 +1219,7 @@ def audio(a):
     if act_ == "app_output":
         best = device()
         if not gate("audio", a, f"Move {names} to this?", label(best)):
-            raise Refused("Ahaan said no")
+            raise Refused("The user said no")
         for x, _ in hits:
             act.sh(["pactl", "move-sink-input", str(x["index"]), best["name"]])
         return f"{names} now plays through {label(best)}."
@@ -1250,7 +1250,7 @@ def power(a):
         if v not in ("power-saver", "balanced", "performance"):
             raise Refused("power-saver, balanced or performance")
         if not gate("power", a, "Switch power profile?", v):
-            raise Refused("Ahaan said no")
+            raise Refused("The user said no")
         act.sh([str(SCRIPTS / "power-profile.sh"), "set", v], timeout=10)
         return "Power profile: " + act.sh([str(SCRIPTS / "power-profile.sh"), "get"]).strip()
     nl = str(SCRIPTS / "nightlight.sh")
@@ -1268,13 +1268,13 @@ def power(a):
     else:
         raise Refused("on, off, status, or a temperature 1000-6500")
     if not gate("power", a, "Night light?", " ".join(args)):
-        raise Refused("Ahaan said no")
+        raise Refused("The user said no")
     # nightlight.sh starts hyprsunset detached itself.
     act.sh([nl, *args], timeout=10)
     return status()
 
 
-@tool("notifications", "Ahaan's notification center on the bar. action: list (what came in) | clear | "
+@tool("notifications", "The user's notification center on the bar. action: list (what came in) | clear | "
       "dnd (value on|off: do not disturb) | show. Reading the list counts as a read (web goes off).",
       {"action": {"type": "string", "enum": ["list", "clear", "dnd", "show"]}, "value": S}, ["action"])
 def notifications(a):
@@ -1290,14 +1290,14 @@ def notifications(a):
         return (body or "(no notifications)") + (f"\n\n[{n} secret-looking value(s) were redacted]" if n else "")
     if act_ == "clear":
         if not ask("action", "Clear all notifications?", "The notification center empties.", "Yes, clear them"):
-            raise Refused("Ahaan said no")
+            raise Refused("The user said no")
         qs("notifications", "clear")
         return "Notifications cleared."
     v = (a.get("value") or "").strip().lower()
     if v not in ("on", "off"):
         raise Refused("dnd on or off?")
     if not gate("notifications", a, f"Do not disturb {v}?", ""):
-        raise Refused("Ahaan said no")
+        raise Refused("The user said no")
     return "Do not disturb: " + (qs("notifications", "dnd", v) or v)
 
 
@@ -1331,14 +1331,14 @@ def downloads(a):
 
 # windows and apps
 
-@tool("open_url", "Open a web page in a browser on Ahaan's screen. url = an address ('github.com', "
+@tool("open_url", "Open a web page in a browser on the user's screen. url = an address ('github.com', "
       "'https://…'); or query = words to search (site = 'youtube', 'amazon', 'github', 'reddit', "
       "'wikipedia', 'maps', or a domain, searches that site; images=true for an image search). Opens in "
-      "his DEFAULT browser (Settings → Defaults); browser = a name only when he names one. Never use "
+      "their DEFAULT browser (Settings → Defaults); browser = a name only when they name one. Never use "
       "open_app for a website.",
       {"url": S, "query": S, "site": S, "images": {"type": "boolean"}, "browser": S, "workspace": I})
 def open_url(a):
-    # Ahaan, 2026-11-10: "open <site>" went to open_app("zen") — there was no
+    # The user, 2026-11-10: "open <site>" went to open_app("zen") — there was no
     # tool that opens a page, and open_app's own description offered zen as
     # its example — then "use chromium" opened the ChatGPT web app (act.py,
     # exec_name). act.open_url has always opened in DEFAULT_BROWSER; it just
@@ -1347,7 +1347,7 @@ def open_url(a):
     # Sealed: refused. The address is the payload — a page opened with text
     # from a file in its query string has carried that text out, whoever's
     # browser makes the request. Same flat rule as WebSearch/WebFetch after a
-    # read (chat.py's gate), not a card: Ahaan dropped per-call cards there.
+    # read (chat.py's gate), not a card: the user dropped per-call cards there.
     if sealed():
         raise Refused("this conversation has read local files, so it cannot open web pages; "
                       "start a new conversation for that")
@@ -1356,7 +1356,7 @@ def open_url(a):
         raise Refused("open what? give a url, or words to search")
     what = args.get("url") or " ".join(x for x in (args.get("site"), args.get("query")) if x)
     if not gate("open_url", a, "Open this page?", what):
-        raise Refused("Ahaan said no")
+        raise Refused("The user said no")
     r = act.open_url(args, False)
     if r["kind"] != "done":
         raise Refused(r["msg"])
@@ -1364,11 +1364,11 @@ def open_url(a):
 
 
 @tool("open_app", "Open an app by name (e.g. 'spotsie', 'kitty', 'obsidian'); if it is already open it is "
-      "brought forward. 'browser' / 'terminal' mean his default ones. For a website use open_url, not "
+      "brought forward. 'browser' / 'terminal' mean their default ones. For a website use open_url, not "
       "this. workspace optional.", {"app": S, "workspace": I}, ["app"])
 def open_app(a):
     if not gate("open_app", a, "Open this app?", a["app"]):
-        raise Refused("Ahaan said no")
+        raise Refused("The user said no")
     return act.open_app({"app": a["app"], "workspace": a.get("workspace"), "_said": said()}, False)["msg"]
 
 
@@ -1385,9 +1385,9 @@ def close_app(a):
     names = ", ".join(act.label(c) + " — " + (c.get("title") or "")[:40] for c in targets)
     if len(targets) > 1:
         if not ask("action", f"Close {len(targets)} windows?", names, "Yes, close them"):
-            raise Refused("Ahaan said no")
+            raise Refused("The user said no")
     elif not gate("close_app", a, "Close this window?", names, "Yes, close it"):
-        raise Refused("Ahaan said no")
+        raise Refused("The user said no")
     for c in targets:
         act.dispatch(f"hl.dsp.window.close({{ window = 'address:{c['address']}' }})")
     return f"Closed {names}"
@@ -1404,15 +1404,15 @@ def focus_app(a):
 
 # captures
 
-@tool("screenshot", "Take a screenshot. target: region (Ahaan drags a box) | full | window (with `window` = "
+@tool("screenshot", "Take a screenshot. target: region (the user drags a box) | full | window (with `window` = "
       "app name, or the focused one). dest: file | clipboard | both (default both). The result names the saved "
-      "file; to look at the shot (e.g. to summarize what is on screen), call read_file on that path — Ahaan "
+      "file; to look at the shot (e.g. to summarize what is on screen), call read_file on that path — the user "
       "approves it on the bar. A clipboard-only shot has no file to read.",
       {"target": {"type": "string", "enum": ["region", "full", "window"]}, "window": S,
        "dest": {"type": "string", "enum": ["file", "clipboard", "both"]}, "delay": I}, ["target"])
 def screenshot(a):
     if not gate("screenshot", a, "Take a screenshot?", a["target"] + (" " + a["window"] if a.get("window") else "")):
-        raise Refused("Ahaan said no")
+        raise Refused("The user said no")
     act._SAID[0] = said()
     r = act.screenshot({"target": a["target"], "match": a.get("window"), "dest": a.get("dest") or "both",
                         "delay": a.get("delay")}, False)
@@ -1431,14 +1431,14 @@ def record(a):
     if a["action"] == "stop":
         return act.record_stop({}, False)["msg"]
     if not gate("record", a, "Start recording?", f"{a.get('target', 'full')}, audio {a.get('audio', 'none')}"):
-        raise Refused("Ahaan said no")
+        raise Refused("The user said no")
     act._SAID[0] = said()
     r = act.record_start({"target": a.get("target") or "full", "audio": a.get("audio") or "none",
                           "seconds": a.get("seconds"), "match": a.get("window")}, False)
     return r["msg"]
 
 
-# root: only the settings menu's own four, only with his password
+# root: only the settings menu's own four, only with their password
 
 PKG = re.compile(r"[a-z0-9@._+-]{1,80}")
 
@@ -1456,7 +1456,7 @@ def _terminal(title, script, args, wait_s=1800):
     act.exec_cmd(shlex.join(["kitty", "--title", title, "-e", "bash", "-c", inner]))
     # A terminal closed with SUPER+C never writes rc: bash dies with it. The
     # first cut then waited out all 30 min with the turn stuck on "Pondering…
-    # 1 queued" (Ahaan, 2026-10-26). The rc path is unique and sits in bash's
+    # 1 queued" (the user, 2026-10-26). The rc path is unique and sits in bash's
     # own command line, so pgrep on it says whether that terminal is still up;
     # 5 s of grace covers kitty starting.
     start = time.monotonic()
@@ -1483,7 +1483,7 @@ def _alive(rc):
 
 @tool("system", "Things that need root, exactly as the settings menu does them. action: update (system update "
       "in a terminal) | install / remove (package = an official-repo package name; a terminal opens with it "
-      "searched, Ahaan picks it and types his password) | firewall_on | firewall_off (Ahaan types his "
+      "searched, the user picks it and types their password) | firewall_on | firewall_off (the user types their "
       "password into the shell's password box). You never see or handle the password; you only learn "
       "whether it went through. AUR installs are not available.",
       {"action": {"type": "string", "enum": ["update", "install", "remove", "firewall_on", "firewall_off"]},

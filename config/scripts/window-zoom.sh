@@ -21,7 +21,7 @@
 # this still does the right thing with a second display attached.
 #
 # ── The geometry: exactly where a lone tiled window would sit ──────────────
-# Ahaan, 2026-09-27: "fill the entire screen minus the bar and a really thin
+# The user, 2026-09-27: "fill the entire screen minus the bar and a really thin
 # gap all around", then "the left, bottom and right gaps should be the same as
 # the top gap from the bar", then the same thin gap for TILED windows.
 #
@@ -61,7 +61,7 @@ command -v jq      >/dev/null 2>&1 || die "jq unavailable"
 # moved the bar.
 #
 # ── Zoomed windows follow the bar ─────────────────────────────────────────
-# Ahaan: a window SUPER+D filled "should now take over the new empty space
+# The user: a window SUPER+D filled "should now take over the new empty space
 # after the bar reposition (and should update instantly)". Tiled windows do
 # that on their own — the layout re-runs on the new reserved area — but a
 # floating window has only the pixels it was given.
@@ -164,7 +164,7 @@ if [ "${1:-}" = "refit" ]; then
     }
     # ONE hyprctl call for every window, front-most first. Window by window
     # (two hyprctl execs each) a full workspace resized "a split instant
-    # after each other" on a bar move — Ahaan: "a weird glitchy look". As a
+    # after each other" on a bar move — the user: "a weird glitchy look". As a
     # --batch they land together; ordered by focusHistoryID, so if a frame
     # is drawn mid-batch the window on top is already done and the ones
     # changing are behind it.
@@ -201,7 +201,7 @@ fi
 read_monitor
 
 # ── Scrolling: toggle the column between full and half width (2026-11-10) ──
-# Ahaan: in the scrolling layout every window opens at half the screen
+# The user: in the scrolling layout every window opens at half the screen
 # (scrolling:column_width 0.5), and SUPER+D should make one take the whole
 # width, pushing its neighbour off into the scroll, then put it back. A tiled
 # window here cannot be placed with resize/move — the layout owns its box —

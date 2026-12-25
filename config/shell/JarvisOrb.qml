@@ -6,7 +6,7 @@
 // same pixel, which only works because there is one drawing.
 //
 // ── The design (2026-10-06) ──────────────────────────────────────────────
-// From two references Ahaan sent (a white sphere with black capsule eyes; the
+// From two references the user sent (a white sphere with black capsule eyes; the
 // "Grok Bot" disc), then: "eyes straight normally", "nice and big", "blink
 // these long eyes", "morph into other shapes like >< and -- and circles like
 // the agent bar bot", "super natural looking and cute AI types". So:
@@ -22,7 +22,7 @@
 //     corner radius animate (capsule ⇄ circle ⇄ dash are all one rounded
 //     rectangle);
 //   - "done" has NO shape of its own: she goes back to the open capsules
-//     and hops. It was > < and then smile arcs with a blush; Ahaan,
+//     and hops. It was > < and then smile arcs with a blush; the user,
 //     2026-11-03: "Just open eyes is better than other emotes. I only want
 //     the circle and eyes." So the face is the disc and the eyes, nothing
 //     else is ever drawn on it;
@@ -160,7 +160,7 @@ Item {
 
         // The disc under the CurveRenderer, as the agents bot draws its head:
         // the bar has no multisampling, and a radius'd 14 px circle measured
-        // as a stepped edge. Ahaan: "make sure the edge is clean".
+        // as a stepped edge. The user: "make sure the edge is clean".
         Shape {
             anchors.fill: parent
             preferredRendererType: Shape.CurveRenderer

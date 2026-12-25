@@ -8,9 +8,9 @@ import "Sigil.js" as Sigil
 // Settings → System → About: the machine drawn as a sigil, every ring one fact
 // about it, the list beside it saying what each ring is. Hover a ring or a row
 // (or ↑/↓) to pick it out. Upstream's footer caption saying what the picked
-// ring's dots stand for was cut at Ahaan's call (2026-10-21).
+// ring's dots stand for was cut at the user's call (2026-10-21).
 //
-// Ahaan's ask (2026-10-21), from a recording of erikrjohansson's
+// The user's ask (2026-10-21), from a recording of erikrjohansson's
 // omarchy-machine-mark: "I just want the concentric circles thing, not when it
 // unfolds open" — so upstream's strip and the knead into it are gone, and
 // with them the per-frame canvas that drew the knead. What is left is the
@@ -24,7 +24,7 @@ import "Sigil.js" as Sigil
 // machine (see its header for the dGPU, which is the one thing it must not
 // wake).
 //
-// A real window (2026-10-21, Ahaan: "make it a real window"), as upstream's
+// A real window (2026-10-21, the user: "make it a real window"), as upstream's
 // is: it moves, stacks under other windows, Alt-Tabs, shows in the dock and
 // closes with SUPER+W. It was a full-screen Overlay layer at first, like the
 // other cards, and sat over everything. hyprland.lua's `about-sigil` rule
@@ -115,7 +115,7 @@ Scope {
             title: "About"
             color: Theme.bg
             // Opens at 980x550: the height the card had WITH its footer
-            // caption, so the rings keep the size they had then (Ahaan: the
+            // caption, so the rings keep the size they had then (the user: the
             // footer's removal made them "a little too big"). Resizable and
             // tileable since the same day ("allow that too as well as
             // tiling") — it was min = max, which Hyprland treats as a window

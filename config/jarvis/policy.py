@@ -6,21 +6,21 @@ file's first bytes, so the whole set can be exercised offline
 prompt describes these rules; this file is what makes them true. A confused
 or manipulated model can ask for anything — it gets what this file allows.
 
-Ahaan's rules (eve-upgrade.txt, 2026-10-26), and where each one lands:
+The user's rules (eve-upgrade.txt, 2026-10-26), and where each one lands:
 
   - file NAMES may be searched freely; CONTENTS only after a yes, per file
     (read_ok + the broker's approval card)
   - encrypted files are never read, even after a yes, even if asked
     directly (encrypted(): by name, by place, by magic bytes, by `file`)
-  - writes only when he asked for one, only under ~/projects, each shown as
+  - writes only when they asked for one, only under ~/projects, each shown as
     a diff and approved (write_ok + asked_to_write)
   - shell commands only from a read-only allowlist, never through a shell
     (run_ok); anything else is refused, not asked — a stream of prompts is
     how a yes stops being read
   - root only through the four things the settings menu already does, and
-    only with his password typed into the shell's own box (broker.py)
+    only with their password typed into the shell's own box (broker.py)
 
-2026-11-03, one mode and a sandbox (Ahaan: "I dont want env files and any
+2026-11-03, one mode and a sandbox (the user: "I dont want env files and any
 other secretish stuff to even have a chance of leakage ... move eves working
 dir from ~/projects to ~/EVE ... If eve wants to read/edit/write stuff
 outside ~/EVE then it asks me for permission"):
@@ -309,9 +309,9 @@ def text_of(p, limit=200_000, pages=60):
 
 
 # ── images ──────────────────────────────────────────────────────────────
-# What Claude can be shown as a picture (2026-10-26): Ahaan asked EVE to open
-# X, screenshot it and summarize the feed; it took the shot and then told him
-# to go look himself, because read_file only knew text. An image is read the
+# What Claude can be shown as a picture (2026-10-26): the user asked EVE to open
+# X, screenshot it and summarize the feed; it took the shot and then told them
+# to go look themselves, because read_file only knew text. An image is read the
 # same way a text file is — read_ok, then a yes — and comes back as an image
 # block. The API takes these four types; anything else (bmp, tiff, heic…)
 # goes through magick to JPEG. Over IMG_MAX, or longer than IMG_EDGE on a
@@ -628,14 +628,14 @@ def selftest():
         expect("in_eve ~/projects", in_eve("~/projects/a"), False)
         expect("read ~/.cache/x", read_ok("~/.cache/fontconfig")[0] is not None, False)
         expect("read ~/.local/share/x", read_ok("~/.local/share/recently-used.xbel")[0] is not None, False)
-        (d / "conf.ini").write_text("user=ahaan\npassword = hunter22\napi_key: sk-ant-abcdefghijklmnopqrstuv\n"
+        (d / "conf.ini").write_text("user=someone\npassword = hunter22\napi_key: sk-ant-abcdefghijklmnopqrstuv\n"
                                     "url=postgres://bob:pw123@db/x\nAuthorization: Bearer abc.def.ghi\nplain line\n")
         t, why, n = readable_text(d / "conf.ini")
         expect("redact: hunter22 gone", "hunter22" in t, False)
         expect("redact: sk-ant gone", "sk-ant" in t, False)
         expect("redact: pw123 gone", "pw123" in t, False)
         expect("redact: bearer gone", "abc.def.ghi" in t, False)
-        expect("redact: plain kept", "plain line" in t and "user=ahaan" in t, True)
+        expect("redact: plain kept", "plain line" in t and "user=someone" in t, True)
         (d / "notes2.md").write_text("my key\n-----BEGIN OPENSSH PRIVATE KEY-----\nb3Bl\n")
         expect("read notes2.md (key inside)", readable_text(d / "notes2.md")[0] is not None, False)
         expect("redact AWS", "AKIAABCDEFGHIJKLMNOP" in redact("id AKIAABCDEFGHIJKLMNOP x")[0], False)

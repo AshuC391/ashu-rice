@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 
 // One bar of choices. The chosen pill fills the bar's full height and reaches
-// its ends (Ahaan: "should touch the edges too, not float inside"). With
+// its ends (the user: "should touch the edges too, not float inside"). With
 // `current` -1 it is a row of plain buttons.
 Rectangle {
     id: s
@@ -14,7 +14,7 @@ Rectangle {
     radius: height / 2
     color: Pk.well
     // Air between the cells, PkList's 4: edge to edge, the highlight ran into
-    // the chosen pill next to it (Ahaan, 2026-11-26). The end cells still reach
+    // the chosen pill next to it (the user, 2026-11-26). The end cells still reach
     // the bar's ends.
     readonly property int between: 4
     readonly property real cell: (width + between) / Math.max(1, items.length) - between

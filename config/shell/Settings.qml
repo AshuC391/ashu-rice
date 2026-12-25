@@ -82,7 +82,7 @@ QtObject {
     //        "choice"  a value for the page's `pref`, applied via ui-prefs.sh
     //        "toggle"  a switch, read and written in place
     //
-    // `sub` appears ONLY on rows that nest. Ahaan's rule: a subtitle earns its
+    // `sub` appears ONLY on rows that nest. The user's rule: a subtitle earns its
     // place by telling you what is behind a door, and on a row that just does
     // the thing its label already says, it is noise. Search results are the one
     // exception and they do not use `sub` either — they carry the path in the
@@ -98,7 +98,7 @@ QtObject {
                 // changes how the desktop BEHAVES and the change persists;
                 // everything under Tools is a thing you reach for, does its
                 // work now, and leaves no setting behind. (Voice typing is the
-                // one exception, and Ahaan put it there: dictation is a tool
+                // one exception, and the user put it there: dictation is a tool
                 // you reach for, even though its switch and model persist.)
                 { id: "tools",   icon: "󱁤", title: "Tools",   kind: "menu",   sub: "screenshot, screen recording, colour picker, OCR, voice typing" },
                 { id: "setup",   icon: "󰒓", title: "Setup",   kind: "menu",   sub: "monitors, keys, window rules, shell, AI, defaults" },
@@ -160,7 +160,7 @@ QtObject {
             ]
         },
 
-        // Added 2026-11-04 on Ahaan's instruction, in the shape of Setup -> AI:
+        // Added 2026-11-04 on the user's instruction, in the shape of Setup -> AI:
         // one switch, one door to the models. Everything that happens is in
         // scripts/voice-typing.sh, whose header has the measurements behind
         // these four rows and these words. Unlike the capture rows nothing here
@@ -280,7 +280,7 @@ QtObject {
             ]
         },
 
-        // Added 2026-10-08 on Ahaan's instruction: Dock and App switcher moved
+        // Added 2026-10-08 on the user's instruction: Dock and App switcher moved
         // out of Setup's own list into this category, and AI moved in beside it.
         "setup/shell": {
             title: "Shell", icon: "󰨇",
@@ -292,7 +292,7 @@ QtObject {
         },
 
         // ── Bar ───────────────────────────────────────────────────────────
-        // Added 2026-10-31 on Ahaan's instruction: where the bar sits (top,
+        // Added 2026-10-31 on the user's instruction: where the bar sits (top,
         // left or right), which modules it carries, full length or islands,
         // and Always hide. ui.conf keys — BAR_POSITION, BAR_HIDDEN,
         // BAR_STYLE, BAR_AUTOHIDE — that UiConfig reads and Bar.qml acts
@@ -321,7 +321,7 @@ QtObject {
         // independently on or off, which is what a module list is. The ids
         // are Bar.qml's modOn() ids and ui-prefs.sh's BAR_HIDDEN words. In
         // the top bar's exact order, left to right (top to bottom on a side
-        // bar). Not listed, at Ahaan's call: voice typing and screen
+        // bar). Not listed, at the user's call: voice typing and screen
         // recording, which only ever appear while they are happening, and
         // EVE's orb, the reminder chip and Tasks — those are always on. Each icon is the glyph the bar
         // itself draws for that module (Bar.qml: root.g, or the literal);
@@ -347,7 +347,7 @@ QtObject {
         },
 
         // ── Dock ──────────────────────────────────────────────────────────
-        // Added 2026-09-26 on Ahaan's instruction: a switch for how the dock
+        // Added 2026-09-26 on the user's instruction: a switch for how the dock
         // hides, and under it a door to where it sits. Both are ui.conf keys
         // (DOCK_AUTOHIDE, DOCK_POSITION) that UiConfig reads and MacShell.qml
         // acts on — no script of its own, because nothing outside the shell
@@ -383,7 +383,7 @@ QtObject {
         },
 
         // ── App switcher ──────────────────────────────────────────────────
-        // Added 2026-09-28 on Ahaan's instruction, beside the dock because
+        // Added 2026-09-28 on the user's instruction, beside the dock because
         // it is the dock's sibling in MacShell.qml. One ui.conf key,
         // SWITCHER_SPECIAL, that UiConfig reads and AppSwitcher.qml acts on.
         // Off is what Alt+Tab always did: special-workspace ("minimized")
@@ -391,7 +391,7 @@ QtObject {
         // to the current workspace instead of travelling to it — the same
         // move the dock makes for a minimized window (DockIcon.qml, focusAddr).
         //
-        // 2026-11-07, on Ahaan's instruction: the switch became a three-way
+        // 2026-11-07, on the user's instruction: the switch became a three-way
         // "cycle" row (EVE's old capabilities shape, Left/Right or Enter step
         // it). The same key gained a third value rather than a new key, so a
         // ui.conf written before this still means what it meant:
@@ -410,7 +410,7 @@ QtObject {
         },
 
         // ── Notifications ─────────────────────────────────────────────────
-        // Added 2026-11-02 on Ahaan's instruction: Do not disturb, a sound
+        // Added 2026-11-02 on the user's instruction: Do not disturb, a sound
         // (a door to an on/off switch and the sounds to pick from), whether
         // the island drop ends by itself ("on is exactly as it is now … off
         // means they stay until i click on it"), and how long it shows for.
@@ -438,7 +438,7 @@ QtObject {
                 .concat(NotifState.sounds.map(x => ({ id: x.id, icon: "󰎈", title: x.title, kind: "choice" })))
         },
 
-        // Added 2026-10-06 on Ahaan's instruction: one switch that turns the
+        // Added 2026-10-06 on the user's instruction: one switch that turns the
         // assistant (EVE, jarvis/) on or off completely. ui.conf key AI_ENABLED,
         // read by UiConfig and acted on in JarvisState.
         //
@@ -610,19 +610,19 @@ QtObject {
         // ── Wallpapers ────────────────────────────────────────────────────
         // This was finder's own wallpaper MODE until 2026-09-15 — ALT+W, its
         // own full-screen result list with a preview pane beside it. It is a
-        // settings page now, on Ahaan's instruction, and the keybind is gone
+        // settings page now, on the user's instruction, and the keybind is gone
         // with it (hyprland.lua). Nothing about picking a wallpaper was
         // search-shaped: it is a choice out of a fixed set of images, which is
         // what every other listing on this card already is.
         //
         // Two pages rather than one list, because the question has two forms
-        // and they want different answers. "By palette" is the set Ahaan sorted
+        // and they want different answers. "By palette" is the set the user sorted
         // into the palette in force; "All" is everything, for when the palette
         // is about to change anyway or the answer is simply "that one".
         //
-        // They read two different COLLECTIONS, and that is Ahaan's call rather
+        // They read two different COLLECTIONS, and that is the user's call rather
         // than an implementation detail. Everything lives under
-        // ~/Pictures/wallpapers since 2026-09-19; his own sit flat at the top
+        // ~/Pictures/wallpapers since 2026-09-19; their own sit flat at the top
         // and show under "All" only, and each palette has a <theme>/ directory
         // beside them that "By palette" shows and nothing else.
         //
@@ -630,15 +630,15 @@ QtObject {
         // score — every image ranked against the palette background in CIE Lab
         // and cut at a tuned distance — because 92 downloaded backgrounds had
         // to be sorted by something and nothing recorded what suited what.
-        // Ahaan sorts his own into the theme directories by hand now, so the
+        // The user sorts their own into the theme directories by hand now, so the
         // answer is stated rather than estimated, and the estimate was deleted.
-        // His words: "if i am on vantablack palette, wallpapers -> by-palette
+        // Their words: "if i am on vantablack palette, wallpapers -> by-palette
         // shows only ones in the vantablack folder."
         //
         // A palette with an empty directory therefore shows an EMPTY PAGE, and
         // so does "pywal", which is not a theme and has no directory. Both are
         // correct answers and not gaps to fill — anything put there would be a
-        // wallpaper Ahaan did not choose for that palette.
+        // wallpaper the user did not choose for that palette.
         //
         // scripts/wallpapers.sh is the whole back end and carries which
         // directory is which. This file knows nothing about where an image is.
@@ -676,7 +676,7 @@ QtObject {
         // ── System ────────────────────────────────────────────────────────
         // The power menu and the power profiles were two finder MODES of their
         // own and they still are — SUPER+Escape and SUPER+B open them without
-        // going through this card, which Ahaan asked to keep. What is new is
+        // going through this card, which the user asked to keep. What is new is
         // that they are also reachable by walking here, which is where anyone
         // looks for them who does not already know the key.
         //
@@ -753,7 +753,7 @@ QtObject {
         // ── Monitors ──────────────────────────────────────────────────────
         // Was an action row that launched nwg-displays until 2026-11-18. That
         // wrote ~/.config/hypr/monitors.lua, which hyprland.lua never read, so
-        // nothing set there outlived a reload (Ahaan: "monitors inside
+        // nothing set there outlived a reload (the user: "monitors inside
         // settingsmenu is useless"). scripts/monitors.py is the whole back end
         // now and prints window-rules.sh's columns, so this page is drawn by
         // the same machinery: cycle rows for resolution, refresh rate, scale,
@@ -795,7 +795,7 @@ QtObject {
 
 
     // ── grouping variants under one row ───────────────────────────────────
-    // Ahaan: obsidian ships ~40 themes that are all one family; they belong
+    // The user: obsidian ships ~40 themes that are all one family; they belong
     // behind a single "Obsidian" row, not spread over forty.
     //
     // A variant is recognised by its NAME: an entry belongs to another entry
@@ -826,7 +826,7 @@ QtObject {
         // Window rules groups by the script's `group` column rather than by
         // name: the animation rows (on/off, overall speed, one length per
         // animation) become one "Animations" menu row, placed where its first
-        // member was. Ahaan, 2026-11-11, asked for the per-animation lengths
+        // member was. The user, 2026-11-11, asked for the per-animation lengths
         // "under the animations section"; 21 rows on one page was too many.
         if (page.list === "winrules" || page.list === "monitors") {
             const top = [], byGroup = ({})
@@ -994,7 +994,7 @@ QtObject {
     //
     // Every one of these used to be written into `sub`, and as of 2026-09-12
     // they go into `trail` instead — the right-aligned slot. The panel draws no
-    // subtitle under a menu row any more (Ahaan: remove "the subtext in each
+    // subtitle under a menu row any more (the user: remove "the subtext in each
     // category"), and these are all menu rows, so writing them to `sub` would
     // simply lose them. `trail` is the right home regardless: this is live
     // STATE, not a description of the label, which is exactly the distinction
@@ -1073,7 +1073,7 @@ QtObject {
         //
         // A bare count and NOT "9 of 110", which is what this used to say. The
         // two pages read different collections now, so the "All" total is not
-        // the set this page chose from — it includes Ahaan's own images, which
+        // the set this page chose from — it includes the user's own images, which
         // are never ranked. A denominator that is not the denominator is worse
         // than none. The listing has to have landed; until it does the row says
         // nothing rather than a wrong number.
@@ -1093,10 +1093,10 @@ QtObject {
         if (key === "setup/shell/bar" && r.id === "position")
             return { id: r.id, icon: r.icon, title: r.title, kind: r.kind, sub: r.sub,
                      trail: UiConfig.barEdge.charAt(0).toUpperCase() + UiConfig.barEdge.substring(1) }
-        // The two look/behaviour switches (2026-10-31, Ahaan: "a toggle for
+        // The two look/behaviour switches (2026-10-31, the user: "a toggle for
         // bar to be in pieces like this or full length along with auto hide
         // like dock has"). Bare switches: trail words ("islands", "always
-        // shown") were tried and removed at his call, as was the Modules
+        // shown") were tried and removed at their call, as was the Modules
         // row's "all shown" count and each module's island name.
         if (key === "setup/shell/bar" && r.id === "full") {
             const on = UiConfig.barStyle === "full"
@@ -1197,7 +1197,7 @@ QtObject {
     }
 
     // ── search across the whole subtree ───────────────────────────────────
-    // Ahaan: searching should reach nested options and activate them directly.
+    // The user: searching should reach nested options and activate them directly.
     // Scoped to the CURRENT page and everything under it, which at the root is
     // the entire menu and inside Fonts is just fonts — so typing never returns
     // results from a part of the tree you have already navigated away from.
@@ -1256,7 +1256,7 @@ QtObject {
                     // page (where the path is empty, being the scope) as
                     // twenty-two rows with no annotation at all. Measured on
                     // screen, which is the only way this was ever going to be
-                    // noticed. Ahaan's own images carry no theme, so they fall
+                    // noticed. The user's own images carry no theme, so they fall
                     // back to the path and still say where they are.
                     trail: ((r.thumb || "") !== "" && (r.trail || "") !== "") ? r.trail : path,
                     // A wallpaper hit keeps its picture, for the reason the
@@ -1448,7 +1448,7 @@ QtObject {
     // ── what a listing row is drawn with ──────────────────────────────────
     // A glyph per row where a font has one, and the page's own glyph where none
     // does. Glyphs and not the apps' own icons, which this briefly did instead:
-    // an icon is a themed PNG that ignores the palette, and Ahaan's call is that
+    // an icon is a themed PNG that ignores the palette, and the user's call is that
     // every mark in this menu should take the pywal accent and fade with the
     // selection like the rest of the column. A glyph is text, so it does.
     //
@@ -1460,7 +1460,7 @@ QtObject {
     // zed, gedit and kate have no mark in any installed font, Zen Browser has
     // none either, and no terminal emulator does — the page's own pencil,
     // globe and console say what those rows are honestly, where a borrowed logo
-    // would say something false. Ahaan asked for exactly that for nano, Zen and
+    // would say something false. The user asked for exactly that for nano, Zen and
     // the terminals. (The Nerd Font does carry U+E838 "dev-nano", but it draws
     // a screw, not GNU nano.)
     //
@@ -1528,7 +1528,7 @@ QtObject {
             if (p.list === "winrules" || p.list === "monitors") {
                 // key  label  description  kind  value  unit  min  max  step
                 //
-                // No subtitle, since 2026-10-29 — Ahaan: "remove all this
+                // No subtitle, since 2026-10-29 — the user: "remove all this
                 // subtext, it's all fluff". The page had been the one
                 // exception to this file's rule that a subtitle only earns its
                 // place on a row that nests; it no longer is. f[2], the
@@ -1630,7 +1630,7 @@ QtObject {
                 // four themes ship a background called "omarchy" and nine name
                 // their first one "1-<something>", so without it the list has
                 // repeated labels and no way to tell them apart. Empty for
-                // Ahaan's own images, which belong to no theme.
+                // The user's own images, which belong to no theme.
                 trail: p.thumbs ? (f[2] || "") : "",
                 // The current value is shown by filling the row, the way the
                 // taskbar's panels mark a connected network — not by a "current"
@@ -2004,7 +2004,7 @@ QtObject {
     // An earlier cut watched instead: a revision counter on WalColors for the
     // colours, a new UiConfig.palette for the name, two Connections and a
     // timer to coalesce them, so the page updated the instant the palette
-    // moved. It worked, and it is gone. Ahaan did not need instant — "it can
+    // moved. It worked, and it is gone. The user did not need instant — "it can
     // refresh by the time i go out of palettes and into wallpapers" — and
     // re-reading on entry is the better answer even so: it reads both inputs
     // at the moment of use, where watching them meant being right about two
@@ -2575,7 +2575,7 @@ QtObject {
         case "remove/webapp":   root._term("webapp-remove",   "webapp-remove.sh",   false); break
         case "update":          root._term("system-update",   "system-update.sh",   true);  break
         // The sigil (About.qml), not fastfetch in a kitty any more (2026-10-21,
-        // Ahaan's ask). about-system.sh and hyprland.lua's about-float rule
+        // The user's ask). about-system.sh and hyprland.lua's about-float rule
         // are left in place: nothing calls them now, and they are the way back.
         case "system/about":    AboutState.open(); break
 
@@ -2692,7 +2692,7 @@ QtObject {
         var inner = root._q(root.scriptDir + "/" + script.split(" ")[0])
         const args = script.split(" ").slice(1)
         for (let i = 0; i < args.length; i++) inner += " " + root._q(args[i])
-        // The closing line reads how the command ended (2026-09-30, Ahaan asked
+        // The closing line reads how the command ended (2026-09-30, the user asked
         // for "Done ✅"). The tick only on success — a tick under a failed
         // pacman run would say the opposite of the screen above it. 130 is fzf
         // cancelled with Esc: nothing happened, so the window just closes.

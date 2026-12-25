@@ -79,7 +79,7 @@ if [[ ${1:-} == --query && -n ${2:-} ]]; then fzf_args+=(--query "$2"); fi
 
 # Name first, padded to one width so the id column lines up: a bare tab
 # lands on the next 8-column stop, which put ids at three different x
-# positions in one screenful (Ahaan's screenshot, 2026-11-29). Capped at 40 so
+# positions in one screenful (the user's screenshot, 2026-11-29). Capped at 40 so
 # one long name cannot push every id off a narrow window. The padding stays
 # inside field 1, which nothing reads back.
 align() {
@@ -108,5 +108,5 @@ printf '\n'
 
 # -y answers flatpak's "Do you want to install these runtimes too?" with yes —
 # the counterpart of pacman --noconfirm, and the same "no questions" ask
-# (Ahaan, 2026-09-30). Flatpak has no conflict prompt to carve out.
+# (the user, 2026-09-30). Flatpak has no conflict prompt to carve out.
 flatpak install -y --system flathub $selected

@@ -3,7 +3,7 @@ import QtQuick.Layouts
 
 // Something went wrong. The messages are already written "what — what to do",
 // so the dash splits them into a title and a line under it; printed as one red
-// line they read as a log (Ahaan, 2026-11-25). Only the disc is full danger:
+// line they read as a log (the user, 2026-11-25). Only the disc is full danger:
 // small red text on a red tint is the hardest thing on a panel to read.
 PkReveal {
     id: a

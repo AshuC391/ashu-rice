@@ -6,7 +6,7 @@
 # one draws NOTHING. It registers as the session's agent, and when polkit asks
 # for a password it hands the request to finder, which raises the same password
 # box the settings menu already uses — one authenticate-password design
-# everywhere, which is what Ahaan asked for when that box was built.
+# everywhere, which is what the user asked for when that box was built.
 #
 # ── Why a separate process at all, when the UI is Quickshell ─────────────
 # An authentication agent has to (a) export an object implementing
@@ -35,7 +35,7 @@
 # it wrong: /tmp/finder.sock is srwxr-xr-x, and connect(2) needs the WRITE bit,
 # so another user on the machine cannot reach it at all. What it is open to is
 # anything running as this user. That is the threat the id closes — a process
-# of Ahaan's own making a genuine-looking password box appear on demand by
+# of the user's own making a genuine-looking password box appear on demand by
 # writing one line into it. An id this agent did not issue is refused, so the
 # box never appears. The password is out of reach either way: it is only ever
 # written into the runtime-dir socket.

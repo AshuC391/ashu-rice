@@ -143,7 +143,7 @@ set_profile() {
             # The bare positional form ONLY. `asusctl profile set -a/-b` does
             # something different and dangerous here: it rewrites which profile
             # asusd forces on AC or on battery, i.e. the automation, rather
-            # than setting the profile now. Ahaan deliberately keeps the
+            # than setting the profile now. The user deliberately keeps the
             # battery half of that automation, so nothing here may touch it.
             asusctl profile set "$(_to_asusd "$p")" >/dev/null 2>&1
             ;;

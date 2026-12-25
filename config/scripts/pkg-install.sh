@@ -44,12 +44,12 @@ else
 fi
 
 # ── Install without questions, except for a conflict ──────────────────────
-# Ahaan, 2026-09-30: "I want just to input password and it does the install.
+# The user, 2026-09-30: "I want just to input password and it does the install.
 # Only ask y/n for conflicts removal." pacman cannot be told that directly:
 # --noconfirm answers EVERY question with its default, and a package conflict
 # ("A and B are in conflict. Remove B? [y/N]") defaults to No, so it aborts
 # (exit 1) having changed nothing. Without --noconfirm it also stops for
-# "Proceed with installation?", which is the question he does not want.
+# "Proceed with installation?", which is the question they do not want.
 #
 # So two passes. The first is --noconfirm, which is the whole install in the
 # normal case. If it aborted on a conflict, the packages it refused to remove
@@ -87,7 +87,7 @@ _ask_conflicts() {
 # ── One terminal for all of it ────────────────────────────────────────────
 # Everything that needs root happens INSIDE one `script` session: this file
 # re-runs itself there with --inner. It used to `sudo -v` out here and then run
-# the install under `script`, and Ahaan got asked for his password twice
+# the install under `script`, and the user got asked for their password twice
 # (2026-09-30). sudo's ticket is per terminal and `script` gives its command a
 # pty of its own, so the password typed out here did not count in there. With
 # the prompt, both passes and the conflict question all on the one pty, one
@@ -109,8 +109,8 @@ _install() {
 if [[ ${1:-} == --inner ]]; then shift; _install "$@"; exit; fi
 
 # --query NAME (2026-10-26): the picker opens with NAME already typed. EVE's
-# `system` tool uses it, so Ahaan still sees the list and picks with Enter
-# himself — the name is a search, never an install on its own say-so.
+# `system` tool uses it, so the user still sees the list and picks with Enter
+# themselves — the name is a search, never an install on its own say-so.
 if [[ ${1:-} == --query && -n ${2:-} ]]; then fzf_args+=(--query "$2"); fi
 
 selected=$(pacman -Slq | fzf "${fzf_args[@]}")
@@ -118,7 +118,7 @@ selected=$(pacman -Slq | fzf "${fzf_args[@]}")
 [ -z "$selected" ] && exit 0
 
 # Name what is about to happen BEFORE sudo asks for anything. Selecting in fzf
-# and then being met by a bare "[sudo] password for ahaan:" gives no confirmation
+# and then being met by a bare "[sudo] password for <user>:" gives no confirmation
 # of WHAT was selected, on the one screen where that matters most. Same banner
 # shape as system-update.sh so the flows read alike.
 printf '\n%s%s  %s%s\n' "$BOLD" "$CYAN" "Installing these packages:" "$RESET"

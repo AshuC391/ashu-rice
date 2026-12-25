@@ -6,7 +6,7 @@ import QtQuick.Layouts
 // The settings menu.
 //
 // ── 2026-09-12: rebuilt against omarchy's menu ────────────────────────────
-// Ahaan sent a screen recording of it and asked for this to match — "the
+// The user sent a screen recording of it and asked for this to match — "the
 // snappyness and design … so clean … minimal and simple like the reminders
 // thing". What it is now is the result of frame-stepping that recording rather
 // than of reading a description of it; the two measurements are written down
@@ -24,10 +24,10 @@ import QtQuick.Layouts
 //   one band             a 10% wash on the selected row. No outline, no
 //                        accent, no travel.
 //   the card's own edge  2px of alpha(col7, 0.8) at radius 20, which is the
-//                        taskbar's, and the one thing Ahaan asked to leave
+//                        taskbar's, and the one thing the user asked to leave
 //                        exactly as it was.
 //
-// What was removed, all of it on Ahaan's instruction: the header (page icon,
+// What was removed, all of it on the user's instruction: the header (page icon,
 // page title, breadcrumb), the subtitle under every menu row, and the footer
 // of keybind hints. The keys the footer documented are listed where it used to
 // be, at the bottom of this file, since nothing on screen says them now.
@@ -71,7 +71,7 @@ Rectangle {
     }
     // The value column of a row that ends in › (a menu row's state, a cycle
     // row's ‹ value ›). Everything in it is centred on one line: the midpoint
-    // between a cycle row's ‹ and the › in the chevron slot. Ahaan, 2026-10-26:
+    // between a cycle row's ‹ and the › in the chevron slot. The user, 2026-10-26:
     // "Advanced" sat right-aligned inside its arrows and "Haiku 5.5" ended
     // flush against the tick slot, so the two rows' text did not line up.
     // valueCol is the column's laid-out width (‹ 12 + value); valueOver is how
@@ -84,7 +84,7 @@ Rectangle {
     // ...except on a page that also has value rows (Window rules: Window mode
     // above Border size, Gaps…). There the cycle row's value is centred on the
     // number boxes' column instead, and its ‹ › sit where a value row's − + do.
-    // Ahaan, 2026-10-30: "Floating" sat on the › line, 130 px right of the
+    // The user, 2026-10-30: "Floating" sat on the › line, 130 px right of the
     // "2" below it, so the page read as two columns. Both offsets are measured
     // from the value row's right edge: unit 20 + 4 + "+" 24 + 4 + half the
     // 66 box = 85 to the box centre; 33 + 4 + 12 = 49 from there to either
@@ -267,7 +267,7 @@ Rectangle {
 
     // enterFrom() is gone. It pinned this card to the size of the launcher box
     // it was replacing for one frame so the two morphed into each other rather
-    // than swapping — Ahaan, at the time: "settings is snappy and like its own
+    // than swapping — the user, at the time: "settings is snappy and like its own
     // standalone thing". The card now simply appears, which is what omarchy
     // does and what "standalone" was reaching for; Finder.qml drops the
     // launcher box in the same frame rather than fading it out behind this one.
@@ -337,7 +337,7 @@ Rectangle {
     }
 
     // A "cycle" row (EVE's capabilities): Left/Right step its value instead
-    // of walking the menu, which is what Ahaan asked for (2026-10-26). Back
+    // of walking the menu, which is what the user asked for (2026-10-26). Back
     // is still Esc, Backspace, or Left on any other row.
     function cycle(i, dir) {
         const r = panel.rows[i]
@@ -479,7 +479,7 @@ Rectangle {
 
         // ── there is no header ────────────────────────────────────────────
         // A page icon, the page title, and a breadcrumb of where you were. All
-        // three are gone, on Ahaan's instruction and for the reason the rest of
+        // three are gone, on the user's instruction and for the reason the rest of
         // this pass exists: omarchy's menu has no title, and the thing a title
         // would say is already said one line below it. The placeholder in the
         // search field reads "Search settings…" at the root and "Search
@@ -731,7 +731,7 @@ Rectangle {
             // was also 180ms of waiting per arrow key, and frame-stepping
             // omarchy's menu at 60fps shows its selection on one row in one
             // frame and on the next row in the very next — no travel at all.
-            // That is the whole of what Ahaan meant by snappy, so the band is
+            // That is the whole of what the user meant by snappy, so the band is
             // a plain rectangle that is simply WHERE the selection is.
             //
             // Everything below survives from that version and still matters:
@@ -810,7 +810,7 @@ Rectangle {
                     }
                 }
 
-                // No hover wash, and no HoverHandler to drive one: Ahaan does not
+                // No hover wash, and no HoverHandler to drive one: the user does not
                 // want the pointer painting the list. The MouseArea above stays,
                 // so clicking a row still selects and activates it — "the mouse
                 // should still work" was the other half of the ask. The only
@@ -934,7 +934,7 @@ Rectangle {
                         }
                         // The subtitle, and it is now gone from every MENU row.
                         //
-                        // That is the removal Ahaan asked for — "the subtext in
+                        // That is the removal the user asked for — "the subtext in
                         // each category" — and the categories are exactly the
                         // menu rows: Install's "packages, AUR, web apps",
                         // Setup's "monitors, keys, window rules, defaults", and
@@ -1007,7 +1007,7 @@ Rectangle {
                             // Animations row), the trail starts where a value
                             // row's unit starts: that unit slot is the last 20 px
                             // of the column, text 4 px in, so 16 from its right
-                            // edge. Both rows end at the same tick slot. Ahaan,
+                            // edge. Both rows end at the same tick slot. The user,
                             // 2026-11-11: "align the on with the px". It may
                             // spill right into the tick slot, which is empty on
                             // a menu row.
@@ -1032,7 +1032,7 @@ Rectangle {
                     // "EVE's capabiliti…" at this card's width). Only the ‹ lives
                     // here: the value is right-aligned so it ends where a menu row's
                     // trail ("Haiku 5.5") ends, and the › is the row's own chevron
-                    // slot below, so both arrows sit in one column (Ahaan's ask —
+                    // slot below, so both arrows sit in one column (the user's ask —
                     // a › of its own sat a tick-slot left of the Model row's).
                     Loader {
                         active: row.modelData.kind === "cycle"
@@ -1383,7 +1383,7 @@ Rectangle {
                                 // ── one white rim, on every dot ─────────────
                                 // The swatch has had three edges. A flat 25%
                                 // wash of the TEXT colour on every dot was the
-                                // first, and Ahaan's verdict was that it looked
+                                // first, and the user's verdict was that it looked
                                 // cheap — correctly: zoomed in, a fixed grey
                                 // ring is brighter than most of the colours it
                                 // surrounds, so it became the loudest thing in
@@ -1396,7 +1396,7 @@ Rectangle {
                                 // colour. Four treatments were rendered side by
                                 // side over the real card with seven real
                                 // palettes to choose between them; this is the
-                                // one Ahaan picked off that comparison, after
+                                // one the user picked off that comparison, after
                                 // trying the earned rim live: "screw it. Go
                                 // with white rim around all, 90% opacity, thin
                                 // like it is now."
@@ -1573,7 +1573,7 @@ Rectangle {
         // ── there is no footer ────────────────────────────────────────────
         // A hairline and up to eight keybind hints — "↑↓ navigate", "↵ select",
         // "← back", "esc close", and four more that appeared only on the two
-        // pages that need them. Removed on Ahaan's instruction.
+        // pages that need them. Removed on the user's instruction.
         //
         // Worth writing down what goes with it, because none of these keys
         // changed and there is now nothing on screen that says so. Read off the

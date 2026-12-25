@@ -15,7 +15,7 @@ import Quickshell.Io
 //
 // ── Why this is not another flow inside PasswordPrompt ────────────────────
 // Changing a password reuses the password box, and the reasoning there was
-// Ahaan's "one authenticate-password design everywhere". This deliberately
+// The user's "one authenticate-password design everywhere". This deliberately
 // does not, because there is no password in it: the name step is plain visible
 // text (a label is not a secret and hiding it behind dots would be theatre),
 // the scan step has no input at all, and nothing here touches PAM, sudo or
@@ -32,7 +32,7 @@ import Quickshell.Io
 // already proved who they are, through the same box as everything else.
 //
 // ── 2026-09-12: the box is the graphic ───────────────────────────────────
-// Ahaan, having just had the password box stripped to a plain rectangle:
+// The user, having just had the password box stripped to a plain rectangle:
 // "the fingerprint register box shows up with just a fingerprint design which
 // has its grooves smoothly flow fill green part by part until the print is
 // fully enrolled. No need for esc to cancel (thats obvious). Once enrolled the
@@ -45,7 +45,7 @@ import Quickshell.Io
 // see `message`.
 //
 // ── The scanning graphic, and the version that is NOT here ───────────────
-// A fingerprint glyph that fills green from the bottom as the presses land,
+// A fingerprint glyph that fills green from the bottom as the press land,
 // with a soft edge, and morphs into a tick when it completes.
 //
 // The first version scattered the fill across a 7x9 grid of clipped copies of
@@ -65,7 +65,7 @@ import Quickshell.Io
 // instead of jumping it 1/21 of the way.
 //
 // ── What was tried in between, and reverted ──────────────────────────────
-// Worth recording so nobody rebuilds it. Ahaan said "when i said green fill i
+// Worth recording so nobody rebuilds it. The user said "when i said green fill i
 // meant the grooves fill, not the entire thing. And drop the gradient." Read
 // literally, that asks for the print to be a set of separately-fillable
 // grooves — so the glyph was replaced with five stroked arcs drawn in
@@ -76,7 +76,7 @@ import Quickshell.Io
 // geometries were tried and each was wrong in a way that had a name: concentric
 // near-rings were a TARGET, mouths widening outward were a RAINBOW, and the
 // version that shipped — outer ridges wrapping further down the flanks, ends
-// staggered off one radius — was, in Ahaan's words, "dude from what angle is
+// staggered off one radius — was, in the user's words, "dude from what angle is
 // this a fingerprint design?"
 //
 // The lesson is not about arcs. Five strokes cannot carry a fingerprint at
@@ -153,10 +153,10 @@ Rectangle {
     // The single line under the art. Four things can land in it, and they are
     // ordered by how much they override each other.
     //
-    // The COUNTER is back, in Ahaan's own notation: "you can keep the 10/21
+    // The COUNTER is back, in the user's own notation: "you can keep the 10/21
     // text for enrolls left". It was taken out one pass earlier on "no need for
     // numbers" — that read as a rejection of the counter, and it was not; what
-    // he did not want was the paragraph of prose it used to sit in. "10/21" is
+    // they did not want was the paragraph of prose it used to sit in. "10/21" is
     // three glyphs and says how much longer this will take, which a
     // fingerprint filling up does not, quite.
     //
@@ -274,7 +274,7 @@ Rectangle {
             fp.failed = true
             fp.failReason = rest
             shakeAnim.restart()
-            // A duplicate closes the box by itself, on Ahaan's instruction:
+            // A duplicate closes the box by itself, on the user's instruction:
             // "when i try to enroll an already enrolled fprint, close the
             // registering box automatically."
             //
@@ -331,7 +331,7 @@ Rectangle {
 
     // The success hold. There is a morph to watch here — the grooves fade out
     // as the check springs in — and cutting away mid-animation is what this was
-    // added to avoid. Ahaan: "once enrolled the fingerprint design morphs into
+    // added to avoid. The user: "once enrolled the fingerprint design morphs into
     // the green check here and a couple instants later the box vanishes on its
     // own."
     //
@@ -365,7 +365,7 @@ Rectangle {
         readonly property int glyphSize: 88
 
         // ── centring the INK, which is not the same as centring the glyph ──
-        // Ahaan: "make sure the fingerprint design is centered". The art Item
+        // The user: "make sure the fingerprint design is centered". The art Item
         // was already dead centre in the box and the print still sat visibly
         // right of it, because Text's AlignHCenter centres the glyph's ADVANCE
         // BOX and 󰈷's ink is not centred inside its own advance.
@@ -499,8 +499,8 @@ Rectangle {
     //   name   430x68, exactly the password box. It asks for a label, so it is
     //          the same object asking — and the placeholder is the only thing
     //          that says which of the two it is.
-    //   scan   250x150. 250 is Ahaan's width; the height is the "if u need
-    //          more height in the box for that then do it" he granted when he
+    //   scan   250x150. 250 is the user's width; the height is the "if u need
+    //          more height in the box for that then do it" they granted when they
     //          asked for the scan counter back. 92px of art, 10px, one line of
     //          text, centred as a GROUP — see the Column, which is what makes
     //          the print sit in the middle of the box rather than high in it.
@@ -509,7 +509,7 @@ Rectangle {
     //          against roughly 33 that fit. The two-line wrap stays as a
     //          backstop.
     //
-    // Removed, on Ahaan's instruction: the fingerprint glyph in its tinted
+    // Removed, on the user's instruction: the fingerprint glyph in its tinted
     // rounded square, the headline and subline on both steps, the hairline,
     // and the "↵ continue / esc cancel" footer. Escape and Return both still
     // do what they did — "no need for esc to cancel (thats obvious)".
@@ -583,7 +583,7 @@ Rectangle {
     // They used to be anchored separately — the art to the box's middle with a
     // hand-tuned offset, the line to the box's bottom — and that offset was a
     // number that had to be re-guessed every time either the box height or the
-    // art size changed. It was wrong by the time Ahaan saw it. A Column
+    // art size changed. It was wrong by the time the user saw it. A Column
     // centred in the box has no number to get wrong: whatever the two children
     // measure, the pair of them sits in the middle.
     //

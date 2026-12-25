@@ -108,7 +108,7 @@ Item {
     // The palette's FOREGROUND, not white. The dots were hardcoded white, which
     // is invisible on a light palette: the pill under them is color0 at 0.82
     // alpha (see Dock.qml), and on Catppuccin Latte or White that is a
-    // near-white ground with white dots on it — Ahaan sent a screenshot of
+    // near-white ground with white dots on it — the user sent a screenshot of
     // exactly that.
     //
     // foreground is the right answer rather than a nicer-looking one, because
@@ -262,7 +262,7 @@ Item {
             // start) has landed, an icon NAME cannot be mapped to a file and
             // falls through to Quickshell's image://icon provider — which
             // draws a magenta/black checkerboard for anything the Qt theme
-            // lacks, rather than failing. Ahaan saw that on launch, in the dock
+            // lacks, rather than failing. The user saw that on launch, in the dock
             // and in the switcher; the switcher got this first (2026-09-30).
             // The icon re-resolves on its own when the scan finishes, so all
             // that is needed is to show the letter tile, not the checkerboard,
@@ -305,7 +305,7 @@ Item {
         // each behind it a step taller, square to the row. A click opens the
         // popup.
         //
-        // How it got here, all on 2026-10-29 with Ahaan: Papirus's blue
+        // How it got here, all on 2026-10-29 with the user: Papirus's blue
         // download-folder icon; an always-on fan of the three MIME icons
         // ("looks bad"); the same icons quarter-turned (one blur at 34px); a
         // tilted pile of slips; then "three sheets that stack one behind the
@@ -366,9 +366,9 @@ Item {
                         readonly property real openTop: [10, 6, 2][index] * drawer.u
                         // Closed, the sheets already stand in a staircase, so
                         // the space above the drawer holds the files rather
-                        // than nothing (Ahaan: "a little empty up here") — but
+                        // than nothing (the user: "a little empty up here") — but
                         // packed tighter than open, 2.5px steps against 4
-                        // (Ahaan: "a little closer together" at no hover).
+                        // (the user: "a little closer together" at no hover).
                         // Hover fans them out to the open steps.
                         readonly property real restTop: [11, 8.5, 6][index] * drawer.u
                         z: 3 - index
@@ -396,7 +396,7 @@ Item {
 
             // The front, over the sheets. It sits low in the box and drops
             // 1.5px as the drawer opens. Centring it when closed was tried
-            // (2026-10-29) and Ahaan kept it low.
+            // (2026-10-29) and the user kept it low.
             Rectangle {
                 id: front
                 z: 10
@@ -411,7 +411,7 @@ Item {
                 // palette's text colour (opaque, a tint — it has to hide the
                 // sheets behind it), a quiet edge, and the accent only on the
                 // handle, the one small fill. It was an accent-filled
-                // gradient, which Ahaan found too loud: nothing else here is
+                // gradient, which the user found too loud: nothing else here is
                 // a block of accent, because the accent marks selection.
                 color: Qt.tint(Theme.bg, Theme.alpha(Theme.text, 0.13))
                 border.width: 1
@@ -459,7 +459,7 @@ Item {
 
     // ── Running indicator ─────────────────────────────────────────
     // A short bar on the edge side of the icon, turned with the row. These
-    // were dots — one to three, then a line for four or more — and Ahaan's
+    // were dots — one to three, then a line for four or more — and the user's
     // verdict after the side docks landed was that they "look a little odd
     // in the new positions": three 4px circles read as punctuation next to
     // an icon, and more so standing in a column. One bar reads as a mark.
@@ -467,7 +467,7 @@ Item {
     //   running           Theme.dimmer, the settings card's quiet ink
     //   focused           Theme.accent. The focused app also had the
     //                     settings card's selection wash behind its icon
-    //                     for a day; Ahaan had it removed (2026-09-27), so
+    //                     for a day; the user had it removed (2026-09-27), so
     //                     the bar alone says which app is current.
     //   more than one     longer: 8 / 14 / 20px for 1 / 2 / 3+ windows,
     //                     which keeps the count the dots used to carry
@@ -622,7 +622,7 @@ Item {
                 // Hyprland matches on the class first, which does not advance
                 // between clicks, so from the pointer's side one arbitrary
                 // window of the app comes up and clicking again brings up the
-                // same one. Ahaan's words for it were "randomly seems to open
+                // same one. The user's words for it were "randomly seems to open
                 // one of the windows".
                 //
                 // Deliberately show-only and not a toggle. The hover gate is

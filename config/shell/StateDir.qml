@@ -45,7 +45,7 @@ QtObject {
     // FIRST event of every write is the temp file's create, and the event that
     // carries the new contents arrives inside the dead window. Consumers re-read
     // the old value and nothing ever told them again. That was the wallpaper that
-    // needed choosing twice (Ahaan, 2026-11-06; "often"): the second pick found
+    // needed choosing twice (the user, 2026-11-06; "often"): the second pick found
     // the path the first had already written. It also left dune on screen under
     // colours pywal had derived from frequency.png, since palette.sh reads the
     // file directly and the shell had not.

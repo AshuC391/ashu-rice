@@ -5,10 +5,10 @@ pragma Singleton
 // orb and the card in the bar's centre island (Bar.qml). None of them talk to
 // each other; all of them read this.
 //
-// Since 2026-10-20 EVE is Claude, not a local planner: Ahaan scrapped the
+// Since 2026-10-20 EVE is Claude, not a local planner: the user scrapped the
 // Qwen-on-the-3050 brain ("not too good on my gpu and hardware setup") and
 // asked for "claude via my own setup here instead of an app" — the quick
-// questions he would otherwise open claude.ai for. Each message is one turn
+// questions they would otherwise open claude.ai for. Each message is one turn
 // of a Claude Code session, run by ../jarvis/chat.py (the repo's copy from a
 // repo-path instance, the deployed one from ~/.config/shell), which prints
 // JSON lines this turns into a phase and a card:
@@ -46,7 +46,7 @@ Singleton {
     // The run: idle | launch (flying to the bar) | working | result.
     property string phase: "idle"
     // The pill is NOT a phase: it can be open while a request is running, so a
-    // second one can be typed and queued (Ahaan, 2026-10-06: "if i press super
+    // second one can be typed and queued (the user, 2026-10-06: "if i press super
     // space, it allows me to send in another request which sends after the
     // first one is done").
     property bool prompting: false
@@ -77,7 +77,7 @@ Singleton {
     function _poke() { awake = true; awakeTimer.restart() }
 
     // What the island shows. While she works it drops down on its own — the
-    // spinner words at first, then the reply as it streams in (Ahaan,
+    // spinner words at first, then the reply as it streams in (the user,
     // 2026-10-20: "when claude is thinking, id like to see the bar show me the
     // percolating, thinking ... text by dropping down a little. It does this
     // on click rn"). A command waiting for a yes or no outranks both.
@@ -90,12 +90,12 @@ Singleton {
     }
     // [ashu] Not while the EVE panel is open: the panel shows the card itself.
     readonly property bool expanded: card !== null && phase !== "launch" && !panel
-    // A finished reply stays until a click elsewhere, like a panel (Ahaan,
+    // A finished reply stays until a click elsewhere, like a panel (the user,
     // 2026-10-20); so does a command to approve, whose keys need the catcher.
     // A reply still streaming took no keyboard until 2026-11-03 (below).
     // Since 2026-11-02 the thinking words and a streaming reply raise the
     // catcher too, and since 2026-11-03 it takes their keys as well, so Esc
-    // folds them the way a click outside does (Bar.qml's jarvisCatch). Ahaan: "if i click
+    // folds them the way a click outside does (Bar.qml's jarvisCatch). The user: "if i click
     // outside the eve box like while it is thinking before response, it
     // closes that expansion, but it still does the thing i asked it to … so
     // the expand thing isnt in my way". The click hides the card (dismiss()
@@ -139,8 +139,8 @@ Singleton {
     // UiConfig still reads AI_LEVEL from an old ui.conf; nothing uses it.
 
     // "Continue on the web" on a sealed reply (JarvisCard): a NEW
-    // conversation, with the request in the pill for Ahaan to read, edit and
-    // send. Nothing goes anywhere until he presses Enter.
+    // conversation, with the request in the pill for the user to read, edit and
+    // send. Nothing goes anywhere until they press Enter.
     property string draft: ""
     function continueOnWeb(text) {
         if (!enabled) return
@@ -249,7 +249,7 @@ Singleton {
     }
 
     // A finished reply clicked away (or Esc, or a tenant opening) RESTS
-    // rather than ending (Ahaan, 2026-11-02: "leave the eve icon in the bar
+    // rather than ending (the user, 2026-11-02: "leave the eve icon in the bar
     // so if i close the reply box (post reply), i can open again right there
     // by left clicking the eve icon"). The orb stays, the reply is kept,
     // a left click on the orb brings it back with its reply box — the same
@@ -292,7 +292,7 @@ Singleton {
         } else _closeIfDone()
     }
 
-    // The orb, right-clicked: Esc in Claude Code (Ahaan, 2026-10-26). Stops
+    // The orb, right-clicked: Esc in Claude Code (the user, 2026-10-26). Stops
     // the turn in flight by stopping chat.py — Claude and the broker with it;
     // the broker notices it was orphaned and drops any wait — and says so for
     // 4 s. The next message starts Claude again on the same session, so the
@@ -300,7 +300,7 @@ Singleton {
     // box EVE raised is closed: the root action it was for is off too.
     property bool _interrupted: false
     // Not busy, it clears a finished reply — shown or resting — orb and all
-    // (Ahaan, 2026-11-02: "also clears eve from the bar if i right click
+    // (the user, 2026-11-02: "also clears eve from the bar if i right click
     // after a reply is done").
     function interrupt() {
         if (!busy && phase === "idle") { awake = false; return }   // [ashu] put her face away
@@ -494,7 +494,7 @@ Singleton {
     property string status: "Thinking…"
     property string stepTool: ""
     // What she is doing, when there is a step to name; otherwise one of these,
-    // changing every 1.1 s — "like you do", Ahaan said, meaning Claude Code's
+    // changing every 1.1 s — "like you do", the user said, meaning Claude Code's
     // own spinner words.
     readonly property var verbs: ["Thinking", "Mulling", "Pondering", "Skedaddling", "Noodling", "Cogitating",
                                   "Rummaging", "Tinkering", "Percolating", "Scheming", "Brewing", "Moseying",
@@ -521,8 +521,8 @@ Singleton {
     // turn), so they are queued and asked one by one.
     property var approvals: []          // [{ dir, id, command, description }]
     // Which button the keyboard is on: Left/Right move it, Enter answers it
-    // (Ahaan, 2026-10-21, replacing Ctrl+Left/Right). It starts on Yes for
-    // every command — his call the same day, over a first cut that started
+    // (the user, 2026-10-21, replacing Ctrl+Left/Right). It starts on Yes for
+    // every command — their call the same day, over a first cut that started
     // on No. The cost is known: this surface takes the keyboard the moment
     // the card appears, so an Enter meant for something else runs the
     // command. sudo and friends are still refused before they get here.
@@ -565,7 +565,7 @@ Singleton {
         // The pick goes back to Yes only for a NEXT ask in the queue. With
         // none, the answered card is still drawn while the island fades it
         // out, and resetting here lit Yes on it for that moment after a No
-        // (Ahaan, 2026-10-26: "for a flash of a second i saw the highlight go
+        // (the user, 2026-10-26: "for a flash of a second i saw the highlight go
         // onto the yes again"). A fresh ask resets it in _event instead.
         if (approvals.length) _startPick(approvals[0])
         // Detached and fire-and-forget: the answer is one small file.
@@ -607,7 +607,7 @@ Singleton {
     function revealPath(p) { Quickshell.execDetached(["python3", root.chat, "reveal", String(p)]) }
 
     // ── attachments ─────────────────────────────────────────────────────
-    // Files and images sent WITH the next message (Ahaan, 2026-10-26:
+    // Files and images sent WITH the next message (the user, 2026-10-26:
     // "attach replies as images/files ... simply paste it, and [in the reply
     // box] even a drag and drop"). Ctrl+V in the pill or the reply box asks
     // `chat.py paste` first: a copied image is saved to the runtime dir and a
@@ -711,8 +711,8 @@ Singleton {
     // Gita), told by Bar.qml. A reply that lands while one is open waits
     // behind the orb instead of taking the island: "open my calendar" opened
     // it, then "Opened the calendar." arrived, expanded EVE, and islandOnly
-    // closed the calendar again a second later (Ahaan, 2026-10-26). It comes
-    // up by itself once that panel closes (Ahaan: "eves reply can show after
+    // closed the calendar again a second later (the user, 2026-10-26). It comes
+    // up by itself once that panel closes (the user: "eves reply can show after
     // i close that panel"), or sooner from a click on the orb.
     property bool islandTaken: false
     property bool _parked: false
@@ -724,14 +724,14 @@ Singleton {
 
     // The finished replies of this conversation, oldest first, so Left/Right
     // in the empty reply box can go back to an earlier answer and the prompt
-    // it answered (Ahaan, 2026-11-13: "i can only see the latest one and i
+    // it answered (the user, 2026-11-13: "i can only see the latest one and i
     // might wanna go back too"). In memory only: a restart, a new
     // conversation or another picked from the list starts it empty. Capped,
     // since each holds a whole answer. `viewing` is the one on the card.
     //
     // Kept PER SESSION (2026-11-13): SUPER+SPACE swaps in a fresh id at once
     // and Down in the pill swaps it again to an older chat, so wiping on every
-    // change lost the "1/3" of a conversation that was never left (Ahaan: Down
+    // change lost the "1/3" of a conversation that was never left (the user: Down
     // into the same chat, or Esc on the pill, "removes the prompt history even
     // though im in the same chat"). Switching now loads that session's list.
     property var replies: []
@@ -746,7 +746,7 @@ Singleton {
     // cross-fades the card and glides the island to the new size, with the
     // reply box (another surface) staying where it is and following the
     // island's bottom edge. (Hiding the box around the swap was tried first
-    // and read as choppy: Ahaan, 2026-11-13.)
+    // and read as choppy: the user, 2026-11-13.)
     property bool browsing: false
     function browse(d) {
         if (phase !== "result" || !current || current.kind !== "reply" || queue.length) return false
@@ -789,7 +789,7 @@ Singleton {
 
     // "Interrupted" shows for 3 s (other errors 4), then the conversation's
     // last reply comes back with its reply box, so it can go on from there
-    // (Ahaan, 2026-11-13: after an interrupt "i cannot continue the session
+    // (the user, 2026-11-13: after an interrupt "i cannot continue the session
     // unless i manually go into it with super space and down arrow"). With no
     // earlier reply there is nothing to show, so it clears as before.
     Timer {
@@ -815,7 +815,7 @@ Singleton {
     // in as JSON lines on its stdin; each turn ends with a "done" line. It is
     // keyed by model and session — picking another of either restarts it.
     //
-    // Its life is the conversation's on screen (Ahaan, 2026-10-20): up from
+    // Its life is the conversation's on screen (the user, 2026-10-20): up from
     // the moment either key opens the pill, up while the reply panel is open
     // — so every reply from the box is fast — and stopped the moment nothing
     // is open: the panel clicked away, or the pill cancelled unsent. The
@@ -910,7 +910,7 @@ Singleton {
     // the transcription simply arrives as typing. All this needs is to start
     // it, and to stop it on Enter and wait for the text.
     // (Its key went to "new conversation" on 2026-10-20, and came back as
-    // SUPER+A on 2026-11-05: Ahaan wants to talk straight into Claude.)
+    // SUPER+A on 2026-11-05: the user wants to talk straight into Claude.)
     property string voxState: "idle"          // idle | recording | transcribing
     FileView {
         id: voxStateFile

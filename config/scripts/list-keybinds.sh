@@ -202,7 +202,7 @@ fi
 # ── Keys that are not hl.bind ─────────────────────────────────────────────
 # Push-to-talk (Right Alt) is an input.keyboard.key handler in hyprland.lua,
 # not a bind — see PUSH-TO-TALK there for why — so the parser above cannot see
-# it and `hyprctl binds` does not count it. Ahaan, 2026-11-10: it belongs on
+# it and `hyprctl binds` does not count it. The user, 2026-11-10: it belongs on
 # this page anyway. It is listed here by hand, with a FIFTH column "fixed"
 # that tells Settings.qml the row can be read but not reassigned or reset:
 # keybinds.conf overrides only reach hl.bind, so a capture box here would

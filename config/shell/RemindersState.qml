@@ -4,7 +4,7 @@ pragma Singleton
 // and whether the reminders island is open.
 //
 // The store and the sweep were Bar.qml's until 2026-10-21, when the reminders
-// became their own centre-island tenant (Ahaan: "SUPER+SHIFT+R opens the
+// became their own centre-island tenant (the user: "SUPER+SHIFT+R opens the
 // reminders panel where I can type in a new one in the same flow as the pill
 // … pill goes away now"). They moved here unchanged so Reminders.qml can read
 // and edit the list without reaching into the bar. What stayed in Bar.qml is
@@ -38,7 +38,7 @@ Singleton {
     property bool open: false
     // Opened from the bar's due chip rather than SUPER+SHIFT+R: the panel
     // shows only the reminders that have come due and are still uncleared,
-    // with no new-reminder box, and Enter clears the selected one (Ahaan,
+    // with no new-reminder box, and Enter clears the selected one (the user,
     // 2026-10-24: "left click expands it in its region to show the reminders
     // that triggered so far that i havent cleared"). Reset by every open.
     property bool dueOnly: false
@@ -47,7 +47,7 @@ Singleton {
     property real amount: open ? 1 : 0
     Behavior on amount { NumberAnimation { duration: 300; easing.type: Easing.OutCubic } }
 
-    // The arrival announcement (Ahaan, 2026-10-24: set a couple of reminders
+    // The arrival announcement (the user, 2026-10-24: set a couple of reminders
     // and "barely noticed them until a little later" — a chip appearing in the
     // row is easy to miss). A reminder that comes due now grows the island
     // down by announceH for announceMs, showing its text under a wobbling
@@ -59,7 +59,7 @@ Singleton {
     readonly property real announceH: 64
     // Since 2026-11-02 a due reminder follows the notification settings
     // (Settings -> Setup -> Notifications): Show for, Auto-dismiss and Sound
-    // — but NOT Do not disturb, at Ahaan's call: a reminder is one you set
+    // — but NOT Do not disturb, at the user's call: a reminder is one you set
     // yourself. Read straight off NotifState rather than duplicated here, so
     // there is one copy of each setting and no second watcher.
     readonly property int announceMs: NotifState.announceMs

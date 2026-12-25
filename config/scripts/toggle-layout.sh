@@ -4,7 +4,7 @@
 # included.
 #
 # It was SUPER+T flipping two modes until 2026-10-29, when scrolling (Hyprland's
-# built-in layout) became a third and the bind moved — Ahaan's call. The name
+# built-in layout) became a third and the bind moved — the user's call. The name
 # stayed: the hyprland.lua bind points at it by path.
 #
 # ── Why this file is four lines of work and not forty ─────────────────────

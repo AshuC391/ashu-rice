@@ -339,7 +339,7 @@ stop_recording() {
 
     # ── No thumbnail, deliberately ───────────────────────────────────────
     # An earlier version pulled a still out of the recording with ffmpeg and
-    # passed it as -i.  Ahaan asked for text only, on both this and the
+    # passed it as -i.  The user asked for text only, on both this and the
     # screenshot notification, and that removes a whole class of problem
     # rather than just some work: the thumbnail had to be written somewhere,
     # kept alive for as long as any card might re-resolve it, and cleaned up

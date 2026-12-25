@@ -16,7 +16,7 @@ QtObject {
     // [ashu] 2026-12-04: `hotkey` runs the row with one key press in the
     // SUPER+ESC menu (Finder.qml), no need to move the selection.
     readonly property var items: [
-        // First, on Ahaan's ask, and it is also the only row here that does
+        // First, on the user's ask, and it is also the only row here that does
         // not end the session — everything below it either suspends the
         // machine or logs you out, so the one reversible action belongs where
         // the selection already is when the menu opens.

@@ -43,7 +43,7 @@ command -v flatpak >/dev/null || {
 # Each pick is uninstalled from the installation its row names.
 # Name first, padded to one width so the id column lines up: a bare tab
 # lands on the next 8-column stop, which put ids at three different x
-# positions in one screenful (Ahaan, on the install picker, 2026-11-29). Capped at 40 so
+# positions in one screenful (the user, on the install picker, 2026-11-29). Capped at 40 so
 # one long name cannot push every id off a narrow window. The padding stays
 # inside field 1, which nothing reads back.
 align() {

@@ -52,7 +52,7 @@ QtObject {
     // "off" does not hide the dock, it UNLOADS it: MacShell.qml's LazyLoader
     // destroys its three per-screen windows (dock, hover preview, Downloads
     // drawer) with their scene graphs, buffers and the 50 ms cursor poll.
-    // Ahaan: "turn it off from the quick shell itself so that it saves RAM".
+    // The user: "turn it off from the quick shell itself so that it saves RAM".
     // "on" builds them again. "on" by default, so no ui.conf means a dock.
     property string dockEnabled:  "on"
     property string dockPosition: "bottom"

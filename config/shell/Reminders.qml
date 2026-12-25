@@ -1,6 +1,6 @@
 // Reminders.qml — the reminders in the bar's centre island (SUPER+SHIFT+R).
 //
-// Ahaan, 2026-10-21: "SUPER+SHIFT+R opens the reminders panel where I can type
+// The user, 2026-10-21: "SUPER+SHIFT+R opens the reminders panel where I can type
 // in a new one in the same flow as the pill that pops up rn (in how many mins
 // followed by the reminder itself). Pill goes away now." The pill was a
 // centred modal box over a scrim; the list was a column of the calendar
@@ -368,7 +368,7 @@ Scope {
                         anchors.leftMargin: 6       // clear of the caret, as on the todo box
                         verticalAlignment: Text.AlignVCenter
                         visible: input.text.length === 0
-                        // The pill's own wording (Ahaan asked for it back).
+                        // The pill's own wording (the user asked for it back).
                         text: win.stage === 0 ? "Remind in minutes..." : "Reminder message..."
                         font: input.font
                         color: Theme.dimmer

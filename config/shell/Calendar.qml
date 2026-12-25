@@ -2,7 +2,7 @@
 // clock, or SUPER+SHIFT+C).
 //
 // It was a dropdown under the clock with the reminders list beside it; it is
-// an island tenant now, like jarvis, the todo list and the Gita reader (Ahaan,
+// an island tenant now, like jarvis, the todo list and the Gita reader (the user,
 // 2026-10-21), and the reminders are their own (Reminders.qml). The island
 // grows down for it (Bar.qml sizes it from CalendarState), to the Gita
 // reader's full width; this window draws what is in it, on a full-screen
@@ -10,7 +10,7 @@
 // keyboard. A click anywhere outside closes it.
 //
 // Month view: the grid, a cursor on a day, and how far through the year
-// today is. Arrows move the cursor (Ahaan: "let arrow keys in the calendar
+// today is. Arrows move the cursor (the user: "let arrow keys in the calendar
 // browse the days itself and enter go in on one"); Tab / Shift+Tab change
 // month, Ctrl+Tab / Ctrl+Shift+Tab year; T back to today; Esc closes.
 //
@@ -393,7 +393,7 @@ Scope {
                             height: CalendarState.cell
                             radius: width / 2
                             // Every day the same faint neutral fill (the
-                            // weekend's accent wash went, at Ahaan's word);
+                            // weekend's accent wash went, at the user's word);
                             // a day with an open task on it takes the accent
                             // wash instead, where a dot under the number
                             // used to say so; today is the accent itself.
@@ -425,7 +425,7 @@ Scope {
 
                 // ── through the year ─────────────────────────────────────
                 // The Gita record's "Through the Gita" bar, for the year shown
-                // (Ahaan: "add a 'through the year' thing like you did for the
+                // (the user: "add a 'through the year' thing like you did for the
                 // gita below the calendar").
                 Column {
                     y: grid.y + CalendarState.gridH + 18
@@ -472,7 +472,7 @@ Scope {
                 visible: opacity > 0.01
                 Behavior on opacity { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } }
 
-                // The date, large (Ahaan: "a bigger more focused view"): the
+                // The date, large (the user: "a bigger more focused view"): the
                 // day's number, and its weekday over its month beside it.
                 Item {
                     id: hero
@@ -740,7 +740,7 @@ Scope {
                     // typo; Backspace takes back the last key. Shown as
                     // "00:00 AM" filling in: typed characters lit, the pair
                     // the next keys fill a step brighter, the rest dim
-                    // (Ahaan: "the 00 gets brighter when I'm on it"). Leaving
+                    // (the user: "the 00 gets brighter when I'm on it"). Leaving
                     // the box settles a whole time with its half lit. Empty
                     // is a task for the day, with no reminder.
                     Box {

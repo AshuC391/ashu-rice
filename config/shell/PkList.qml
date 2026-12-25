@@ -4,7 +4,7 @@ import QtQuick.Layouts
 // A column of PkRows with ONE highlight, which glides to the row under the
 // pointer. Each row lighting itself meant two of them fading past each other
 // and nothing lit in the gap between, which flickered as the pointer crossed
-// the list (Ahaan, 2026-11-25). In a gap the highlight stays where it was.
+// the list (the user, 2026-11-25). In a gap the highlight stays where it was.
 Item {
     id: l
     default property alias rows: col.data

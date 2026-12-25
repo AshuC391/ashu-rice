@@ -41,7 +41,7 @@ Item {
     // The window label, the selection wash and the empty state were all
     // hardcoded white. The pill is color0 at 0.92, and on the flexoki-light
     // palette in use on 2026-09-18 that is #FFFCF0 — white on it measures
-    // 1.03:1, which is why Ahaan's screenshot shows the two Zen Browser
+    // 1.03:1, which is why the user's screenshot shows the two Zen Browser
     // titles as ghosts. foreground measures 18.62:1 on the same pair.
     //
     // Same reasoning as the dock's running dots (DockIcon.qml, `fg`):
@@ -124,7 +124,7 @@ Item {
         // they keep their MRU place when listed, so a window minimized a
         // moment ago sits where it was rather than in a tail of its own.
         //
-        // "workspace" (2026-11-07, Ahaan: "per workspace will actually become
+        // "workspace" (2026-11-07, the user: "per workspace will actually become
         // a proper nice separate workspace"): only windows on the focused
         // workspace. Read from Hyprland.focusedWorkspace, which is event-driven
         // and current at the moment of opening, the way the bar's workspace
@@ -364,7 +364,7 @@ Item {
                             // start, and until it lands every lookup falls to
                             // Quickshell's image://icon provider, which draws a
                             // magenta/black checkerboard for anything the Qt
-                            // theme lacks (Ahaan, 2026-09-30: "happens on first
+                            // theme lacks (the user, 2026-09-30: "happens on first
                             // launch of the switcher. Then it works"). Frozen,
                             // those stayed for that whole open. Reading
                             // `revision` re-runs this when the scan finishes.
@@ -434,7 +434,7 @@ Item {
                             // icon, so two identical logos sat side by side.
                             // Measured 2026-09-30 with one of each open: the
                             // main window is titled "web.whatsapp.com", the call
-                            // "WhatsApp call". Ahaan's ask: leave the main one
+                            // "WhatsApp call". The user's ask: leave the main one
                             // bare, label only the call. Matched on the word so
                             // a "WhatsApp video call" title (not seen yet) is
                             // labelled too.

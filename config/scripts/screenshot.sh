@@ -92,7 +92,7 @@ done
 png_complete "$DIR/$FILE" ||
     echo "screenshot.sh: $FILE still incomplete after 4s; preview may not render" >&2
 
-# Text only -- no -i, as of Ahaan's ask that neither capture notification carry
+# Text only -- no -i, as of the user's ask that neither capture notification carry
 # a thumbnail.  Note that the IEND wait ABOVE stays: it was written because a
 # partial PNG handed to -i rendered as a magenta checkerboard, and that reason
 # is gone, but it is also the only test this script has for "did the capture

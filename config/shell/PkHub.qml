@@ -66,7 +66,7 @@ PkWell {
                         const u = 1 - t, q = k => u*u*u*P[0][k] + 3*u*u*t*P[1][k] + 3*u*t*t*P[2][k] + t*t*t*P[3][k]
                         c.beginPath(); c.arc(q(0), q(1), 0.9, 0, 2 * Math.PI); c.fill()
                     }
-                    // A ring sits ON the icon's edge, no gap (Ahaan, on the mock).
+                    // A ring sits ON the icon's edge, no gap (the user, on the mock).
                     if (n.ring >= 0) {
                         c.lineWidth = 3
                         c.strokeStyle = Pk.trace

@@ -12,14 +12,14 @@
 // chips beside the box say whether a new task is Urgent and/or Important, and
 // the box names the quadrant it will land in. The list is one plain list,
 // ordered by quadrant, with the quadrant's coloured dot before each task's
-// checkbox (Ahaan, 2026-10-21: "one simple task list with priority keys via
+// checkbox (the user, 2026-10-21: "one simple task list with priority keys via
 // the dots" — headers per quadrant came and went the same day). The selected
 // (or hovered) row shows the same two chips
 // for itself. Ctrl+U / Ctrl+I flip Urgent / Important — on the selected task
 // if there is one, otherwise on the next new one.
 //
 // Keys: type + Enter adds. Down from the box starts at the TOP row — the
-// most urgent open task (Ahaan, 2026-10-24: it used to stay in the box, and
+// most urgent open task (the user, 2026-10-24: it used to stay in the box, and
 // Up walked in from the bottom, through every checked-off task, to reach
 // the open ones). Up from the box still walks in from the bottom, the row
 // nearest the box. Up/Down move, Down past the last row is the box again; Enter on a row checks it off (or back on), Delete removes it. Typing
@@ -66,7 +66,7 @@ Scope {
                 + (x.urgent ? "  [urgent]" : "") + (x.important ? "  [important]" : "")).join("\n") || "(none)"
         }
         // EVE's delete (2026-11-02). list() carries no ids — the agenda reads
-        // it and ids are noise there — so the broker matches Ahaan's words
+        // it and ids are noise there — so the broker matches the user's words
         // against items() and removes by id. remove() goes through
         // TodoState.remove, so a timed task's reminder goes with it, the
         // same as the row's own delete.
@@ -138,7 +138,7 @@ Scope {
         // Held as a task's id, not a row number ("" is the box). Every
         // check-off reorders the list, and a row number then points at
         // whichever task slid into that row — the selection jumping and
-        // arrows "skipping" tasks were both that (Ahaan, 2026-10-21). sel is
+        // arrows "skipping" tasks were both that (the user, 2026-10-21). sel is
         // the row the id is on now in the VIEW's model (rows, below), which is
         // what is on screen while a check-off is still settling.
         property string selId: ""
@@ -194,7 +194,7 @@ Scope {
         }
 
         // ── a check-off, in two beats ───────────────────────────────
-        // Ahaan, 2026-10-21: "smoother check offs … its too abrupt" — the row
+        // The user, 2026-10-21: "smoother check offs … its too abrupt" — the row
         // used to vanish to the bottom on the frame Enter went down. Now the
         // row ticks where it is first (the box pops, the text dims, a strike
         // sweeps across it), and only once that has been seen does the list
@@ -336,7 +336,7 @@ Scope {
                 // ONE rectangle, placed from the index, snapping — no travel.
                 // It was a wash per row cross-fading over 110 ms, which is the
                 // blink that file's comments record replacing: two rows a whole
-                // row apart fading at once gives the eye no path, and Ahaan
+                // row apart fading at once gives the eye no path, and the user
                 // called it glitchy scrolling up and down (2026-10-21).
                 // Computed from the index rather than read off the current
                 // delegate, for the reason given there too — and here also
@@ -574,7 +574,7 @@ Scope {
                 }
             }
 
-            // Clear all: its own button on the box's line (Ahaan, same day:
+            // Clear all: its own button on the box's line (the user, same day:
             // "separate the new task and clear buttons but keep them in the
             // same line") — the box's surface and edge, sized to its label.
             Rectangle {

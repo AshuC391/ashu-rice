@@ -595,7 +595,7 @@ hl.config({
     -- fraction of it is already on screen (Hyprland's default is 0.4). With
     -- the default, the column peeking in on the left slid into view on hover
     -- and the one on the right took focus but stayed cut off until clicked
-    -- (Ahaan's screencast, 2026-11-11). 0 makes every hover-focus follow.
+    -- (the user's screencast, 2026-11-11). 0 makes every hover-focus follow.
     -- Ignored outside the scrolling layout.
     scrolling = {
         follow_min_visible = 0,
@@ -627,7 +627,7 @@ hl.curve("glide",  { type = "bezier", points = { {0.22, 1}, {0.36, 1} } })
 -- animation = NAME, ONOFF, SPEED, CURVE[, STYLE]  →  hl.animation({...})
 -- A style like "popin 0%" goes in the `style` field.
 --
--- Each leaf's length is its own setting since 2026-11-11 (Ahaan: "add it in
+-- Each leaf's length is its own setting since 2026-11-11 (the user: "add it in
 -- the settings menu too so i can adjust for all this"). They are in
 -- Settings > Window rules > Animations, as WIN_ANIM_*_MS in window.conf, in
 -- milliseconds. Hyprland's speed is tenths of a second, so ms / 100.
@@ -652,8 +652,8 @@ hl.animation({ leaf = "windowsOut",         enabled = true, speed = spd("WIN_ANI
 -- the scrolling strip sliding to a newly focused column, and tiled windows
 -- re-laying out. With no leaf of its own it inherited `windows`. swirl
 -- overshoots to y = 1.2, so the strip slid past the column and came back
--- (Ahaan, 2026-11-11 screencast: "comes in a bit and then moves out
--- again"). glide never passes 1. 500 ms was tried and Ahaan asked for 300
+-- (the user, 2026-11-11 screencast: "comes in a bit and then moves out
+-- again"). glide never passes 1. 500 ms was tried and the user asked for 300
 -- back the same day; the curve is what fixed the bounce.
 hl.animation({ leaf = "windowsMove",        enabled = true, speed = spd("WIN_ANIM_MOVE_MS", 300),  bezier = "glide" })
 hl.animation({ leaf = "fade",               enabled = true, speed = spd("WIN_ANIM_FADE_MS", 200),  bezier = "linear" })
@@ -788,7 +788,7 @@ hl.bind("ALT + F", hl.dsp.exec_cmd("echo \"open:filesearch\" | socat - UNIX-CONN
 -- EVE (shell/Jarvis.qml), Claude in a pill (since 2026-10-20; it was a local
 -- planner before). SUPER+SPACE starts a new conversation; there is no bind
 -- for carrying on the current one (SUPER+ALT+SPACE was removed 2026-11-13,
--- Ahaan: "redundant and confusing"). Down in the pill lists the
+-- The user: "redundant and confusing"). Down in the pill lists the
 -- conversations to switch between, or a reply left on the bar's orb can be
 -- reopened with a click. While she is busy the pill still opens,
 -- and what is sent waits its turn.
@@ -802,11 +802,11 @@ hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("qs -p ~/.config/shell ipc call j
 hl.bind(mainMod .. " + ALT + SPACE", hl.dsp.exec_cmd("qs -p ~/.config/shell ipc call jarvis resume"))
 -- Talk to EVE: the same pill in a new conversation, with voxtype listening and
 -- typing into it. Enter stops and sends; SUPER+A again stops, so the words can
--- be read and edited first; Esc drops the lot (2026-11-05, Ahaan: "directly
+-- be read and edited first; Esc drops the lot (2026-11-05, the user: "directly
 -- talk into claude"). The key was free; see the note on SUPER + A further down.
 -- desc: Talks to EVE (voice), new conversation
 hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("qs -p ~/.config/shell ipc call jarvis voice"))
--- Clicking the orb in the bar, from the keyboard (2026-11-05, Ahaan: to see her
+-- Clicking the orb in the bar, from the keyboard (2026-11-05, the user: to see her
 -- response). `peek` is the very function the orb's TapHandler calls, so the two
 -- cannot drift: it brings back a parked or resting reply, shows or hides the
 -- card during a run, and does nothing when there is no orb.
@@ -860,7 +860,7 @@ hl.bind("SUPER + Down", function()
 end)
 
 -- Reorder windows in the scrolling layout from the keyboard (2026-11-15,
--- Ahaan: "as of now i have to pick them up with the mouse and move them").
+-- The user: "as of now i have to pick them up with the mouse and move them").
 --
 -- Left/Right swap the focused COLUMN with its neighbour: the layout's
 -- `swapcol`. Not hl.dsp.window.move({ direction }), which in scrolling
@@ -988,7 +988,7 @@ hl.bind("F7", hl.dsp.exec_cmd("~/.config/scripts/kbdbacklight_toggle.sh"))
 
 -- Mic mute (with OSD). Repeating, and NOT locked: this was the
 -- one bind that worked on the lock screen, which let anyone at a locked machine
--- unmute the mic. Ahaan, 2026-11-05: nothing works until the password or fingerprint.
+-- unmute the mic. The user, 2026-11-05: nothing works until the password or fingerprint.
 -- Routed through micmute-led.sh for the bar's OSD. The keyboard's mic LED is
 -- the kernel's own (lit = muted) since 2026-11-07; see that script.
 -- [ashu] removed duplicate: F9 (same as XF86AudioMicMute)
@@ -1041,7 +1041,7 @@ hl.bind("SUPER + SHIFT + M", hl.dsp.exec_cmd("qs -p ~/.config/shell ipc call mus
 -- Voice-to-text (voxtype). Press once to start recording, press again to stop
 -- and transcribe at the cursor. This was push-to-talk (a press bind for
 -- `record start` plus a release bind for `record stop`) until 2026-09-21;
--- Ahaan wanted a toggle, so one bind on `record toggle` replaces both. Keep it
+-- The user wanted a toggle, so one bind on `record toggle` replaces both. Keep it
 -- to ONE bind -- the old pair was only legal because the two differed by the
 -- `release` flag; two press binds on one key is not.
 --
@@ -1060,7 +1060,7 @@ hl.bind("CTRL + period", hl.dsp.exec_cmd("voxtype record toggle"))
 ------------------------------------------------------------------
 -- PUSH-TO-TALK (Right Alt): hold to record, release to transcribe
 ------------------------------------------------------------------
--- Alongside the toggle above, not instead of it (2026-11-07, Ahaan). Right Alt
+-- Alongside the toggle above, not instead of it (2026-11-07, the user). Right Alt
 -- rather than Left because Left Alt is in every app's shortcuts, and a held Alt
 -- there would start dictation under Alt+Tab or Alt+Left; kb_options in INPUT
 -- takes Right Alt out of Alt altogether.
@@ -1238,7 +1238,7 @@ hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("~/.config/lockscreen/lockscreen-laun
 
 -- There is no wallpaper-picker bind any more. ALT + W opened finder's wallpaper
 -- mode; on 2026-09-15 the picker became a settings page (SUPER + Return, then
--- Theme -> Wallpapers, which splits it into "By palette" and "All") and Ahaan
+-- Theme -> Wallpapers, which splits it into "By palette" and "All") and the user
 -- asked for the bind to go with it. Written down rather than deleted silently
 -- because ALT + W is now free, and because keybinds.sh keys its overrides on
 -- the DECLARED combo — a bind that vanishes from this file takes any
@@ -1402,7 +1402,7 @@ globalFloatRule = hl.window_rule({
     match  = { class = ".*" },
     float  = true,
     -- Default size AND position, relative to the monitor. Retuned 2026-10-16
-    -- to a window Ahaan had sized and placed by hand and kept: Magpie, measured
+    -- to a window the user had sized and placed by hand and kept: Magpie, measured
     -- live (`hyprctl clients -j`) at 1080 x 675 logical px, top-left at
     -- (17, 59), on this 1440 x 810 panel. All four round-trip exactly here:
     --   1440*0.75   = 1080         810*0.8333 = 674.97 -> 675
@@ -1484,7 +1484,7 @@ hl.window_rule({
     move   = {"(monitor_w*0.029)", "(monitor_h*0.105)"},
 })
 
--- Opentern (~/projects/opentern) opens at SUPER+D's geometry. Ahaan,
+-- Opentern (~/projects/opentern) opens at SUPER+D's geometry. The user,
 -- 2026-10-22: "set the default window size for opentern to whatever super D
 -- sets to". window-zoom.sh computes that box at runtime from the reserved
 -- insets, gaps_out and border_size; a rule can't run the script, so these are

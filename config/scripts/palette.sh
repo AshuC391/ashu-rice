@@ -217,7 +217,7 @@ fanout() {
 # policy dir. The mechanism and its shape — a root-owned file, a helper that
 # takes only a colour, a skip when nothing changed, a refresh only for the
 # browsers that are up — are omarchy's omarchy-theme-set-browser; Edge, which
-# they also cover, is left out at Ahaan's call.
+# they also cover, is left out at the user's call.
 #
 # The colour is the palette's BACKGROUND. On the policy path Chromium does not
 # treat BrowserThemeColor as a Material seed: it paints the frame in that exact
@@ -278,7 +278,7 @@ browser_theme() {
 # It was ui-prefs.sh's, inferred from the GTK theme's NAME, so every palette ran
 # under Adwaita-dark's prefer-dark and a light palette got a dark browser
 # (seen 2026-10-29: rose-pine rendered dark). The palette is the colour scheme,
-# so it decides now (Ahaan's call, 2026-10-29); GTK3 apps still follow the GTK
+# so it decides now (the user's call, 2026-10-29); GTK3 apps still follow the GTK
 # theme, which this does not touch.
 #
 # prefer-light rather than default: "no preference" makes Chromium fall back to

@@ -3,7 +3,7 @@ pragma Singleton
 // NotesState.qml — the quick notes pad: its text, its store, and whether it
 // is open.
 //
-// Ahaan, 2026-11-11: "a new panel for quick notes. Like i just wanna jot
+// The user, 2026-11-11: "a new panel for quick notes. Like i just wanna jot
 // stuff down … design like the rest of the expansions from the center
 // island. Simple notepad where i can type/paste text. Emoji support too.
 // Add in support for EVE too with that (reading, writing in it)."
@@ -67,7 +67,7 @@ Singleton {
     }
     // EVE's two writes. append adds a line at the end (a blank line is not
     // left between: notes are jotted, not paragraphs); replace is the whole
-    // page, and the broker asks Ahaan before it.
+    // page, and the broker asks the user before it.
     function append(t) {
         const add = String(t || "").replace(/\s+$/, "")
         if (add.trim() === "") return false

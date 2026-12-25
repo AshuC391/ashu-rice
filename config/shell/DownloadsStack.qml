@@ -42,7 +42,7 @@ QtObject {
     // The files most recently opened anywhere, from GTK's recently-used.xbel
     // (downloads-list.sh reads it). Same shape as `files`, with `mtime` the
     // last-used time. The popup shows the top half as Recents and the bottom
-    // as Downloads, `perSection` each — Ahaan's split, 2026-10-29.
+    // as Downloads, `perSection` each — the user's split, 2026-10-29.
     property var recents: []
     readonly property int perSection: 4
     // The downloads the popup lists: `files` minus anything already shown
@@ -64,7 +64,7 @@ QtObject {
 
     // Open until a click outside it, a file opened, or a drag finished — no
     // timer. It closed itself 2.5s after opening (0.4s after the pointer left
-    // it) until 2026-10-29, which Ahaan found closed it out from under him:
+    // it) until 2026-10-29, which the user found closed it out from under them:
     // "a click outside closes it instantly and no timer". The click-outside
     // is MacShell's full-screen catcher.
     function show(globalX, globalY, dockHeight, screen, globalCY) {

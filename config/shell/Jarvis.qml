@@ -3,7 +3,7 @@
 // SUPER+SPACE (ipc call jarvis fresh) raises the pill on the focused monitor:
 // the launcher's own card, to the pixel — Theme.cardWidth, Theme.bg,
 // Theme.cardRadius, the 2px Theme.line edge, the 26px search line — because
-// Ahaan's spec is that it looks like the app search (2026-10-05), with the
+// The user's spec is that it looks like the app search (2026-10-05), with the
 // jarvis orb where a search card would have nothing. It is placed where the
 // launcher's card is placed: centred in the screen BELOW the bar's 44px zone,
 // the same spot finder's window (which honours that zone) centres it in.
@@ -27,11 +27,11 @@
 //
 // Sessions (2026-10-20, when EVE became Claude): SUPER+SPACE (ipc `fresh`)
 // starts a new conversation. (SUPER+ALT+SPACE, ipc `open`, carried on the
-// current one until 2026-11-13, when Ahaan removed it as redundant.)
+// current one until 2026-11-13, when the user removed it as redundant.)
 // Down grows the pill to list EVE's conversations — "New chat" first, then
 // newest first — Up/Down walk it, Enter switches, Esc or Up past the top
 // closes it. Switching does not send. (A session name on the pill's right
-// came and went the same day: Ahaan didn't want it there.)
+// came and went the same day: the user didn't want it there.)
 pragma ComponentBehavior: Bound
 
 import QtQuick
@@ -108,7 +108,7 @@ Scope {
             WlrLayershell.namespace: "jarvis"
             // OnDemand, not Exclusive. Exclusive took every key with nothing able
             // to give them back, so going into an app mid-typing left the pill
-            // stuck on screen and Ahaan had to reboot (2026-10-06). OnDemand
+            // stuck on screen and the user had to reboot (2026-10-06). OnDemand
             // still gets keys (Esc) and lets focus move; the full-screen mask
             // below makes a click anywhere outside the card a cancel, as on
             // every card here, and a click on the card takes the keyboard back.
@@ -139,10 +139,10 @@ Scope {
             readonly property real circle: 46                  // the folded card's diameter
             readonly property point orbStart: Qt.point(cx - pillW / 2 + Theme.pad + orbInPill / 2, cy)
 
-            // A different greeting each time the pill opens (Ahaan, 2026-10-06:
-            // "hey ahaan, wassup? or how can i help you or whats on your
+            // A different greeting each time the pill opens (the user, 2026-10-06:
+            // "hey <name>, wassup? or how can i help you or whats on your
             // mind?"), never the same one twice running. The name is the login
-            // name, capitalised, the way the lock screen's "Hello ahaan" gets
+            // name, capitalised, the way the lock screen's "Hello <name>" gets
             // it — so nothing personal is written into the shell.
             readonly property string who: {
                 const u = Quickshell.env("USER") || ""
@@ -196,7 +196,7 @@ Scope {
                 readonly property real ccx: win.lerp(win.cx, win.orbStart.x, win.m)
                 x: ccx - w / 2
                 // The top edge holds still and the session list grows the
-                // card DOWN (Ahaan, 2026-10-20: "make the pill expand for this
+                // card DOWN (the user, 2026-10-20: "make the pill expand for this
                 // instead of a new pill"); the list is shut before a send, so
                 // the fold still starts from the plain pill.
                 y: win.cy - h / 2
@@ -295,7 +295,7 @@ Scope {
             // Inside the pill, under a hairline: "New chat", then EVE's
             // conversations newest first. The selection is the launcher's —
             // one Theme.rowSel wash the view places, the full width of the
-            // row, no outline (Ahaan: the outlined one "looks cheap").
+            // row, no outline (the user: the outlined one "looks cheap").
             property bool listOpen: false
             property int listSel: 0
             readonly property int listRows: JarvisState.sessions.length + 1

@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 
-// Exactly what the old panel showed (Ahaan: "the same exact data with some
+// Exactly what the old panel showed (the user: "the same exact data with some
 // additional drawings"): busiest day, refresh, agents by their own marks,
 // accounts with plan and ACTIVE, every limit with its pace tick and reset,
 // sign-in help, tokens by model.
@@ -25,7 +25,7 @@ PkPanel {
         TapHandler { onTapped: p.bar.agentRefresh("force") }
     }
 
-    // Marks alone (Ahaan, 2026-11-26, as agy made it three tabs). An agent with
+    // Marks alone (the user, 2026-11-26, as agy made it three tabs). An agent with
     // no mark in assets/ gets its name; Image just errors.
     PkReveal {
         shown: p.bar.agents.length > 0

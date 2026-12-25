@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 
 // A labelled bar: filled to the value, hatched beyond it. Battery health and
-// the agents' limits (Ahaan: "copy the one for battery health"). The tick is
+// the agents' limits (the user: "copy the one for battery health"). The tick is
 // where it should be by now.
 ColumnLayout {
     id: m

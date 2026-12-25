@@ -4,11 +4,11 @@
 # The wallpaper listing behind Settings → Theme → Wallpapers. Two pages read
 # it, and they read two different COLLECTIONS:
 #
-#   All          Ahaan's own wallpapers, then the themed tree.
+#   All          the user's own wallpapers, then the themed tree.
 #   By palette   the palette in force, and ONLY its own directory.
 #
 # Both collections live under ONE root, ~/Pictures/wallpapers, and are told
-# apart by DEPTH rather than by which directory they are in: his own sit flat
+# apart by DEPTH rather than by which directory they are in: their own sit flat
 # at the top, the themed tree is the <theme>/ subdirectories below it. See the
 # two directory constants for why that line still has to be drawn, and
 # files_themed()/theme_of() for the two things that only work because it is
@@ -23,15 +23,15 @@
 #
 # It is gone because it was answering a question nobody has any more. The
 # scorer existed to find, among 92 downloaded images, the ones that happened to
-# suit the palette — a guess, because nothing recorded what suited what. Ahaan
-# now sorts his own wallpapers into the theme directories BY HAND, so the
+# suit the palette — a guess, because nothing recorded what suited what. The user
+# now sorts their own wallpapers into the theme directories BY HAND, so the
 # answer is stated rather than inferred: the directory a picture is in is the
-# palette he chose it for. A measurement that estimates a fact you have been
+# palette they chose it for. A measurement that estimates a fact you have been
 # told is not a better answer, it is a worse one that costs 3 seconds of image
 # decoding and a cache to hide the cost.
 #
-# So the page shows the palette's directory and nothing else — not his own
-# images, not a near miss from another theme. Ahaan's words: "if i am on
+# So the page shows the palette's directory and nothing else — not their own
+# images, not a near miss from another theme. The user's words: "if i am on
 # vantablack palette, wallpapers -> by-palette shows only ones in the
 # vantablack folder."
 #
@@ -40,7 +40,7 @@
 #   An EMPTY directory means an empty page. That is now correct — it says the
 #   palette has no wallpapers sorted into it yet. There is no rescue, no
 #   widening and no fallback, because every one of those would put a picture on
-#   the page that Ahaan did not choose for that palette.
+#   the page that the user did not choose for that palette.
 #
 #   Under "pywal" the page is ALWAYS empty. pywal is not a theme and has no
 #   directory (palette.sh: PYWAL="pywal"), and under it the colours are derived
@@ -54,7 +54,7 @@
 set -uo pipefail
 
 # ── two collections, one root, and they are still not interchangeable ────
-# MINE is Ahaan's own, FLAT at the top of the directory, and it shows ONLY
+# MINE is the user's own, FLAT at the top of the directory, and it shows ONLY
 # under "All".
 #
 # THEME_DIR is what "By palette" chooses from — one subdirectory per theme.
@@ -66,24 +66,24 @@ set -uo pipefail
 # it casually.
 #
 # They are filled BY HAND. They were downloaded by a fetch script until
-# 2026-09-19; Ahaan dropped it, because omarchy's backgrounds looked poor on a
-# 2x display and he is sorting his own images into these directories instead.
+# 2026-09-19; the user dropped it, because omarchy's backgrounds looked poor on a
+# 2x display and they are sorting their own images into these directories instead.
 # So the 22 directories are the durable thing here and their contents are not:
 # expect any of them to be EMPTY.
 #
 # ── They resolve to the SAME directory, and that is recent ───────────────
 # Until 2026-09-19 the themed tree lived in ~/.local/share/ashu-rice/wallpapers
-# and the split was by root. Ahaan moved it in beside his own — one place for
+# and the split was by root. The user moved it in beside their own — one place for
 # wallpapers, which is what a person looking for a wallpaper expects. The two
 # names stay because the DISTINCTION did not go away, only the second root: it
 # is now "flat" versus "one level down", and two things below exist solely to
 # hold that line where a shared root would blur it.
 #
 #   files_themed()  -mindepth 2, or the themed walk also returns the flat
-#                   files — which would list all 17 of Ahaan's twice under
+#                   files — which would list all 17 of the user's twice under
 #                   "All".
 #   theme_of()      a path under THEME_DIR with no slash left in it is one of
-#                   his, not a theme. Without that check "dune.jpg" parses as a
+#                   their, not a theme. Without that check "dune.jpg" parses as a
 #                   theme called "dune.jpg" and the row grows a nonsense trail.
 #
 # Both env seams stay, and are what tests/ exercise a two-collection tree
@@ -91,7 +91,7 @@ set -uo pipefail
 #
 # Named for what the directory IS rather than for who supplied it — which is
 # what made the source swap above a no-op for this file. The thing this script
-# needs from a path is the theme, and that is as true of Ahaan's own images as
+# needs from a path is the theme, and that is as true of the user's own images as
 # it was of a downloaded set.
 WALL_DIR="${WALLPAPER_DIR:-$HOME/Pictures/wallpapers}"
 THEME_DIR="${THEME_BG_DIR:-$WALL_DIR}"
@@ -106,7 +106,7 @@ STATE="${XDG_STATE_HOME:-$HOME/.local/state}/ashu-rice/wallpaper"
 #
 # Stock Qt6 ships decoders for png, jpeg, gif and bmp only, so hands.webp
 # ranked perfectly well and then drew as nothing — in the settings row's
-# thumbnail AND on the desktop, since Wallpaper.qml is an Image too. Ahaan
+# thumbnail AND on the desktop, since Wallpaper.qml is an Image too. The user
 # installed qt6-imageformats, which puts libqwebp and libqtiff (plus icns, jp2,
 # tga, mng, wbmp) into /usr/lib/qt6/plugins/imageformats/, so both formats
 # below are genuinely drawable rather than merely listable. Checking that for
@@ -174,7 +174,7 @@ files_of_theme() {
 # WALL_DIR is "under THEME_DIR" now, so being under it is no longer the
 # question — having a directory component left after the prefix comes off is.
 # "nord/1-fjord.webp" has one and is a theme; "dune.jpg" has none and is one of
-# Ahaan's. Expanded rather than cut(1) because emit() calls this once per file.
+# The user's. Expanded rather than cut(1) because emit() calls this once per file.
 #
 # ASSIGNS to THEME rather than printing it, because emit() calls this once per
 # file and a command substitution is a fork. At 57 rows the printing version
@@ -194,7 +194,7 @@ theme_of() {
 
 # The stem, with a leading ordinal dropped: "2-night-hawks" is "night-hawks",
 # because the number orders a directory and says nothing about the picture.
-# Applied to themed files only — Ahaan's own flat names are left exactly as he
+# Applied to themed files only — the user's own flat names are left exactly as they
 # wrote them, the same rule the Fonts page keeps, that a listing shows what a
 # thing is called and does not invent a prettier version of it.
 #
@@ -236,7 +236,7 @@ palette_current() {
 # value is the absolute path, which is both what apply-wallpaper.sh wants and
 # what the row draws itself with.
 #
-# `detail` carries the THEME for a themed image and is empty for one of Ahaan's
+# `detail` carries the THEME for a themed image and is empty for one of the user's
 # own. The panel draws it in the trailing slot, which is where that file
 # already puts "something about the row that is not a description of it" — and
 # here it is the one thing the filename cannot say, since two themes are free
@@ -259,10 +259,10 @@ emit() {
     done
 }
 
-# Ahaan's own first and the themed tree after it, rather than one merged
-# alphabetical run. His are the ones he chose and put at the top level; a list
+# The user's own first and the themed tree after it, rather than one merged
+# alphabetical run. Theirs are the ones they chose and put at the top level; a list
 # that interleaves them with every themed image buries them, and "All" is the
-# page he goes to when he already knows which picture he wants.
+# page they go to when they already know which picture they want.
 list_all() { { files_mine; files_themed; } | emit; }
 
 # ── by palette ───────────────────────────────────────────────────────────

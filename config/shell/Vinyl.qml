@@ -10,7 +10,7 @@
 //      against 17 (todo) and 14 (reminders) — the effect compiles its shaders
 //      on first use and re-renders its layers while the disc turns.
 //   2. A square image turning behind a plate, the island's colour with a
-//      circular hole in it. Two faults, both Ahaan's screenshots: the plate
+//      circular hole in it. Two faults, both the user's screenshots: the plate
 //      is a rectangle laid over the island, so it painted over the island's
 //      own border at the left and bottom; and the tenant fades in with the
 //      island, so for the first frames the plate was translucent and the
@@ -76,7 +76,7 @@ Item {
 
     // fallback when there's no cover art. Outside `disc` on purpose: inside
     // it the note glyph turned with the disc and, with nothing playing, sat
-    // frozen at whatever angle it had stopped at (Ahaan's screenshot: the
+    // frozen at whatever angle it had stopped at (the user's screenshot: the
     // note tilted). There is no picture to spin here, so it stays upright.
     Rectangle {
         anchors.fill: parent

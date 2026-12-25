@@ -45,7 +45,7 @@ for a in "$@"; do
 done
 
 # ── how many restore points to keep ──────────────────────────────────────
-# Ahaan asked for three. snap-pac writes a PAIR per transaction — a `pre` taken
+# The user asked for three. snap-pac writes a PAIR per transaction — a `pre` taken
 # before pacman touches anything and a `post` taken after — so three restore
 # points is six snapshot objects, and snapper's NUMBER_LIMIT counts objects.
 # The number below is therefore 2 x RESTORE_POINTS, and it is written that way

@@ -248,7 +248,7 @@ Scope {
                         }
                     }
                 }
-                // No placeholder: Ahaan, 2026-11-11, "remove this text its
+                // No placeholder: the user, 2026-11-11, "remove this text its
                 // useless" — an empty page with the caret in it says enough.
 
                 // ── the emoji strip ───────────────────────────────────

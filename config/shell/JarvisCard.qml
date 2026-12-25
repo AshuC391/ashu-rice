@@ -1,7 +1,7 @@
 // JarvisCard.qml — what the bar's centre island grows down to show.
 //
 // It is drawn INSIDE the island (Bar.qml, Island.belowData), not as a card
-// hung under it, because Ahaan's spec is that the island itself expands — one
+// hung under it, because the user's spec is that the island itself expands — one
 // shape getting taller, no seam where a second surface meets it. So this item
 // has no background and no border of its own: those are the island's.
 //
@@ -124,12 +124,12 @@ Item {
         // What was asked, one line, so a reply read later still says what
         // it answers. A finished reply also gets a "copy" at the right of
         // that line for the whole answer, as Markdown, the way a code
-        // block's strip has one for its code (Ahaan, 2026-11-03: "allow me
+        // block's strip has one for its code (the user, 2026-11-03: "allow me
         // to copy text from eve's response"). Not while it streams: half an
         // answer on the clipboard is a trap.
         // A small row above it: "‹ 2/5 ›" (where Left/Right in the reply box
         // has got to, only with more than one reply) and "copy" at the right
-        // (Ahaan, 2026-11-13: "a little above the prompt text line"). The
+        // (the user, 2026-11-13: "a little above the prompt text line"). The
         // prompt is one line, elided; the › before it opens it to its full
         // length and back, for a long one. Opening grows the card, which
         // glides (`glide`) so the reply box on the other surface follows.
@@ -340,7 +340,7 @@ Item {
         }
         // A file read waiting on the yes shows what it is a yes TO: the
         // screenshot that was taken, a PDF's first page, a text file's first
-        // lines (Ahaan, 2026-10-26). broker.py puts these in the ask; Claude
+        // lines (the user, 2026-10-26). broker.py puts these in the ask; Claude
         // has seen none of it — it gets the file only after the yes. The
         // picture takes whatever height the card has left, fitted.
         readonly property real peekRoom: Math.max(120, card.maxHeight - card.pad * 2 - askText.height
@@ -403,7 +403,7 @@ Item {
             visible: card.kind === "approve"
             width: parent.width
             height: visible ? 30 : 0
-            // No key hint here (Ahaan, 2026-10-21): the accent on the
+            // No key hint here (the user, 2026-10-21): the accent on the
             // picked button is the only cue. Only the queue count is left.
             Text {
                 anchors.verticalCenter: parent.verticalCenter
@@ -694,7 +694,7 @@ Item {
         signal clicked()
         // maxWidth lets a long label ("Yes, all of ~/…/pdfs/") shrink with an
         // ellipsis rather than push the row past the card's left edge, which
-        // cut off "No" and the start of the second button (Ahaan, 2026-11-13).
+        // cut off "No" and the start of the second button (the user, 2026-11-13).
         property real maxWidth: 100000
         width: Math.min(label.implicitWidth + 28, maxWidth)
         height: 30

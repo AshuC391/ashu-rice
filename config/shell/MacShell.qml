@@ -33,7 +33,7 @@ Scope {
     }
 
     // ── The dock: built only while Settings -> Dock says on ─────────────
-    // Ahaan, 2026-11-23: an on/off switch that "turn[s] it off from the quick
+    // The user, 2026-11-23: an on/off switch that "turn[s] it off from the quick
     // shell itself so that it saves RAM as well". Hiding it would not: a
     // hidden dock still holds a full-screen Top-layer surface per screen with
     // its buffers, the scene graph of every icon, and a `hyprctl cursorpos`
@@ -79,16 +79,16 @@ Scope {
                     // (130 deep at the bottom, 360 wide at a side), and switching edge
                     // resized the layer surface — which Hyprland animates by stretching
                     // the last frame, so the icons smeared into long coloured bars
-                    // across the screen (Ahaan's recording, 2026-09-26). A fade-out,
+                    // across the screen (the user's recording, 2026-09-26). A fade-out,
                     // move, fade-in hid that and cost the fly to the new edge, which
-                    // he wanted kept. A surface that never resizes gives the
+                    // they wanted kept. A surface that never resizes gives the
                     // compositor nothing to stretch, and the dock flies inside it.
                     //
                     // ── The flight ──────────────────────────────────────────
                     // One animated number, `flyT`, 0 -> 1, and the dock's centre, its
                     // angle and its side are all straight interpolations on it — so
                     // the turn and the arrival end on the same frame by construction,
-                    // which is what Ahaan asked for. The first version flew the
+                    // which is what the user asked for. The first version flew the
                     // position with x/y Behaviors and re-laid the row out at the new
                     // angle on the first frame, which read as a cut from 0 to 90
                     // degrees followed by a smooth move.
@@ -184,7 +184,7 @@ Scope {
                                                          || previewOpenHere
                         // The hover preview is its own window, so moving onto it
                         // leaves the dock and started the 1s hide: the dock slid away
-                        // from under the popup it had just opened. Ahaan, 2026-09-30:
+                        // from under the popup it had just opened. The user, 2026-09-30:
                         // stay "until decision is made". The popup closes itself on a
                         // tile click (hideNow) or 250ms after the pointer leaves it,
                         // and the normal grace below then runs from that moment.
@@ -452,7 +452,7 @@ Scope {
                     // shadowMargin padding (see WindowPreviewPopup.qml) so the
                     // *visible* card sits this close, not the padded window edge.
                     //
-                    // "- 3" was "+ 2" until 2026-09-30: Ahaan found the card floated
+                    // "- 3" was "+ 2" until 2026-09-30: the user found the card floated
                     // too far off the dock, asked for half the gap, then settled on
                     // 7px after trying 9. Measured by scanning a grim capture column by column for
                     // the card's outer ring and the pill's top edge: "- 3" leaves

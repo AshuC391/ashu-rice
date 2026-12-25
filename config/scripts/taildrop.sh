@@ -11,7 +11,7 @@ say() { notify-send -a Tailscale -- "$1" "${2:-}"; }
 case "${1:-}" in
     send)
         ip="${2:?}"; name="${3:-$2}"
-        # The portal's chooser, not zenity's GTK dialog (Ahaan: "why is send
+        # The portal's chooser, not zenity's GTK dialog (the user: "why is send
         # file using some org.gnome.Zenity?"). 1 is a cancel.
         picked=$("$(dirname "$(readlink -f "$0")")/portal-pick.py" "Send to $name" 2>/dev/null)
         case $? in

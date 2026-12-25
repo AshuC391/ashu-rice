@@ -98,7 +98,7 @@ FIELDS = ["MATCH", "NAME", "MODE", "POSITION", "PLACE", "SCALE", "TRANSFORM", "V
 # mirrored. Only the rotations are offered. Mirrored output is for rear
 # projection and teleprompter glass, neither of which this machine has, and
 # picking one by accident reverses the pointer, so clicking back out is hard
-# (Ahaan, 2026-11-19: "flipping seems very crazy"). A screen already at 4..7
+# (the user, 2026-11-19: "flipping seems very crazy"). A screen already at 4..7
 # -- set by hand, or by the 8-value list this replaced -- still lists its
 # value, like an unlisted resolution does, so it can be moved off.
 TRANSFORMS = ["Normal", "90°", "180°", "270°"]

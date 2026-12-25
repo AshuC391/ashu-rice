@@ -37,8 +37,8 @@ fzf_args=(
 )
 
 # --query NAME (2026-10-26): the picker opens with NAME already typed. EVE's
-# `system` tool uses it, so Ahaan still sees the list and picks with Enter
-# himself — the name is a search, never an install on its own say-so.
+# `system` tool uses it, so the user still sees the list and picks with Enter
+# themselves — the name is a search, never an install on its own say-so.
 if [[ ${1:-} == --query && -n ${2:-} ]]; then fzf_args+=(--query "$2"); fi
 
 selected=$(yay -Qqe | fzf "${fzf_args[@]}")
@@ -54,7 +54,7 @@ else
 fi
 
 # Name what is about to happen BEFORE sudo asks for anything. Selecting in fzf
-# and then being met by a bare "[sudo] password for ahaan:" gives no confirmation
+# and then being met by a bare "[sudo] password for <user>:" gives no confirmation
 # of WHAT was selected, on the one screen where that matters most. Same banner
 # shape as system-update.sh so the flows read alike.
 printf '\n%s%s  %s%s\n' "$BOLD" "$CYAN" "Removing these packages:" "$RESET"
