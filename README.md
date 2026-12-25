@@ -14,6 +14,20 @@ terminal, GTK and Qt apps, Spotify, Discord, Firefox and the login screen.
 > 65 wallpapers come with it, in [`wallpapers/`](wallpapers) (previews and sources there).
 > The installer offers to copy them into `~/Pictures/wallpapers`.
 
+## Screenshots
+
+![The desktop: glass bar islands over the wallpaper](docs/screenshots/desktop.jpg)
+
+| Wallpaper carousel (SUPER+Y) | Power menu (SUPER+Escape) |
+|---|---|
+| ![Wallpaper carousel](docs/screenshots/wallpapers.jpg) | ![Power menu](docs/screenshots/power-menu.jpg) |
+
+| Settings (SUPER+SHIFT+Y) | Battery panel | Display panel |
+|---|---|---|
+| ![Settings menu](docs/screenshots/settings.jpg) | ![Battery panel: charge limit, power profiles, idle switches](docs/screenshots/battery.jpg) | ![Display panel: brightness, night light, scale](docs/screenshots/display.jpg) |
+
+*Wallpaper: [`wallhaven-6lpdjl`](wallpapers/wallhaven-6lpdjl_3840x2160.png), included in `wallpapers/`.*
+
 ---
 
 ## Contents
